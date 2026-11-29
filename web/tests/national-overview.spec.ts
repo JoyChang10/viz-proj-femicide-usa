@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { geographicDisplayArea } from '../src/lib/mapGeometry'
-import { createCountScale, type GeographyData } from '../src/lib/geography'
-import type { DataIndex } from '../src/types'
+import { geographicDisplayArea } from '../src/sections/map/lib/mapGeometry'
+import { createCountScale } from '../src/sections/map/lib/countScale'
+import type { GeographyData } from '../src/shared/geography'
+import type { DataIndex } from '../src/shared/types'
 
 test.describe.configure({ timeout: 90_000 })
 

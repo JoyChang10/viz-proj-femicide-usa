@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import type { City } from '../src/types'
-import type { GeographyData } from '../src/lib/geography'
+import type { City } from '../src/shared/types'
+import type { GeographyData } from '../src/shared/geography'
 
 const geo = JSON.parse(readFileSync('public/data/shr/index.json', 'utf8')) as GeographyData
 export async function revealCityCounty(page: Page, city: City) {

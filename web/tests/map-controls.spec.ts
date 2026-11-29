@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import type { DataIndex } from '../src/types'
+import type { DataIndex } from '../src/shared/types'
 
 const data = JSON.parse(readFileSync('public/data/index.json', 'utf8')) as DataIndex
 

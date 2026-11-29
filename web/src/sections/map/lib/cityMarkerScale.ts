@@ -1,4 +1,4 @@
-import type { City } from '../types'
+import type { City } from '../../../shared/types'
 
 export const MIN_CITY_DIAMETER = 8
 export const MAX_CITY_DIAMETER = 28

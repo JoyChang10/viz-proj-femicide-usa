@@ -40,7 +40,7 @@ npm run prepare:palette
 npm run build
 ```
 
-Commit both `theme.py` and the generated `src/palette.css`. Use `var(--gold)`,
+Commit both `theme.py` and the generated `src/shared/palette.css`. Use `var(--gold)`,
 `var(--teal)`, `var(--near-black)`, and `var(--white)` in website styles.
 Palette generation requires Python. The site build uses the committed CSS and
 only needs Node.js. Map count colors are defined separately.
@@ -136,15 +136,16 @@ trackpad zoom without custom wheel handlers.
 
 ## Code structure
 
-- `src/App.tsx`: national/state/county/city/profile navigation and request guards.
-- `src/components/CityMap.tsx`: persistent Leaflet map, viewport and zoom controls.
-- `src/components/ChoroplethLayer.tsx`: accessible polygons, tooltips, legend.
-- `src/lib/geography.ts`: geographic types, data loading/cache, color scale.
-- `src/components/ClusteredCityMarkers.tsx`: county-local city marker layer.
-- `src/lib/clustering.ts` and `cityMarkerScale.ts`: retained cluster/size logic.
-- `src/components/VictimDotGrid.tsx` and `VictimProfile.tsx`: retained case views.
-- `public/data/cities/*.json`: existing profiles loaded on demand per city.
-- `../scripts/prepare_shr_geography.py`: independent geographic preparation.
+See [Where to make changes](../README.md#where-to-make-changes) for the directory
+guide. Each section has an entry component that can be mounted independently.
+`App.tsx` reads the selected state FIPS from the URL, supplies it to the active
+section, and updates the URL when the map reports a selection or reset.
+
+In `src/sections/map/`, `MapSection.tsx` manages geographic drill-down and
+profile selection, `components/` contains the map layers and case views, and
+`lib/` contains projection, clustering, and marker and choropleth scales.
+Shared loaders in `src/shared/` fetch the prepared files in `public/data/`,
+including individual profiles on demand per city.
 
 ## Verification
 

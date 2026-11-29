@@ -1,4 +1,4 @@
-import type { AreaFeature, Areas } from './geography'
+import type { AreaFeature, Areas } from '../../../shared/geography'
 
 /** Keep Alaska's Aleutian islands together across the antimeridian in Leaflet. */
 export function geographicDisplayArea(area: AreaFeature): AreaFeature {

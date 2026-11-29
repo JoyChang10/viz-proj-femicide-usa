@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import type { City, VictimCase } from '../types'
+import type { City, VictimCase } from '../../../shared/types'
 import { caseSummary } from '../lib/victimDots'
 import { CityCaseHeader } from './CityCaseHeader'
 

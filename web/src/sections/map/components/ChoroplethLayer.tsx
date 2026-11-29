@@ -1,8 +1,9 @@
+import { createCountScale } from '../lib/countScale'
 import { useEffect, useMemo } from 'react'
 import L from 'leaflet'
 import { useMap } from 'react-leaflet'
-import { FBI_COUNT_SOURCE, createCountScale, type AreaFeature, type Areas } from '../lib/geography'
-import { number } from '../lib/data'
+import { FBI_COUNT_SOURCE, type AreaFeature, type Areas } from '../../../shared/geography'
+import { number } from '../../../shared/format'
 
 export function ChoroplethLayer({ areas, level, selectedCounty, onSelect }: {
   areas: Areas; level: 'state' | 'county'; selectedCounty?: string; onSelect: (area: AreaFeature) => void

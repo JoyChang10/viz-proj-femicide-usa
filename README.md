@@ -19,6 +19,25 @@ npm run dev
 Prepared public city and case files are included, so running the website does
 not require the original CSV, Python, BigQuery, or credentials.
 
+## Where to make changes
+
+```text
+web/src/
+├── App.tsx
+├── main.tsx
+├── sections/
+│   ├── map/
+│   ├── socioeconomic/
+│   └── demographics/
+└── shared/
+```
+
+- **Map, geographic navigation, city search, and victim profiles** — start in `sections/map/MapSection.tsx`. Map components, utilities, and CSS live alongside it.
+- **Socioeconomic trends** — start in `sections/socioeconomic/SocioeconomicSection.tsx`, the current placeholder.
+- **Victim demographics** — start in `sections/demographics/DemographicsSection.tsx`, the current placeholder.
+- **Shared styling and code** — use `shared/` for global CSS, reusable components, data loaders, and types. Update brand colors in `web/theme.py` and run `npm run prepare:palette` from `web/`.
+- **Overall layout and navigation** — use `App.tsx` for the page shell, analysis links, and selected state in the URL. `main.tsx` mounts the app and loads global styles.
+
 ## Cloudflare Workers deployment
 
 The current site is hosted as static assets on Cloudflare Workers:

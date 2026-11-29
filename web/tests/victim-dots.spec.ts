@@ -1,7 +1,7 @@
 import { chooseCity, revealCityCounty } from './helpers'
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import type { City, DataIndex, VictimCase } from '../src/types'
+import type { City, DataIndex, VictimCase } from '../src/shared/types'
 
 const data = JSON.parse(readFileSync('public/data/index.json', 'utf8')) as DataIndex
 const geo = JSON.parse(readFileSync('public/data/shr/index.json', 'utf8'))

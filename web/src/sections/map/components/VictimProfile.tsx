@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
-import type { VictimCase } from '../types'
-import { formatDate } from '../lib/data'
+import type { VictimCase } from '../../../shared/types'
+import { formatDate } from '../../../shared/format'
 
 export function VictimProfile({ record, onClose }: { record: VictimCase; onClose: () => void }) {
   const close = useRef<HTMLButtonElement>(null)

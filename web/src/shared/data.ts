@@ -1,4 +1,4 @@
-import type { DataIndex, VictimCase } from '../types'
+import type { DataIndex, VictimCase } from './types'
 
 async function fetchJson<T>(path: string, signal?: AbortSignal): Promise<T> {
   const response = await fetch(`${import.meta.env.BASE_URL}data/${path}`, { signal })
@@ -19,16 +19,4 @@ export async function loadCases(cityId: string, signal?: AbortSignal) {
   const cases = result.cases.sort((a, b) => a.name.localeCompare(b.name, 'en-US') || a.id.localeCompare(b.id, 'en-US'))
   caseCache.set(cityId, cases)
   return cases
-}
-
-export const number = (n: number) => n.toLocaleString('en-US')
-
-export function formatDate(value: string | null, detail: string | null): string {
-  if (!value) return 'Not documented'
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return value
-  const options: Intl.DateTimeFormatOptions = { timeZone: 'UTC', year: 'numeric' }
-  if (!detail?.includes('YEAR')) options.month = 'long'
-  if (!detail?.includes('YEAR') && !detail?.includes('MONTH')) options.day = 'numeric'
-  return new Intl.DateTimeFormat('en-US', options).format(date)
 }

@@ -1,5 +1,5 @@
 import Supercluster, { type ClusterFeature, type PointFeature } from 'supercluster'
-import type { City } from '../types'
+import type { City } from '../../../shared/types'
 
 export const MAX_MAP_ZOOM = 10
 export const CLUSTER_RADIUS = 56

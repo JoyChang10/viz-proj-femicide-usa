@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs'
 import {
   clusterDiameter, createCityClusterIndex, isCluster, cityRevealZoom, MAX_MAP_ZOOM,
   type MapFeature,
-} from '../src/lib/clustering'
-import type { City, DataIndex } from '../src/types'
+} from '../src/sections/map/lib/clustering'
+import type { City, DataIndex } from '../src/shared/types'
 
 const data = JSON.parse(readFileSync('public/data/index.json', 'utf-8')) as DataIndex
 const world: [number, number, number, number] = [-180, -85, 180, 85]

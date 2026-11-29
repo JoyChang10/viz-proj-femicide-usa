@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { chooseCity } from './helpers'
-import { createCountScale, MISSING_COLOR, ZERO_COLOR, type GeographyData, type Areas } from '../src/lib/geography'
-import type { DataIndex, VictimCase } from '../src/types'
+import { createCountScale, MISSING_COLOR, ZERO_COLOR } from '../src/sections/map/lib/countScale'
+import type { GeographyData, Areas } from '../src/shared/geography'
+import type { DataIndex, VictimCase } from '../src/shared/types'
 const geo = JSON.parse(readFileSync('public/data/shr/index.json', 'utf8')) as GeographyData
 const data = JSON.parse(readFileSync('public/data/index.json', 'utf8')) as DataIndex
 const houston = data.cities.find(c => c.label === 'Houston, TX')!

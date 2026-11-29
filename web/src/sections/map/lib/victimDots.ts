@@ -1,5 +1,5 @@
-import type { VictimCase } from '../types'
-import { formatDate } from './data'
+import type { VictimCase } from '../../../shared/types'
+import { formatDate } from '../../../shared/format'
 
 export function caseSummary(record: VictimCase): string {
   const detail = record.dateDetail ? ` (${record.dateDetail.toLowerCase()})` : ''

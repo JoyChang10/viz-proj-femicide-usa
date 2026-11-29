@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react'
-import type { City } from '../types'
+import type { City } from '../../../shared/types'
 
 export function CityProfileSearch({ cities, selectedCity, onSelect }: {
   cities: City[]; selectedCity?: City; onSelect: (city: City) => void

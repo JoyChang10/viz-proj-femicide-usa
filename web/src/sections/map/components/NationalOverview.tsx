@@ -1,7 +1,8 @@
+import { createCountScale } from '../lib/countScale'
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { geoAlbersUsa, geoPath } from 'd3-geo'
-import { createCountScale, type AreaFeature, type Areas } from '../lib/geography'
-import { number } from '../lib/data'
+import { type AreaFeature, type Areas } from '../../../shared/geography'
+import { number } from '../../../shared/format'
 
 /** Display projection only: original coordinates and FIPS stay unchanged. */
 export function NationalOverview({ areas, onSelect }: { areas: Areas; onSelect: (area: AreaFeature) => void }) {

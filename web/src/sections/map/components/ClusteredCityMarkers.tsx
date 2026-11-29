@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
 import L from 'leaflet'
 import { useMap } from 'react-leaflet'
-import type { City } from '../types'
-import { number } from '../lib/data'
+import type { City } from '../../../shared/types'
+import { number } from '../../../shared/format'
 import { createCityDiameterScale } from '../lib/cityMarkerScale'
 import {
   clusterDiameter, isCluster, MAX_MAP_ZOOM,

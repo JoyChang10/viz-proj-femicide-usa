@@ -1,8 +1,8 @@
 import { chooseCity } from './helpers'
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { createCityDiameterScale, MIN_CITY_DIAMETER, MAX_CITY_DIAMETER } from '../src/lib/cityMarkerScale'
-import type { DataIndex } from '../src/types'
+import { createCityDiameterScale, MIN_CITY_DIAMETER, MAX_CITY_DIAMETER } from '../src/sections/map/lib/cityMarkerScale'
+import type { DataIndex } from '../src/shared/types'
 
 const data = JSON.parse(readFileSync('public/data/index.json', 'utf8')) as DataIndex
 const counts = [...new Set(data.cities.map(city => city.caseCount))].sort((a, b) => a - b)

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
-import type { City } from '../types'
-import { number } from '../lib/data'
+import type { City } from '../../../shared/types'
+import { number } from '../../../shared/format'
 
 export function CityCaseHeader({ city, onClose }: { city: City; onClose: () => void }) {
   const heading = useRef<HTMLHeadingElement>(null)
