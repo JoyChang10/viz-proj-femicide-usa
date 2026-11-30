@@ -20,8 +20,7 @@ export function SocioeconomicSection({ state }: { state: { fips: string; name: s
   }, [attempt])
 
   return <section className="socioeconomic" aria-labelledby="trends-title" data-state-fips={state.fips}>
-    <h3 id="trends-title">{state.name} trends</h3>
-    <p className="trend-context">Statewide data compared with the US. These comparisons do not establish causation.</p>
+    <h3 id="trends-title" className="trend-context">Statewide trends vs. U.S. average</h3>
     {failed ? <div role="alert">
       <p>Socioeconomic trends could not be loaded.</p>
       <button type="button" onClick={() => { setFailed(false); setAttempt(value => value + 1) }}>Retry trends</button>
@@ -41,6 +40,7 @@ export function SocioeconomicSection({ state }: { state: { fips: string; name: s
             {data.states.get(state.fips)?.abbr === 'FL' && ' Florida’s FBI data is sparse and its rate can understate the actual rate.'}
           </p>
           <details className="trend-method"><summary>Data and comparisons</summary>
+            <p>These comparisons do not establish causation.</p>
             <p>The homicide rate uses all reported female homicide victims per 100,000 women. The US rate pools victims and female populations from states with both values, excluding Florida because of sparse reporting. The national map uses a separate 2024 snapshot, and the map’s victim counts require a recorded male offender.</p>
             <p>US poverty, uninsured, and education comparisons weight available state rates by total population. The state percentages measure people in poverty, people under 65 without health insurance, and adults 25+ with a bachelor’s degree or higher. Blank values are left missing.</p>
           </details>

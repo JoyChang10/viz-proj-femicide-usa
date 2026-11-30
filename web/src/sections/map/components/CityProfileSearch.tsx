@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from 'react'
 import type { City } from '../../../shared/types'
+import { Tooltip } from '../../../shared/components/Tooltip'
 
 export function CityProfileSearch({ cities, selectedCity, onSelect }: {
   cities: City[]; selectedCity?: City; onSelect: (city: City) => void
@@ -7,17 +8,21 @@ export function CityProfileSearch({ cities, selectedCity, onSelect }: {
   const listId = useId()
   const [query, setQuery] = useState('')
   useEffect(() => { setQuery(selectedCity?.label ?? '') }, [selectedCity])
-  return <div className="map-control">
-    <label htmlFor="profile-city-search">Find individual profiles by city</label>
-    <input id="profile-city-search" type="search" list={listId} value={query}
-      placeholder="Search cities with profiles..." autoComplete="off" aria-describedby="profile-city-caption"
-      onChange={event => {
-        const value = event.target.value
-        setQuery(value)
-        const city = cities.find(c => c.label.toLocaleLowerCase('en-US') === value.toLocaleLowerCase('en-US'))
-        if (city) onSelect(city)
-      }} />
-    <datalist id={listId}>{cities.map(c => <option key={c.id} value={c.label} />)}</datalist>
-    <p id="profile-city-caption">Women Count USA · Selected documented cases only</p>
-  </div>
+  return <Tooltip text="Go directly to documented cases in a city." className="map-control city-search">
+    {descriptionId => <>
+      <label className="sr-only" htmlFor="profile-city-search">Find victim profiles by city</label>
+      <svg className="toolbar-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="5.5" /><path d="m15 15 4 4" />
+      </svg>
+      <input id="profile-city-search" type="search" list={listId} value={query}
+        placeholder="Find victim profiles by city" autoComplete="off" aria-describedby={descriptionId}
+        onChange={event => {
+          const value = event.target.value
+          setQuery(value)
+          const city = cities.find(c => c.label.toLocaleLowerCase('en-US') === value.toLocaleLowerCase('en-US'))
+          if (city) onSelect(city)
+        }} />
+      <datalist id={listId}>{cities.map(c => <option key={c.id} value={c.label} />)}</datalist>
+    </>}
+  </Tooltip>
 }

@@ -47,7 +47,7 @@ test('trends handle loading, retry, keyboard years, and geographic coverage', as
   })
   await page.goto('/')
   await expect(page.locator('.socioeconomic')).toHaveCount(0)
-  const selector = page.getByLabel('Choose a state or territory')
+  const selector = page.getByLabel('Explore a state or territory')
   await selector.selectOption('48')
   await expect(page.getByText('Loading socioeconomic trends…')).toBeVisible()
   release()

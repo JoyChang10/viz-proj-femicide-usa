@@ -63,7 +63,7 @@ async function openEveryDot(page: Page) {
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByLabel('Choose a state or territory')).toBeVisible()
+  await expect(page.getByLabel('Explore a state or territory')).toBeVisible()
 })
 
 test('one-case city opens its profile directly, closes reliably, and reopens from its city marker', async ({ page }) => {

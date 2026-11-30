@@ -29,13 +29,10 @@ export default function App() {
       stateFips={state}
       onStateChange={selectState}
       renderTrends={state => <SocioeconomicSection state={state} />}
-      renderLayout={(content, resetControl) => <>
+      renderLayout={content => <>
         <header className="site-header">
-          <div>
-            <h1>Femicide in the U.S.</h1>
-            <p className="site-intro">Exploring femicide in the United States through national homicide records and individually documented cases spanning the 1950s to 2026.</p>
-          </div>
-          {resetControl}
+          <h1>Femicide in the U.S.</h1>
+          <p className="site-intro">Exploring femicide in the United States through national homicide records and individually documented cases spanning the 1950s to 2026.</p>
         </header>
         <main>{content}<DemographicsSection embedded /></main>
       </>}

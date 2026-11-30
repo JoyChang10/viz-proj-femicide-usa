@@ -25,7 +25,7 @@ export async function revealCityCounty(page: Page, city: City) {
   const fips = geo.cityCounty[city.id]
   if (!fips) throw new Error(`No validated county association for ${city.label}`)
   await page.getByRole('button', { name: 'Reset Map', exact: true }).click()
-  await page.getByLabel('Choose a state or territory').selectOption(fips.slice(0, 2))
+  await page.getByLabel('Explore a state or territory').selectOption(fips.slice(0, 2))
   await selectCounty(page, fips)
   await expect(page.getByText('City list', { exact: true })).toBeVisible()
 }

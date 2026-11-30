@@ -42,7 +42,7 @@ test('focused wheel zoom drills from the nation to a state, county, and single c
   await page.goto('/')
   const texas = page.locator('.national-overview [data-area-fips="48"]')
   await expect(texas).toHaveAttribute('data-rate', '2.56')
-  const state = page.getByLabel('Choose a state or territory')
+  const state = page.getByLabel('Explore a state or territory')
   const point = await interior(texas)
   await page.mouse.move(point.x, point.y)
   await page.mouse.wheel(0, -135)
@@ -64,6 +64,8 @@ test('focused wheel zoom drills from the nation to a state, county, and single c
     () => page.locator('#city-title').isVisible())
   await expect(page.locator('#city-title')).toHaveText('Abilene, TX')
   await expect(page.locator('.victim-dot')).toHaveCount(13)
+  // Let the wheel gesture settle before starting a separate zoom-out gesture.
+  await page.waitForTimeout(500)
   for (let index = 0; index < 4 && await page.locator('#city-title').isVisible(); index++) {
     await page.getByRole('button', { name: 'Zoom out' }).click()
   }

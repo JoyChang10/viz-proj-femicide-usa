@@ -19,7 +19,7 @@ interface MapSectionProps {
   stateFips?: string | null
   onStateChange?: (stateFips?: string) => void
   renderTrends?: (state: { fips: string; name: string }) => ReactNode
-  renderLayout?: (content: ReactNode, resetControl: ReactNode) => ReactNode
+  renderLayout?: (content: ReactNode) => ReactNode
 }
 
 export function MapSection({ stateFips, onStateChange, renderTrends, renderLayout }: MapSectionProps) {
@@ -133,21 +133,26 @@ export function MapSection({ stateFips, onStateChange, renderTrends, renderLayou
   const areas = state ? counties ?? EMPTY_AREAS : geo?.states ?? EMPTY_AREAS
   const showTrends = !!state && panel === 'trends' && !!renderTrends
   const statsArea = showTrends ? state : county ?? state
-  const resetControl = <button className="primary-action reset-button" onClick={reset} disabled={!geo}>Reset Map</button>
+  const reportedCount = statsArea ? statsArea.properties.count : geo?.metadata.count ?? null
   const content = !data || !geo ? <div className="loading-state" role={error ? 'alert' : 'status'}>
       {error ? <><h2>Data could not be loaded</h2><p>{error}</p><button onClick={() => setIndexAttempt(v => v + 1)}>Retry loading</button></> : 'Loading geographic data…'}
     </div> : <>
-      <div className="map-controls" aria-label="Map exploration controls">
-        <div className="map-control">
-          <label htmlFor="state-select">Choose a state or territory</label>
-          <select id="state-select" value={state?.properties.fips ?? ''} onChange={event => {
-            const next = geo.states.features.find(f => f.properties.fips === event.target.value)
-            if (next) selectState(next)
-          }}>
-            <option value="" disabled>Choose a state…</option>
-            {[...geo.states.features].sort((a, b) => a.properties.name.localeCompare(b.properties.name)).map(f => <option key={f.properties.fips} value={f.properties.fips}>{f.properties.name}</option>)}
-          </select>
-        </div>
+      <div className="map-controls" role="group" aria-label="Map exploration controls">
+        <Tooltip text="Explore socioeconomic trends and individual victim profiles." className="map-control state-picker">
+          {descriptionId => <>
+            <label className="sr-only" htmlFor="state-select">Explore a state or territory</label>
+            <svg className="toolbar-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.25" />
+            </svg>
+            <select id="state-select" value={state?.properties.fips ?? ''} aria-describedby={descriptionId} onChange={event => {
+              const next = geo.states.features.find(f => f.properties.fips === event.target.value)
+              if (next) selectState(next)
+            }}>
+              <option value="" disabled>Explore a state or territory</option>
+              {[...geo.states.features].sort((a, b) => a.properties.name.localeCompare(b.properties.name)).map(f => <option key={f.properties.fips} value={f.properties.fips}>{f.properties.name}</option>)}
+            </select>
+          </>}
+        </Tooltip>
         <CityProfileSearch cities={data.cities} selectedCity={city} onSelect={next => {
           if (next.id === city?.id) return
           const countyFips = geo.cityCounty[next.id]
@@ -161,6 +166,12 @@ export function MapSection({ stateFips, onStateChange, renderTrends, renderLayou
           setCounty(targetState === state ? counties?.features.find(area => area.properties.fips === countyFips) : undefined)
           selectCity(next)
         }} />
+        <button type="button" className="reset-button" onClick={reset}>
+          <svg className="toolbar-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 9a7.5 7.5 0 1 1-.15 5.5M5 4v5h5" />
+          </svg>
+          Reset Map
+        </button>
       </div>
       <div className="explorer">
         <CityMap cities={data.cities} visibleCities={visibleCities} selectedCity={city} onSelect={selectCity} resetVersion={resetVersion}
@@ -173,18 +184,18 @@ export function MapSection({ stateFips, onStateChange, renderTrends, renderLayou
             {city && <button type="button" onClick={closeCity}><span aria-hidden="true">←</span> {county?.properties.name ?? `${state.properties.name} counties`}</button>}
           </nav>}
           {(!city || showTrends) && <div className="area-statistics">
-              <h2 id="area-title">{statsArea?.properties.name ?? 'National victim count'}</h2>
+            <h2 id="area-title">{statsArea?.properties.name ?? 'National victim count'}</h2>
+            <div className="area-statistic">
               <div className="count-line">
-                <span className="area-count" data-testid="shr-count">{countText(statsArea ? statsArea.properties.count : geo.metadata.count)}</span>
-                <span className="count-label">Reported victims</span>
+                <span className="area-count" data-missing={reportedCount === null} data-testid="shr-count">{countText(reportedCount)}</span>
+                <span className="count-years">{years}</span>
                 <Tooltip text={countDefinition} className="count-tooltip">
                   {descriptionId => <button className="count-info" type="button" aria-label="About reported victims"
                     aria-describedby={descriptionId} onClick={event => event.currentTarget.focus()}>i</button>}
                 </Tooltip>
               </div>
-              <p className="count-years">{years}</p>
-              <p className="count-source">{FBI_COUNT_SOURCE}</p>
-              <p className="count-context">Female homicide victims with a recorded male offender. These records do not establish gender motivation.</p>
+              <p className="count-label">Reported female victims · male offender recorded</p>
+            </div>
           </div>}
           {state && renderTrends && <div className="panel-control" role="group" aria-label="Information view">
             <button type="button" aria-pressed={showTrends} aria-controls="trends-panel" onClick={() => setPanel('trends')}>Socioeconomic Trends</button>
@@ -194,7 +205,8 @@ export function MapSection({ stateFips, onStateChange, renderTrends, renderLayou
             ? <div className="county-status" role="alert"><p>{countyError}</p><button onClick={() => setCountyAttempt(v => v + 1)}>Retry counties</button></div>
             : !counties ? <p className="county-status" role="status">Loading counties…</p>
               : !counties.features.length && <p className="county-status">County boundaries are unavailable for this territory.</p>)}
-          {state && renderTrends && <div className="sidebar-scroll trends-scroll" id="trends-panel" hidden={!showTrends}>
+          {state && renderTrends && <div className="sidebar-scroll trends-scroll" id="trends-panel"
+            role="region" aria-label="Socioeconomic trend charts" tabIndex={0} hidden={!showTrends}>
             {renderTrends(state.properties)}
           </div>}
           <div className="profiles-pane" id="profiles-panel" hidden={showTrends}>
@@ -206,7 +218,7 @@ export function MapSection({ stateFips, onStateChange, renderTrends, renderLayou
               </> : !county ? <>
                 <div className="state-profile-guide">
                   <p><strong>Behind every number is a person.</strong></p>
-                  <p>Click or zoom into a county. Select a city marker to explore individual stories.</p>
+                  <p>Explore the map to discover individual victims’ stories.</p>
                 </div>
                 {!!counties?.features.length && <details className="geography-list">
                   <summary>County list</summary>
@@ -223,7 +235,7 @@ export function MapSection({ stateFips, onStateChange, renderTrends, renderLayou
                 </> : <div className="county-profiles">
                 <h3>Individual Victim Profiles</h3>
                 <p className="profile-availability" data-testid="profile-count"><strong>{number(profileCount)}</strong> documented {profileCount === 1 ? 'case' : 'cases'} · <strong>{number(visibleCities.length)}</strong> {visibleCities.length === 1 ? 'city' : 'cities'}</p>
-                <p className="muted">These documented cases come from a separate collection.</p>
+                <p className="muted">Women Count USA</p>
                 {visibleCities.length > 0 ? <details className="geography-list"><summary>City list</summary><label className="sr-only" htmlFor="city-select">Choose a city</label>
                   <select id="city-select" value="" onChange={e => { const next = visibleCities.find(c => c.id === e.target.value); if (next) selectCity(next) }}>
                     <option value="" disabled>Choose a city…</option>
@@ -244,7 +256,7 @@ export function MapSection({ stateFips, onStateChange, renderTrends, renderLayou
         <details><summary>Sources, geography, and limitations</summary>
           {!state && !city && <p><strong>State rates</strong> use reported female homicide victims divided by the same year’s female population, multiplied by 100,000. The map shows the latest year in the supplied state-rate dataset. The rate includes female victims regardless of recorded offender sex and does not establish gender motivation.</p>}
           <p><strong>{FBI_COUNT_SOURCE} ({years})</strong> provide aggregate counts of reported female homicide victims with a recorded male offender. The counts use a cleaned county-year table. Geographic reporting coverage varies, and missing county-years remain unfilled.</p>
-          <p><strong>Women Count USA (1950s–2026)</strong> provides individually documented cases. The datasets have not been matched or deduplicated across sources, and some cases may appear in both. Each dataset has its own coverage and definitions.</p>
+          <p><strong>Women Count USA (1950s–2026)</strong> provides the selected documented cases available through city search and profile markers. The datasets have not been matched or deduplicated across sources, and some cases may appear in both. Each dataset has its own coverage and definitions.</p>
           <p>County boundaries: 2010 Census geography, with a 2024 Guam supplement. Historical FIPS codes are retained; these are not year-specific boundaries. No historical counts were reassigned to current counties.</p>
           <p>Individual profiles are assigned to counties using representative city locations. Cities can span county borders, and these assignments do not verify the county of an incident. {number(data.metadata.unmappedCases)} original records have no resolved city location, and {number(geo.metadata.unassignedCities)} mapped cities could not be reliably associated with this county geography.</p>
           <p>Some nearby city markers form clusters. Select a cluster to zoom, or use the county’s city list.</p>
@@ -252,5 +264,5 @@ export function MapSection({ stateFips, onStateChange, renderTrends, renderLayou
         </details>
       </div>
     </>
-  return renderLayout ? renderLayout(content, resetControl) : <section>{resetControl}{content}</section>
+  return renderLayout ? renderLayout(content) : <section>{content}</section>
 }

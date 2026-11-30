@@ -98,7 +98,7 @@ test('national overview fits the 50 states and DC, stays fixed, and has interact
 test('Alaska and Hawaii retain real county/city locations and correct profiles', async ({ page }) => {
   for (const [state, county, label] of [['02', '02020', 'Anchorage, AK'], ['15', '15003', 'Honolulu, HI']]) {
     await page.goto('/')
-    await page.getByLabel('Choose a state or territory').selectOption(state)
+    await page.getByLabel('Explore a state or territory').selectOption(state)
     await selectCounty(page, county)
     const city = data.cities.find(c => c.label === label)!
     await selectCountyCity(page, city.id)
@@ -118,7 +118,7 @@ test('Alaska and Hawaii retain real county/city locations and correct profiles',
 
 test('state navigation is bounded and zoom controls return to the overview', async ({ page }) => {
   await page.goto('/')
-  await page.getByLabel('Choose a state or territory').selectOption('48')
+  await page.getByLabel('Explore a state or territory').selectOption('48')
   await expect(page.locator('path[data-level=county]').first()).toBeVisible()
   await page.getByRole('button', { name: 'Zoom in', exact: true }).click()
   const map = page.locator('.city-map'), pane = page.locator('.leaflet-map-pane')
