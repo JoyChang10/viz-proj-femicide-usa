@@ -10,7 +10,7 @@ const houston = data.cities.find(c => c.label === 'Houston, TX')!
 const houstonCases = JSON.parse(readFileSync(`public/data/cities/${houston.id}.json`, 'utf8')).cases as VictimCase[]
 const texas = JSON.parse(readFileSync('public/data/shr/counties/48.geojson', 'utf8')) as Areas
 
-test('state and county choropleths use SHR totals, dynamic legends and distinct missing/zero colors', async ({ page }) => {
+test('the national count and county choropleth retain SHR totals and distinct missing/zero colors', async ({ page }) => {
   const scale = createCountScale(texas.features)
   expect(scale.color(null)).toBe(MISSING_COLOR)
   expect(scale.color(0)).toBe(ZERO_COLOR)
@@ -19,13 +19,13 @@ test('state and county choropleths use SHR totals, dynamic legends and distinct 
   await expect(page.locator('path[data-level=state]')).toHaveCount(geo.states.features.filter(f => Number(f.properties.fips) <= 56).length)
   await expect(page.locator('.single-city-marker,.case-cluster-marker')).toHaveCount(0)
   const tx = geo.states.features.find(f => f.properties.fips === '48')!
-  await expect(page.locator('[data-area-fips="48"]')).toHaveAttribute('data-count', String(tx.properties.count))
-  await expect(page.getByLabel('state count legend')).toContainText('1976–2024')
   const sidebar = page.getByRole('complementary', { name: 'Geographic statistics and individual profiles' })
   const map = page.locator('.map-frame')
   const trends = sidebar.getByRole('link', { name: 'Socioeconomic Trends' })
   const demographics = sidebar.getByRole('link', { name: 'Victim Demographics' })
   await expect(sidebar.getByTestId('shr-count')).toHaveText(geo.metadata.count.toLocaleString('en-US'))
+  await expect(sidebar.getByRole('heading', { name: 'National victim count' })).toBeVisible()
+  await expect(sidebar.getByText('1976–2024')).toBeVisible()
   await expect(sidebar.getByText('Select a state to explore its counties.')).toBeVisible()
   expect((await map.boundingBox())!.width / (await sidebar.boundingBox())!.width).toBeCloseTo(7 / 3, 1)
   await expect(trends).toHaveCount(0)
@@ -62,6 +62,7 @@ test('state and county choropleths use SHR totals, dynamic legends and distinct 
   await expect(trends).toBeVisible()
   await expect(page.locator('.single-city-marker,.case-cluster-marker')).toHaveCount(0)
   await page.getByRole('button',{name:'All States',exact:true}).click()
+  await expect(page.getByLabel('State rate legend')).toContainText('2024')
   await expect(trends).toHaveCount(0)
   await expect(page.locator('path[data-level=state]')).toHaveCount(geo.states.features.filter(f => Number(f.properties.fips) <= 56).length)
 })

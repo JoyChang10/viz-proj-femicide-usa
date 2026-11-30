@@ -104,7 +104,7 @@ export function CityMap({ cities, visibleCities, onSelect, selectedCity, resetVe
       {detailed && <ClusteredCityMarkers index={index} cities={displayCities} scaleCities={cities} onSelect={onSelect} selectedId={selectedCity?.id} />}
       <MapControls selectedCity={selectedCity} index={index} focusArea={focusArea} county={county} stateOverview={stateOverview} onNational={onNational} />
     </MapContainer>}
-    <ChoroplethLegend areas={areas} level={state ? 'county' : 'state'} years={years} profiles={detailed} />
+    {!overview && <ChoroplethLegend areas={areas} level={state ? 'county' : 'state'} years={years} profiles={detailed} />}
     {detailed && tileError && <p className="tile-warning" role="status">Some background tiles could not load. Geographic data remains available.</p>}
   </div>
 }

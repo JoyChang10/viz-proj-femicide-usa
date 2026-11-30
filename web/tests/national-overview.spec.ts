@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { geographicDisplayArea } from '../src/sections/map/lib/mapGeometry'
-import { createCountScale } from '../src/sections/map/lib/countScale'
+import { createRateScale, MISSING_RATE_COLOR, ZERO_RATE_COLOR, type StateRates } from '../src/sections/map/lib/stateRates'
 import type { GeographyData } from '../src/shared/geography'
 import type { DataIndex } from '../src/shared/types'
 
@@ -9,11 +9,60 @@ test.describe.configure({ timeout: 90_000 })
 
 const geo = JSON.parse(readFileSync('public/data/shr/index.json', 'utf8')) as GeographyData
 const data = JSON.parse(readFileSync('public/data/index.json', 'utf8')) as DataIndex
+const stateRates = JSON.parse(readFileSync('public/data/state-rates.json', 'utf8')) as StateRates
+
+test('national rate shading and labels match the published 2024 dataset by FIPS', async ({ page }) => {
+  const fips = geo.states.features.filter(area => Number(area.properties.fips) <= 56).map(area => area.properties.fips)
+  expect(Object.keys(stateRates.rates).sort()).toEqual(fips.sort())
+  expect(stateRates.year).toBe(2024)
+  const values = Object.values(stateRates.rates)
+  expect(values.every(rate => rate !== null && Number.isFinite(rate) && rate > 0)).toBe(true)
+  const scale = createRateScale(values)
+  expect([scale.min, scale.max]).toEqual([0.69, 5.14])
+
+  await page.goto('/')
+  const legend = page.getByLabel('State rate legend')
+  await expect(legend).toContainText('2024')
+  await expect(legend).toContainText('Female homicide victims per 100,000 women')
+  await expect(legend.locator('.legend-values span')).toHaveText(['0.69', '5.14'])
+  const overview = page.locator('.national-overview')
+  const mapped = await overview.locator('path').evaluateAll(paths => paths.map(path => ({
+    fips: path.getAttribute('data-area-fips'),
+    rate: path.getAttribute('data-rate'),
+    fill: path.getAttribute('fill'),
+  })))
+  expect(mapped).toHaveLength(51)
+  for (const { fips, rate, fill } of mapped) {
+    const expected = stateRates.rates[fips!]
+    expect(rate).toBe(String(expected))
+    expect(fill).toBe(scale.color(expected))
+  }
+  await overview.locator('[data-area-fips="48"]').focus()
+  await expect(page.getByRole('tooltip')).toHaveText('Texas · 2.56 female homicide victims per 100,000 women · 2024')
+})
+
+test('the national view retries rate requests and distinguishes zero from missing data', async ({ page }) => {
+  let unavailable = true
+  await page.route('**/data/state-rates.json', route => route.fulfill(unavailable ? { status: 503 } : {
+    json: { ...stateRates, rates: { ...stateRates.rates, '48': 0, '53': null } },
+  }))
+  await page.goto('/')
+  await expect(page.getByRole('alert')).toContainText('State rates could not be loaded.')
+  unavailable = false
+  await page.getByRole('button', { name: 'Retry rates' }).click()
+  const texas = page.locator('.national-overview [data-area-fips="48"]')
+  const washington = page.locator('.national-overview [data-area-fips="53"]')
+  await expect(texas).toHaveAttribute('fill', ZERO_RATE_COLOR)
+  await expect(texas).toHaveAttribute('aria-label', /0 female homicide victims/)
+  await expect(washington).toHaveAttribute('fill', MISSING_RATE_COLOR)
+  await expect(washington).toHaveAttribute('aria-label', /No rate data/)
+})
 
 test('national overview fits the 50 states and DC, stays fixed, and has interactive Alaska/Hawaii insets', async ({ page }) => {
   await page.goto('/')
   const overview = page.locator('.national-overview')
   await expect(overview).toBeVisible()
+  await expect(page.getByLabel('State rate legend')).toContainText('2024')
   await expect(overview.locator('path[data-level=state]')).toHaveCount(51)
   await expect(page.locator('.leaflet-tile')).toHaveCount(0)
   const paths = await overview.locator('path').evaluateAll(nodes => nodes.map(n => n.getAttribute('d')))
@@ -85,7 +134,7 @@ test('state navigation is bounded and zoom controls return to the overview', asy
 })
 
 test('insets remain visible on small screens and cyan scale stays continuous', async ({ page }) => {
-  const scale = createCountScale(geo.states.features)
+  const scale = createRateScale(Object.values(stateRates.rates))
   expect(scale.color(scale.min)).toMatch(/^hsl\(187,/)
   expect(scale.color(scale.max)).not.toBe(scale.color(scale.min))
   const alaska = geo.states.features.find(f => f.properties.fips === '02')!
@@ -96,7 +145,9 @@ test('insets remain visible on small screens and cyan scale stays continuous', a
   expect(numbers).toContain('-17')
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
-  const overview = page.locator('.national-overview'), bounds = (await overview.boundingBox())!
+  const overview = page.locator('.national-overview')
+  await expect(page.getByLabel('State rate legend')).toContainText('2024')
+  const bounds = (await overview.boundingBox())!
   for (const fips of ['02', '15']) {
     const inset = overview.locator(`[data-area-fips="${fips}"]`)
     await expect(inset).toBeVisible()

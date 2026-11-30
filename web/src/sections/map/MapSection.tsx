@@ -159,7 +159,7 @@ export function MapSection({ initialState = null, onStateChange, renderStateLink
           <div className="sidebar-scroll" ref={cityScroll} hidden={!!record}>
             {city ? <VictimDotGrid key={city.id} city={city} cases={cases} loading={loadingCases} error={caseError}
               selectedId={selectedCaseId} onClose={closeCity} onRetry={() => setCaseAttempt(v => v + 1)} onSelect={selectRecord} /> : <>
-              <h2 id="area-title">{county?.properties.name ?? state?.properties.name ?? 'Reported femicide counts'}</h2>
+              <h2 id="area-title">{county?.properties.name ?? state?.properties.name ?? 'National victim count'}</h2>
               <div className="count-line">
                 <span className="area-count" data-testid="shr-count">{countText(county ? county.properties.count : state ? state.properties.count : geo.metadata.count)}</span>
                 <span className="count-label">Reported victims</span>
@@ -205,8 +205,11 @@ export function MapSection({ initialState = null, onStateChange, renderStateLink
         </aside>
       </div>
       <div className="method-note">
-        <p>Shading shows reported counts, not population-adjusted risk. Missing data is not zero.</p>
+        <p>{!state && !city
+          ? 'State shading shows annual rates per 100,000 women. The national victim count is a separate statistic for the period shown in the sidebar. Missing data is not zero.'
+          : 'Shading shows reported counts, not population-adjusted risk. Missing data is not zero.'}</p>
         <details><summary>Sources, geography, and limitations</summary>
+          {!state && !city && <p><strong>State rates</strong> use reported female homicide victims divided by the same year’s female population, multiplied by 100,000. The map shows the latest year in the supplied state-rate dataset. The rate includes female victims regardless of recorded offender sex and does not establish gender motivation.</p>}
           <p><strong>{FBI_COUNT_SOURCE} ({years})</strong> provide aggregate counts of reported female homicide victims with a recorded male offender. The counts use a cleaned county-year table. Geographic reporting coverage varies, and missing county-years remain unfilled.</p>
           <p><strong>Women Count USA (1950s–2026)</strong> provides individually documented cases. The datasets have not been matched or deduplicated across sources, and some cases may appear in both. Each dataset has its own coverage and definitions.</p>
           <p>County boundaries: 2010 Census geography, with a 2024 Guam supplement. Historical FIPS codes are retained; these are not year-specific boundaries. No historical counts were reassigned to current counties.</p>

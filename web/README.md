@@ -1,8 +1,10 @@
 # Women Count geographic explorer
 
-The primary map shows **reported female homicide victims with a recorded male
-offender**, using the cleaned SHR county-year table summed across 1976–2024.
-This measure does not establish gender motivation. Women Count USA provides a
+The national map shows **2024 female homicide victims per 100,000 women**.
+The sidebar and geographic drill-downs retain counts of **reported female
+homicide victims with a recorded male offender**, using the cleaned SHR
+county-year table summed across 1976–2024.
+These measures do not establish gender motivation. Women Count USA provides a
 separate collection of detailed case profiles. These datasets are not matched
 record by record and their totals are not expected to agree.
 
@@ -49,7 +51,7 @@ only needs Node.js. Map count colors are defined separately.
 
 1. The fixed national view uses an Albers U.S. display projection with interactive
    Alaska and Hawaii insets. It shows the 50 states and D.C. without a surrounding
-   world basemap. Hover for state name/count, then click a state or use its dropdown
+   world basemap. Hover for the state name and rate, then click a state or use its dropdown
    to reveal counties. Territories remain available from the dropdown.
 2. County shading uses the same sequential cyan palette, with a new scale calculated
    from that state's actual positive counts. The legend shows the displayed
@@ -80,6 +82,13 @@ are not filled with zero. County geography uses a consistent 2010 Census layer,
 with a 2024 Guam supplement, because the supplied FIPS retain retired counties.
 These are generalized display boundaries, not year-specific or survey-grade
 boundaries. No historical counts are allocated to successor counties.
+
+`public/data/state-rates.json` contains the latest year (2024) from
+`femicide_state_rate.csv`. It joins `female_victims_per_100k_women` to the
+50 states and D.C. by two-digit `state_fips`. The rates use
+`female_victims / pop_female × 100,000`, rounded to two decimals.
+Territories remain in the geographic dropdown and have no 2024 rate in the CSV.
+The national turquoise scale is continuous across the positive 2024 rates.
 
 Representative city associations require both a GeoNames administrative county
 code and containment in the corresponding Census polygon. A city location does

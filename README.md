@@ -1,8 +1,9 @@
 # Women Count geographic explorer
 
-An interactive U.S. state/county choropleth of reported female homicide victims
-with a recorded male offender (cleaned SHR, 1976–2024), with separate Women Count
-USA city grids and individual profiles. The application uses React, TypeScript,
+A national choropleth of 2024 female homicide rates per 100,000 women, with
+state and county drill-downs using reported female victims with a recorded male
+offender (cleaned SHR, 1976–2024). Women Count USA provides separate city grids
+and individual profiles. The application uses React, TypeScript,
 Vite, Leaflet, and Supercluster. See [SHR geography documentation](data/shr_geography/README.md)
 for processed files, official boundaries, and validation results.
 

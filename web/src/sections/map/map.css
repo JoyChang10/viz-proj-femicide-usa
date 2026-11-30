@@ -143,6 +143,7 @@
 .national-overview path:hover, .national-overview path:focus-visible { stroke: var(--gold); stroke-width: 2.5px; outline: none; }
 .national-overview path:focus-visible { stroke: var(--near-black); }
 .national-frame .choropleth-legend, .state-frame .choropleth-legend { position: static; align-self: flex-end; flex-shrink: 0; margin: 0 12px 10px; background: transparent; padding: 5px 8px; }
+.national-frame .choropleth-legend button { pointer-events: auto; }
 .inset-label { fill: var(--near-black); font-size: 12px; pointer-events: none; }
 .national-tooltip { position: absolute; z-index: 2; pointer-events: none; max-width: 240px; padding: 6px 9px; background: #fffefb; color: var(--near-black); box-shadow: 0 1px 5px color-mix(in srgb, var(--near-black) 18.82%, transparent); font-size: 12px; }
 .leaflet-control-zoom a { color: var(--near-black); }
