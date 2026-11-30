@@ -7,6 +7,14 @@ and individual profiles. The application uses React, TypeScript,
 Vite, Leaflet, and Supercluster. See [SHR geography documentation](data/shr_geography/README.md)
 for processed files, official boundaries, and validation results.
 
+The single-page dashboard keeps the map on the left and state trends or
+profiles on the right, with a stacked layout on smaller screens. Click a map
+target or zoom in over a clear target to drill down. State selection opens
+Socioeconomic Trends. County and city selection opens Individual Profiles.
+The panel control preserves the current map position and open profile, and the
+charts always represent the selected state. Victim Demographics has a
+full-width section below the explorer.
+
 ## Local development
 
 With Node.js 24 installed:
@@ -34,10 +42,10 @@ web/src/
 ```
 
 - **Map, geographic navigation, city search, and victim profiles** — start in `sections/map/MapSection.tsx`. Map components, utilities, and CSS live alongside it.
-- **Socioeconomic trends** — start in `sections/socioeconomic/SocioeconomicSection.tsx`, the current placeholder.
+- **Socioeconomic trends** — start in `sections/socioeconomic/SocioeconomicSection.tsx`. The chart and aggregation code sits alongside it. See [trend data provenance](web/README.md#socioeconomic-trends).
 - **Victim demographics** — start in `sections/demographics/DemographicsSection.tsx`, the current placeholder.
 - **Shared styling and code** — use `shared/` for global CSS, reusable components, data loaders, and types. Update brand colors in `web/theme.py` and run `npm run prepare:palette` from `web/`.
-- **Overall layout and navigation** — use `App.tsx` for the page shell, analysis links, and selected state in the URL. `main.tsx` mounts the app and loads global styles.
+- **Overall layout and navigation** — use `App.tsx` for the page shell and shared selected-state FIPS in the URL. `main.tsx` mounts the app and loads global styles.
 
 ## Cloudflare Workers deployment
 

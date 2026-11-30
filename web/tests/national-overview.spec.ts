@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { selectCounty, selectCountyCity } from './helpers'
 import { readFileSync } from 'node:fs'
 import { geographicDisplayArea } from '../src/sections/map/lib/mapGeometry'
 import { createRateScale, MISSING_RATE_COLOR, ZERO_RATE_COLOR, type StateRates } from '../src/sections/map/lib/stateRates'
@@ -86,7 +87,7 @@ test('national overview fits the 50 states and DC, stays fixed, and has interact
     await area.focus()
     await expect(page.getByRole('tooltip')).toContainText(name)
     await page.keyboard.press('Enter')
-    await expect(page.getByLabel('Choose a county', { exact: true })).toBeVisible()
+    await expect(page.locator('path[data-level=county]').first()).toBeVisible()
     await expect(page.locator('#area-title')).toHaveText(name)
     await page.getByRole('button', { name: 'Zoom out', exact: true }).click()
     await expect(overview).toBeVisible()
@@ -98,9 +99,9 @@ test('Alaska and Hawaii retain real county/city locations and correct profiles',
   for (const [state, county, label] of [['02', '02020', 'Anchorage, AK'], ['15', '15003', 'Honolulu, HI']]) {
     await page.goto('/')
     await page.getByLabel('Choose a state or territory').selectOption(state)
-    await page.getByLabel('Choose a county', { exact: true }).selectOption(county)
+    await selectCounty(page, county)
     const city = data.cities.find(c => c.label === label)!
-    await page.getByLabel('Choose a city', { exact: true }).selectOption(city.id)
+    await selectCountyCity(page, city.id)
     await expect(page.locator('.victim-dot')).toHaveCount(city.caseCount)
     const marker = page.locator(`.single-city-marker:has([data-city-id="${city.id}"])`)
     await expect(marker).toBeVisible()
@@ -118,7 +119,7 @@ test('Alaska and Hawaii retain real county/city locations and correct profiles',
 test('state navigation is bounded and zoom controls return to the overview', async ({ page }) => {
   await page.goto('/')
   await page.getByLabel('Choose a state or territory').selectOption('48')
-  await expect(page.getByLabel('Choose a county', { exact: true })).toBeVisible()
+  await expect(page.locator('path[data-level=county]').first()).toBeVisible()
   await page.getByRole('button', { name: 'Zoom in', exact: true }).click()
   const map = page.locator('.city-map'), pane = page.locator('.leaflet-map-pane')
   const before = await pane.getAttribute('style'), box = (await map.boundingBox())!

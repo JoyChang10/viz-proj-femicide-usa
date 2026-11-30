@@ -10,7 +10,7 @@ export function VictimProfile({ record, onClose }: { record: VictimCase; onClose
     const previous = document.activeElement as HTMLElement | null
     close.current?.focus()
     const handleKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') { event.preventDefault(); onClose() }
+      if (event.key === 'Escape' && !close.current?.closest('[hidden]')) { event.preventDefault(); onClose() }
     }
     document.addEventListener('keydown', handleKey)
     return () => {

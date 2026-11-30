@@ -1,4 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
+import { selectCounty, selectCountyCity } from './helpers'
+import { readFileSync } from 'node:fs'
+import type { DataIndex } from '../src/shared/types'
 
 async function expectStateFits(page: Page) {
   const map = page.locator('.state-frame .city-map')
@@ -37,57 +40,57 @@ test('state and national counts have a compact label and accessible definition',
   await expect(definition).toBeHidden()
 })
 
-test('both analysis links show tooltips and return to the selected state', async ({ page }) => {
-  await page.goto('/')
-  await page.getByLabel('Choose a state or territory').selectOption('48')
-  const title = page.locator('#area-title')
-  const guide = page.locator('.state-profile-guide')
-  const county = page.getByLabel('Choose a county', { exact: true })
-  const topics = page.getByRole('group', { name: 'State analysis pages' })
-  const guideBox = (await guide.boundingBox())!
-  const countyBox = (await county.boundingBox())!
-  const topicsBox = (await topics.boundingBox())!
-  expect(guideBox.y + guideBox.height).toBeLessThan(countyBox.y)
-  expect(countyBox.y + countyBox.height).toBeLessThan(topicsBox.y)
-
-  for (const [name, description] of [
-    ['Socioeconomic Trends', 'Explore homicide rates alongside changes in socioeconomic conditions.'],
-    ['Victim Demographics', "Explore patterns in victims' age, race, and other demographic characteristics."],
-  ]) {
-    const link = topics.getByRole('link', { name })
-    await link.hover()
-    await expect(topics.getByRole('tooltip')).toHaveText(description)
-    await page.mouse.move(0, 0)
-    await link.focus()
-    await expect(topics.getByRole('tooltip')).toHaveText(description)
-    await page.keyboard.press('Enter')
-    await expect(page.getByRole('heading', { name, level: 1 })).toBeVisible()
-    await expect(page.locator('.map-frame')).toHaveCount(0)
-    await page.getByRole('link', { name: 'Return to the map' }).click()
-    await expect(title).toHaveText('Texas')
-    await expect(county).toBeVisible()
-  }
+test('panel switching keeps the map, state trend series, and open profile', async ({ page }) => {
+  await page.goto('/?state=48&analysis=socioeconomic-trends')
+  await expect(page.getByRole('heading', { name: 'Texas trends' })).toBeVisible()
+  await expect(page).toHaveURL(/\?state=48$/)
+  await expect(page.getByRole('heading', { name: 'Victim Demographics' })).toBeVisible()
+  const trends = page.getByRole('button', { name: 'Socioeconomic Trends' })
+  const profiles = page.getByRole('button', { name: 'Individual Profiles', exact: true })
+  const trace = page.locator('.trend-state-line').first()
+  const original = await trace.getAttribute('d')
+  await selectCounty(page, '48201')
+  const data = JSON.parse(readFileSync('public/data/index.json', 'utf8')) as DataIndex
+  await selectCountyCity(page, data.cities.find(city => city.label === 'Houston, TX')!.id)
+  await page.locator('.victim-dot').first().click()
+  const record = page.getByTestId('victim-profile')
+  const id = await record.getAttribute('data-case-id')
+  const map = page.locator('.leaflet-map-pane')
+  const position = await map.getAttribute('style')
+  await trends.click()
+  await expect(trends).toHaveAttribute('aria-pressed', 'true')
+  await expect(record).toBeHidden()
+  await expect(trace).toHaveAttribute('d', original!)
+  await page.keyboard.press('Escape')
+  await profiles.click()
+  await expect(record).toHaveAttribute('data-case-id', id!)
+  await expect(record).toBeVisible()
+  await expect(map).toHaveAttribute('style', position!)
+  await page.getByLabel('Choose a state or territory').selectOption('53')
+  await expect(trends).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('heading', { name: 'Washington trends' })).toBeVisible()
+  await expect(trace).not.toHaveAttribute('d', original!)
+  await expect(record).toHaveCount(0)
 })
 
 test('state fits after resizing and restores detailed tiles for county and city exploration', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 768 })
   await page.goto('/')
   const stateSelect = page.getByLabel('Choose a state or territory')
-  const countySelect = page.getByLabel('Choose a county', { exact: true })
   await stateSelect.selectOption('48')
-  await expect(countySelect).toBeVisible()
+  await expect(page.locator('path[data-level=county]').first()).toBeVisible()
   await expectStateFits(page)
   await expect(page.locator('.leaflet-tile')).toHaveCount(0)
-  await expect(page.getByRole('group', { name: 'State analysis pages' })).toBeInViewport({ ratio: 1 })
+  await expect(page.getByRole('group', { name: 'Information view' })).toBeInViewport({ ratio: 1 })
   await page.setViewportSize({ width: 390, height: 844 })
   await expectStateFits(page)
   await stateSelect.selectOption('02')
-  await expect(countySelect).toBeVisible()
+  await expect(page.locator('path[data-level=county]').first()).toBeVisible()
   await expectStateFits(page)
   await stateSelect.selectOption('15')
-  await expect(countySelect).toBeVisible()
+  await expect(page.locator('path[data-level=county]').first()).toBeVisible()
   await expectStateFits(page)
-  await countySelect.selectOption('15003')
+  await selectCounty(page, '15003')
   await expect(page.locator('.leaflet-tile').first()).toBeAttached()
   await expect(page.locator('.single-city-marker,.case-cluster-marker').first()).toBeVisible()
   await page.getByRole('button', { name: 'Hawaii Counties', exact: true }).click()

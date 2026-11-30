@@ -1,4 +1,4 @@
-import { chooseCity, revealCityCounty } from './helpers'
+import { chooseCity, revealCityCounty, selectCountyCity } from './helpers'
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import type { City, DataIndex, VictimCase } from '../src/shared/types'
@@ -75,7 +75,7 @@ test('one-case city opens its profile directly, closes reliably, and reopens fro
   await expect(page.locator(dots)).toHaveCount(0)
   const mapBefore = await page.locator('.leaflet-map-pane').getAttribute('style')
   await page.getByRole('button', { name: 'Close victim profile' }).click()
-  await expect(page.getByLabel('Choose a city')).toBeVisible()
+  await expect(page.getByText('City list', { exact: true })).toBeVisible()
   expect(await page.locator('.leaflet-map-pane').getAttribute('style')).toBe(mapBefore)
   await page.locator(`.single-city-marker:has([data-city-id="${single.id}"])`).click()
   await expect(profile).toHaveAttribute('data-case-id', expected.id)
@@ -105,7 +105,7 @@ for (const selected of [small, fifteen, large]) {
     expect(await page.locator(dots).evaluateAll(nodes => nodes.map(node => (node as HTMLElement).dataset.caseId))).toEqual(ids)
     await page.getByRole('button', { name: 'Close city cases' }).click()
     await expect(page.locator(dots)).toHaveCount(0)
-    await expect(page.getByLabel('Choose a city')).toBeVisible()
+    await expect(page.getByText('City list', { exact: true })).toBeVisible()
   })
 }
 
@@ -171,7 +171,7 @@ test('late single-case responses cannot replace a newer selected city', async ({
     await route.continue().catch(() => {})
   })
   await revealCityCounty(page, single)
-  await page.getByLabel('Choose a city').selectOption(single.id)
+  await selectCountyCity(page, single.id)
   await page.getByRole('button', { name: 'Close city cases' }).click()
   await choose(page, small)
   await expect(page.getByTestId('victim-profile')).toHaveCount(0)

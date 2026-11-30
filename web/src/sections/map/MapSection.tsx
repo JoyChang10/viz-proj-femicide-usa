@@ -16,16 +16,17 @@ const countText = (count: number | null) => count === null ? 'No reported data' 
 const countDefinition = `${FBI_COUNT_SOURCE}: reported female homicide victims with a recorded male offender. This measure does not establish gender motivation. Counts do not account for population size.`
 
 interface MapSectionProps {
-  initialState?: string | null
+  stateFips?: string | null
   onStateChange?: (stateFips?: string) => void
-  renderStateLinks?: (stateFips: string) => ReactNode
+  renderTrends?: (state: { fips: string; name: string }) => ReactNode
   renderLayout?: (content: ReactNode, resetControl: ReactNode) => ReactNode
 }
 
-export function MapSection({ initialState = null, onStateChange, renderStateLinks, renderLayout }: MapSectionProps) {
+export function MapSection({ stateFips, onStateChange, renderTrends, renderLayout }: MapSectionProps) {
   const [data, setData] = useState<DataIndex>()
   const [geo, setGeo] = useState<GeographyData>()
-  const [state, setState] = useState<AreaFeature>()
+  const state = geo?.states.features.find(area => area.properties.fips === stateFips)
+  const [panel, setPanel] = useState<'trends' | 'profiles'>('trends')
   const [county, setCounty] = useState<AreaFeature>()
   const [counties, setCounties] = useState<Areas>()
   const [countyError, setCountyError] = useState<string | null>(null)
@@ -51,10 +52,9 @@ export function MapSection({ initialState = null, onStateChange, renderStateLink
       if (controller.signal.aborted) return
       setData(next)
       setGeo(geography)
-      setState(geography.states.features.find(area => area.properties.fips === initialState))
     }).catch((err: Error) => { if (err.name !== 'AbortError') setError(err.message) })
     return () => controller.abort()
-  }, [indexAttempt, initialState])
+  }, [indexAttempt])
   useEffect(() => {
     setCounties(undefined); setCountyError(null)
     if (!state) return
@@ -87,15 +87,15 @@ export function MapSection({ initialState = null, onStateChange, renderStateLink
     setCaseError(null); setLoadingCases(false); savedScroll.current = 0; returnFocus.current = null
   }, [])
   const selectCity = useCallback((next: City) => {
+    if (next.id === city?.id) return
+    setPanel('profiles')
     returnFocus.current = null
-    const same = next.id === city?.id
     setRecord(undefined); setSelectedCaseId(undefined)
-    if (!same) { setCases([]); setCaseError(null); setLoadingCases(true) }
+    setCases([]); setCaseError(null); setLoadingCases(true)
     setCity(next); savedScroll.current = 0
     const scroll = getCityScroll()
     if (scroll) scroll.scrollTop = 0
-    if (same && cases.length === 1) selectRecord(cases[0])
-  }, [city?.id, cases, selectRecord, getCityScroll])
+  }, [city?.id, getCityScroll])
   const closeProfile = useCallback(() => {
     if (city?.caseCount === 1) closeCity()
     else setRecord(undefined)
@@ -108,25 +108,31 @@ export function MapSection({ initialState = null, onStateChange, renderStateLink
     }
   }, [record, getCityScroll])
   const selectState = useCallback((next: AreaFeature) => {
-    closeCity(); setCounty(undefined); setCounties(undefined); setState(next)
+    if (next.properties.fips === stateFips) return
+    closeCity(); setCounty(undefined); setCounties(undefined); setPanel('trends')
     onStateChange?.(next.properties.fips)
-  }, [closeCity, onStateChange])
-  const selectCounty = useCallback((next: AreaFeature) => { closeCity(); setCounty(next) }, [closeCity])
+  }, [closeCity, onStateChange, stateFips])
+  const selectCounty = useCallback((next: AreaFeature) => {
+    if (next.properties.fips === county?.properties.fips) return
+    closeCity(); setCounty(next); setPanel('profiles')
+  }, [closeCity, county?.properties.fips])
   const onSelectArea = useCallback((next: AreaFeature) => {
     if (state) selectCounty(next)
     else selectState(next)
   }, [state, selectCounty, selectState])
-  const reset = () => {
-    closeCity(); setCounty(undefined); setState(undefined); setCounties(undefined); setResetVersion(v => v + 1)
+  const reset = useCallback(() => {
+    closeCity(); setCounty(undefined); setCounties(undefined); setResetVersion(v => v + 1); setPanel('trends')
     onStateChange?.()
-  }
-  const backToState = () => {
-    closeCity(); setCounty(undefined); setState(previous => previous ? { ...previous } : undefined)
-  }
+  }, [closeCity, onStateChange])
+  const backToState = useCallback(() => {
+    closeCity(); setCounty(undefined)
+  }, [closeCity])
   const visibleCities = useMemo(() => !county || !geo || !data ? city ? [city] : [] : data.cities.filter(c => geo.cityCounty[c.id] === county.properties.fips), [county, geo, data, city])
   const profileCount = visibleCities.reduce((sum, c) => sum + c.caseCount, 0)
   const years = geo ? `${geo.metadata.yearMin}–${geo.metadata.yearMax}` : ''
   const areas = state ? counties ?? EMPTY_AREAS : geo?.states ?? EMPTY_AREAS
+  const showTrends = !!state && panel === 'trends' && !!renderTrends
+  const statsArea = showTrends ? state : county ?? state
   const resetControl = <button className="primary-action reset-button" onClick={reset} disabled={!geo}>Reset Map</button>
   const content = !data || !geo ? <div className="loading-state" role={error ? 'alert' : 'status'}>
       {error ? <><h2>Data could not be loaded</h2><p>{error}</p><button onClick={() => setIndexAttempt(v => v + 1)}>Retry loading</button></> : 'Loading geographic data…'}
@@ -143,25 +149,33 @@ export function MapSection({ initialState = null, onStateChange, renderStateLink
           </select>
         </div>
         <CityProfileSearch cities={data.cities} selectedCity={city} onSelect={next => {
-          setState(undefined); setCounty(undefined); selectCity(next)
-          onStateChange?.()
+          if (next.id === city?.id) return
+          const countyFips = geo.cityCounty[next.id]
+          const targetState = geo.states.features.find(area => countyFips
+            ? area.properties.fips === countyFips.slice(0, 2)
+            : area.properties.state_abb === next.label.slice(-2))
+          if (targetState !== state) {
+            setCounties(undefined)
+            onStateChange?.(targetState?.properties.fips)
+          }
+          setCounty(targetState === state ? counties?.features.find(area => area.properties.fips === countyFips) : undefined)
+          selectCity(next)
         }} />
       </div>
-      <div className={`explorer${state ? ' explorer-state' : ''}`}>
+      <div className="explorer">
         <CityMap cities={data.cities} visibleCities={visibleCities} selectedCity={city} onSelect={selectCity} resetVersion={resetVersion}
-          areas={areas} nationalStates={geo.states} state={state} county={county} onSelectArea={onSelectArea} onNational={reset} />
+          areas={areas} nationalStates={geo.states} state={state} county={county} onSelectArea={onSelectArea}
+          onNational={reset} onBackToState={backToState} onCloseCity={closeCity} />
         <aside className="explorer-sidebar" aria-label="Geographic statistics and individual profiles">
           {state && <nav className="geo-navigation" aria-label="Map navigation">
             <button type="button" onClick={reset}><span aria-hidden="true">←</span> All States</button>
             {county && <button type="button" onClick={backToState}><span aria-hidden="true">←</span> {state.properties.name} Counties</button>}
-            {city && <button type="button" onClick={closeCity}><span aria-hidden="true">←</span> {county?.properties.name}</button>}
+            {city && <button type="button" onClick={closeCity}><span aria-hidden="true">←</span> {county?.properties.name ?? `${state.properties.name} counties`}</button>}
           </nav>}
-          <div className="sidebar-scroll" ref={cityScroll} hidden={!!record}>
-            {city ? <VictimDotGrid key={city.id} city={city} cases={cases} loading={loadingCases} error={caseError}
-              selectedId={selectedCaseId} onClose={closeCity} onRetry={() => setCaseAttempt(v => v + 1)} onSelect={selectRecord} /> : <>
-              <h2 id="area-title">{county?.properties.name ?? state?.properties.name ?? 'National victim count'}</h2>
+          {(!city || showTrends) && <div className="area-statistics">
+              <h2 id="area-title">{statsArea?.properties.name ?? 'National victim count'}</h2>
               <div className="count-line">
-                <span className="area-count" data-testid="shr-count">{countText(county ? county.properties.count : state ? state.properties.count : geo.metadata.count)}</span>
+                <span className="area-count" data-testid="shr-count">{countText(statsArea ? statsArea.properties.count : geo.metadata.count)}</span>
                 <span className="count-label">Reported victims</span>
                 <Tooltip text={countDefinition} className="count-tooltip">
                   {descriptionId => <button className="count-info" type="button" aria-label="About reported victims"
@@ -171,37 +185,55 @@ export function MapSection({ initialState = null, onStateChange, renderStateLink
               <p className="count-years">{years}</p>
               <p className="count-source">{FBI_COUNT_SOURCE}</p>
               <p className="count-context">Female homicide victims with a recorded male offender. These records do not establish gender motivation.</p>
+          </div>}
+          {state && renderTrends && <div className="panel-control" role="group" aria-label="Information view">
+            <button type="button" aria-pressed={showTrends} aria-controls="trends-panel" onClick={() => setPanel('trends')}>Socioeconomic Trends</button>
+            <button type="button" aria-pressed={!showTrends} aria-controls="profiles-panel" onClick={() => setPanel('profiles')}>Individual Profiles</button>
+          </div>}
+          {state && !city && (countyError
+            ? <div className="county-status" role="alert"><p>{countyError}</p><button onClick={() => setCountyAttempt(v => v + 1)}>Retry counties</button></div>
+            : !counties ? <p className="county-status" role="status">Loading counties…</p>
+              : !counties.features.length && <p className="county-status">County boundaries are unavailable for this territory.</p>)}
+          {state && renderTrends && <div className="sidebar-scroll trends-scroll" id="trends-panel" hidden={!showTrends}>
+            {renderTrends(state.properties)}
+          </div>}
+          <div className="profiles-pane" id="profiles-panel" hidden={showTrends}>
+            <div className="sidebar-scroll" ref={cityScroll} hidden={!!record}>
+            {city ? <VictimDotGrid key={city.id} city={city} cases={cases} loading={loadingCases} error={caseError}
+              selectedId={selectedCaseId} onClose={closeCity} onRetry={() => setCaseAttempt(v => v + 1)} onSelect={selectRecord} /> : <>
               {!state ? <>
-                <p className="muted exploration-note">Select a state to explore its counties.</p>
+                <p className="muted exploration-note">Select a state or zoom in over it to explore its counties. Use city search to go directly to documented cases.</p>
               </> : !county ? <>
                 <div className="state-profile-guide">
                   <p><strong>Behind every number is a person.</strong></p>
-                  <p>Choose any county below or select it on the map. City markers then lead to individual stories.</p>
+                  <p>Click or zoom into a county. Select a city marker to explore individual stories.</p>
                 </div>
-                {countyError ? <div role="alert"><p>{countyError}</p><button onClick={() => setCountyAttempt(v => v + 1)}>Retry counties</button></div> : !counties ? <p role="status">Loading counties…</p> : <>
-                  <label className="city-label" htmlFor="county-select">Choose a county</label>
-                  <select id="county-select" value="" onChange={e => { const next = counties.features.find(f => f.properties.fips === e.target.value); if (next) selectCounty(next) }}>
+                {!!counties?.features.length && <details className="geography-list">
+                  <summary>County list</summary>
+                  <label className="sr-only" htmlFor="county-select">Choose a county</label>
+                  <select id="county-select" value="" onChange={event => {
+                    const next = counties.features.find(area => area.properties.fips === event.target.value)
+                    if (next) selectCounty(next)
+                  }}>
                     <option value="" disabled>Choose a county…</option>
-                    {[...counties.features].sort((a, b) => a.properties.name.localeCompare(b.properties.name)).map(f => <option key={f.properties.fips} value={f.properties.fips}>{f.properties.name} · {countText(f.properties.count)}</option>)}
+                    {[...counties.features].sort((a, b) => a.properties.name.localeCompare(b.properties.name)).map(area =>
+                      <option key={area.properties.fips} value={area.properties.fips}>{area.properties.name} · {countText(area.properties.count)}</option>)}
                   </select>
-                  {!counties.features.length && <p className="muted">County boundaries are unavailable for this territory.</p>}
-                </>}
-                {renderStateLinks && <div className="state-topics" role="group" aria-label="State analysis pages">
-                  {renderStateLinks(state.properties.fips)}
-                </div>}
-              </> : <div className="county-profiles">
+                </details>}
+                </> : <div className="county-profiles">
                 <h3>Individual Victim Profiles</h3>
                 <p className="profile-availability" data-testid="profile-count"><strong>{number(profileCount)}</strong> documented {profileCount === 1 ? 'case' : 'cases'} · <strong>{number(visibleCities.length)}</strong> {visibleCities.length === 1 ? 'city' : 'cities'}</p>
                 <p className="muted">These documented cases come from a separate collection.</p>
-                {visibleCities.length > 0 ? <><label className="city-label" htmlFor="city-select">Choose a city</label>
+                {visibleCities.length > 0 ? <details className="geography-list"><summary>City list</summary><label className="sr-only" htmlFor="city-select">Choose a city</label>
                   <select id="city-select" value="" onChange={e => { const next = visibleCities.find(c => c.id === e.target.value); if (next) selectCity(next) }}>
                     <option value="" disabled>Choose a city…</option>
                     {visibleCities.map(c => <option key={c.id} value={c.id}>{c.label} ({number(c.caseCount)} profiles)</option>)}
-                  </select></> : <p className="muted exploration-note">No detailed city profiles are linked to this county.</p>}
+                  </select></details> : <p className="muted exploration-note">No detailed city profiles are linked to this county.</p>}
               </div>}
             </>}
+            </div>
+            {record && <div className="sidebar-scroll profile-scroll"><VictimProfile record={record} onClose={closeProfile} /></div>}
           </div>
-          {record && <div className="sidebar-scroll profile-scroll"><VictimProfile record={record} onClose={closeProfile} /></div>}
         </aside>
       </div>
       <div className="method-note">

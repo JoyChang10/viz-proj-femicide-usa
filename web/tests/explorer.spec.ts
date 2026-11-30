@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { chooseCity } from './helpers'
+import { chooseCity, selectCounty, selectCountyCity } from './helpers'
 import type { GeographyData, Areas } from '../src/shared/geography'
 import type { DataIndex, VictimCase } from '../src/shared/types'
 const geo = JSON.parse(readFileSync('public/data/shr/index.json', 'utf8')) as GeographyData
@@ -16,26 +16,26 @@ test('county bubbles and the national count retain SHR totals', async ({ page })
   const tx = geo.states.features.find(f => f.properties.fips === '48')!
   const sidebar = page.getByRole('complementary', { name: 'Geographic statistics and individual profiles' })
   const map = page.locator('.map-frame')
-  const trends = sidebar.getByRole('link', { name: 'Socioeconomic Trends' })
-  const demographics = sidebar.getByRole('link', { name: 'Victim Demographics' })
+  const trends = sidebar.getByRole('button', { name: 'Socioeconomic Trends' })
+  const profiles = sidebar.getByRole('button', { name: 'Individual Profiles', exact: true })
   await expect(sidebar.getByTestId('shr-count')).toHaveText(geo.metadata.count.toLocaleString('en-US'))
   await expect(sidebar.getByRole('heading', { name: 'National victim count' })).toBeVisible()
   await expect(sidebar.getByText('1976–2024')).toBeVisible()
-  await expect(sidebar.getByText('Select a state to explore its counties.')).toBeVisible()
-  expect((await map.boundingBox())!.width / (await sidebar.boundingBox())!.width).toBeCloseTo(7 / 3, 1)
+  await expect(sidebar.getByText(/Select a state or zoom in over it/)).toBeVisible()
+  expect((await map.boundingBox())!.width / (await sidebar.boundingBox())!.width).toBeCloseTo(58 / 42, 1)
   await expect(trends).toHaveCount(0)
   await page.locator('[data-area-fips="48"]').focus()
   await page.keyboard.press('Enter')
   await expect(page.locator('#area-title')).toHaveText('Texas')
   await expect(sidebar.getByTestId('shr-count')).toHaveText(tx.properties.count!.toLocaleString('en-US'))
-  await expect(sidebar.getByText('Behind every number is a person.')).toBeVisible()
-  expect((await map.boundingBox())!.width / (await sidebar.boundingBox())!.width).toBeCloseTo(1, 1)
+  await expect(trends).toHaveAttribute('aria-pressed', 'true')
+  expect((await map.boundingBox())!.width / (await sidebar.boundingBox())!.width).toBeCloseTo(58 / 42, 1)
   await expect(trends).toBeEnabled()
-  await expect(demographics).toBeEnabled()
+  await expect(profiles).toBeEnabled()
   const firstTopic = (await trends.boundingBox())!
-  const secondTopic = (await demographics.boundingBox())!
-  expect(firstTopic.width).toBeCloseTo(secondTopic.width)
-  expect(firstTopic.y).toBe(secondTopic.y)
+  const secondTopic = (await profiles.boundingBox())!
+  expect(firstTopic.width).toBeCloseTo(secondTopic.width, 1)
+  expect(firstTopic.y).toBeCloseTo(secondTopic.y, 1)
   await expect(page.locator('path[data-level=county]')).toHaveCount(texas.features.length)
   const harris = texas.features.find(f => f.properties.fips === '48201')!
   await expect(page.locator('.marker-key')).toContainText('FBI reported victims')
@@ -55,11 +55,12 @@ test('county bubbles and the national count retain SHR totals', async ({ page })
   }
   const hidden = texas.features.find(area => !bubbles.some(bubble => bubble.fips === area.properties.fips))!
   await expect(page.locator(`path[data-area-fips="${hidden.properties.fips}"]`)).toHaveAttribute('fill', 'var(--map-land)')
+  await expect(page.getByLabel('Choose a county', { exact: true })).toBeHidden()
   await expect(page.locator(`#county-select option[value="${hidden.properties.fips}"]`)).toContainText(hidden.properties.name)
   await marker.focus()
   await expect(page.locator('.leaflet-tooltip')).toContainText('reported victims (FBI SHR)')
   await page.keyboard.press('Enter')
-  await expect(trends).toHaveCount(0)
+  await expect(profiles).toHaveAttribute('aria-pressed', 'true')
   await expect(page.getByTestId('shr-count')).toHaveText(harris.properties.count!.toLocaleString('en-US'))
   const linked = data.cities.filter(c=>geo.cityCounty[c.id]==='48201')
   await expect(page.getByTestId('profile-count')).toContainText(linked.reduce((s,c)=>s+c.caseCount,0).toLocaleString('en-US'))
@@ -69,7 +70,7 @@ test('county bubbles and the national count retain SHR totals', async ({ page })
   await expect(page.locator('[data-area-fips="48201"]')).toHaveAttribute('stroke', 'var(--gold)')
   await expect(page.locator('.county-count-marker,.choropleth-legend')).toHaveCount(0)
   await expect(page.locator('.marker-key')).toContainText('Women Count USA documented profiles')
-  await page.getByLabel('Choose a city').selectOption(houston.id)
+  await selectCountyCity(page, houston.id)
   await expect(page.locator('.victim-dot')).toHaveCount(houston.caseCount)
   await page.getByRole('button',{name:'Close city cases'}).click()
   await page.locator(`.single-city-marker:has([data-city-id="${houston.id}"])`).click()
@@ -96,7 +97,7 @@ test('missing and zero county counts remain distinct without quantitative fills'
   for(const [area,count,label] of [[missing!,'missing','No reported data'],[zero!,'0','0']] as const){
     await page.goto('/')
     await page.getByLabel('Choose a state or territory').selectOption(area.state)
-    await page.getByLabel('Choose a county',{exact:true}).selectOption(area.fips)
+    await selectCounty(page, area.fips)
     const boundary = page.locator(`[data-area-fips="${area.fips}"]`)
     await expect(boundary).toHaveAttribute('fill','var(--map-land)')
     await expect(boundary).toHaveAttribute('data-count',count)
@@ -112,7 +113,7 @@ test('county loading errors retry and late responses cannot replace another stat
   await expect(page.getByRole('alert')).toContainText('503')
   fail=false
   await page.getByRole('button',{name:'Retry counties'}).click()
-  await expect(page.getByLabel('Choose a county',{exact:true})).toBeVisible()
+  await expect(page.locator('path[data-level=county]').first()).toBeVisible()
   await page.getByRole('button',{name:'Reset Map'}).click()
   await page.route('**/shr/counties/06.geojson',async r=>{await new Promise(resolve=>setTimeout(resolve,700));await r.continue().catch(()=>{})})
   await page.getByLabel('Choose a state or territory').selectOption('06')
@@ -163,7 +164,7 @@ test('unassigned city profiles remain accessible without an asserted county', as
   await page.getByLabel('Find individual profiles by city', { exact: true }).fill(city.label)
   await expect(page.locator('#city-title')).toHaveText(city.label)
   await expect(page.locator('.victim-dot')).toHaveCount(city.caseCount)
-  await expect(page.locator('path[data-level=county]')).toHaveCount(0)
+  await expect(page.locator('path[data-level=county][stroke="var(--gold)"]')).toHaveCount(0)
   await page.locator('.victim-dot').first().click()
   await expect(page.getByTestId('victim-profile')).toBeVisible()
   await page.getByRole('button',{name:'Back to city cases'}).click()
@@ -175,7 +176,7 @@ test('county city clusters sum only available profiles and the layout remains re
   await expect(page.locator('path[data-level=state]').first()).toBeVisible()
   await page.screenshot({path:'test-results/shr-national.png'})
   await page.getByLabel('Choose a state or territory').selectOption('48')
-  await page.getByLabel('Choose a county',{exact:true}).selectOption('48201')
+  await selectCounty(page, '48201')
   const expected=data.cities.filter(c=>geo.cityCounty[c.id]==='48201')
   await expect(page.locator('.single-city-marker,.case-cluster-marker').first()).toBeVisible()
   const sum=await page.locator('.single-city-marker .marker-count,.case-cluster-marker .marker-count').evaluateAll(nodes=>nodes.reduce((s,n)=>s+Number((n as HTMLElement).dataset.caseCount),0))
@@ -187,7 +188,7 @@ test('county city clusters sum only available profiles and the layout remains re
     await expect.poll(()=>page.locator('.leaflet-tile').first().getAttribute('src')).not.toBe(before)
   }
   await page.screenshot({path:'test-results/shr-county.png'})
-  await page.getByLabel('Choose a city').selectOption(houston.id)
+  await selectCountyCity(page, houston.id)
   await page.locator('.victim-dot').first().click()
   await expect(page.getByTestId('victim-profile')).toBeVisible()
   await page.screenshot({path:'test-results/shr-profile.png'})

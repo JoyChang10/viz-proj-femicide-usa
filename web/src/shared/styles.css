@@ -29,6 +29,7 @@ h3 { font-size: 15px; font-weight: 650; margin: 28px 0 10px; }
 .primary-action:active { background: #cba10c; }
 .site-header :focus-visible { outline-color: var(--near-black); }
 main { padding: 0; }
+.demographics-section { border-top: 1px solid #dedfdb; margin-top: 20px; padding: 16px 0 24px; }
 .app.analysis-placeholder { border-top: 4px solid var(--gold); padding-top: 28px; }
 .analysis-placeholder h1 { margin-bottom: 16px; }
 select { width: 100%; min-width: 0; border: 1px solid #c7cecc; border-radius: 3px; background: #fffefb; padding: 10px 8px; font-size: 14px; color: inherit; }

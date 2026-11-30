@@ -49,25 +49,35 @@ only needs Node.js. Map encodings are styled in `src/sections/map/map.css`.
 
 ## Map and case navigation
 
-1. The fixed national view uses an Albers U.S. display projection with interactive
-   Alaska and Hawaii insets. It shows the 50 states and D.C. without a surrounding
-   world basemap. Hover for the state name and rate, then click a state or use its dropdown
-   to reveal counties. Territories remain available from the dropdown.
+The explorer uses a 58/42 map and information split on desktop and stacks on
+smaller screens. A state selection opens Socioeconomic Trends, and a county or
+city selection opens Individual Profiles. The segmented control changes only
+the information panel. The map position, selected geography, and open profile
+are preserved. Statewide charts remain tied to the selected state's FIPS.
+
+1. The national view shows the 50 states and D.C. using the existing Albers
+   projection and Alaska and Hawaii insets. Hover for a rate and click or zoom
+   into a state. Territories are available through the state selector.
 2. County boundaries use neutral fills. Numbered bubbles show FBI victim counts.
-   Where bubbles would overlap, larger counts take priority. The county selector
-   and boundary tooltips show every county's count. A dash marks missing data.
+   Where bubbles would overlap, larger counts take priority. Boundaries are
+   keyboard-selectable, and the collapsed county list under Individual
+   Profiles provides an alternate route to every county. A dash marks missing data.
 3. Select a county to view its neutral boundary on the detailed basemap and its
    Women Count USA city markers. The sidebar identifies each source separately.
 4. Numbered city markers use the full-dataset continuous area scale (22–42 px).
    City and cluster numbers show Women Count USA documented profiles.
 5. Cities with two or more cases open the existing dot grid; a single case
    opens its profile directly. Every dot retains the original record ID.
-6. Close/Back/Escape restores the grid selection, focus, and scroll. Map position
-   is retained. County/state navigation and Reset Map return to broader views.
-   National panning and zooming are disabled. State views keep Leaflet zoom/pan
-   within a padded state extent. A zoom-out step beyond the state overview returns
-   to the complete U.S. map. Alaska's antimeridian coordinates are normalized only
-   for display; original data and city coordinates remain unchanged.
+6. Close/Back/Escape restores the grid selection, focus, and scroll. Back
+   controls and zooming out return to broader views. Reset Map clears the
+   selection. Alaska's antimeridian coordinates are adjusted for display.
+
+Wheel and trackpad zoom use cursor position and zoom direction. The national
+view enters a state after sustained inward zoom inside its boundary. Within a
+state, a focused area around the cursor must fit within one county. A county
+automatically opens a city only when the viewport contains one candidate and
+the cursor is near it at a detailed zoom. Ambiguous areas remain selectable
+through polygons, bubbles, or collapsed lists. Cities are the finest geography.
 
 The restrained palette follows [Women Count USA](https://womencountusa.org/home):
 gold `#e7b70d` for accents and selection, turquoise/cyan quantitative shading,
@@ -94,6 +104,30 @@ not establish a victim's incident county; cities can span borders. The 75 cities
 without an accepted association remain accessible in the main City with
 individual profiles search, without an asserted county. State and city controls
 sit above the map, side by side on desktop and stacked on smaller screens.
+
+## Socioeconomic trends
+
+The static `public/data/socioeconomic/state_trends.csv` is copied from the
+[Streamlit reference at `7266a5a`](https://github.com/coffee-quilter-2000/femicide-app/tree/7266a5a6bbe683a66a536fa7c0e05b298899c03b).
+The reference SQL and export script join SEER/Census populations, FBI SHR
+homicide data, SAIPE poverty, SAHIE uninsured rates, and ACS/Census education
+by state FIPS and year. The export has 2,499 rows for 50 states and D.C.
+covering 1976–2024. Charts start in 2005, as in the reference implementation.
+
+- The state homicide line uses the exported rate of all reported female
+  homicide victims per 100,000 women. The US series pools reported victims
+  and female populations for matched rows, excluding Florida for sparse reporting.
+- The US poverty, uninsured under 65, and bachelor’s degree or higher among
+  adults 25+ series average available state rates using total population as the
+  weight, matching `sections/trends_section.py`.
+- The SVG charts preserve missing observations, latest comparable-year
+  summaries, shading split at line crossings, and the 2021–2022 FBI
+  reporting-gap band. Hover or use arrow keys to inspect comparison values.
+  These comparisons do not establish causation.
+
+The React build serves the prepared CSV. It requires no Streamlit process or
+live query. The national choropleth and all geographic counts use their existing
+separate datasets.
 
 ## SHR preparation
 
@@ -138,15 +172,16 @@ remain under collapsed disclosures. Source text is data, not app instructions.
 Dates retain their original meaning. Year-only and month-only dates retain that
 precision; missing values say Not documented. City coordinates are representative
 points, not incident coordinates. Maximum zoom stays at 10. Leaflet's built-in
-`zoomSnap: 0` and `wheelPxPerZoomLevel: 60` retain fractional cursor-centered
-trackpad zoom without custom wheel handlers.
+`zoomSnap: 0` and `wheelPxPerZoomLevel: 60` retain Leaflet's fractional
+cursor-centered zoom. Semantic transitions inspect the resulting zoom and focus.
 
 ## Code structure
 
 See [Where to make changes](../README.md#where-to-make-changes) for the directory
 guide. Each section has an entry component that can be mounted independently.
-`App.tsx` reads the selected state FIPS from the URL, supplies it to the active
-section, and updates the URL when the map reports a selection or reset.
+`App.tsx` owns the selected state FIPS and its URL representation. The map
+feature owns county, city, victim, viewport, and the active panel. App supplies
+the socioeconomic feature through the Trends panel, with state FIPS and name.
 
 In `src/sections/map/`, `MapSection.tsx` manages geographic drill-down and
 profile selection, `components/` contains the map layers and case views, and
