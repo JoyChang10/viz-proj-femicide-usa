@@ -12,9 +12,10 @@ import { MapControls, ZOOM_SETTLE_MS, type ZoomTransition } from './MapControls'
 const tileUrl = import.meta.env.VITE_TILE_URL || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
 const tileAttribution = import.meta.env.VITE_TILE_ATTRIBUTION || '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 
-export function CityMap({ cities, visibleCities, onSelect, selectedCity, resetVersion, areas, nationalStates, state, county, onSelectArea, onNational, onBackToState, onCloseCity }: {
+export function CityMap({ cities, visibleCities, onSelect, selectedCity, resetVersion, areas, nationalStates, state, county, countyProfiles, onSelectArea, onNational, onBackToState, onCloseCity }: {
   cities: City[]; visibleCities: City[]; onSelect: (city: City) => void; selectedCity?: City; resetVersion: number
   areas: Areas; nationalStates: Areas; state?: AreaFeature; county?: AreaFeature
+  countyProfiles: ReadonlyMap<string, { count: number }>
   onSelectArea: (area: AreaFeature) => void; onNational: () => void; onBackToState: () => void; onCloseCity: () => void
 }) {
   const transition = useRef<ZoomTransition | undefined>(undefined)
@@ -39,8 +40,8 @@ export function CityMap({ cities, visibleCities, onSelect, selectedCity, resetVe
       maxBoundsViscosity={1} scrollWheelZoom keyboard zoomAnimation={false} markerZoomAnimation={false} fadeAnimation={false}
       zoomSnap={0} wheelPxPerZoomLevel={60} className="city-map">
       {detailed && <TileLayer url={tileUrl} attribution={tileAttribution} maxZoom={MAX_MAP_ZOOM} noWrap eventHandlers={tileEvents} />}
-      <GeographicBoundaries areas={displayAreas} level={state ? 'county' : 'state'} showCounts={stateOverview}
-        selectedCounty={county?.properties.fips} onSelect={onSelectArea} />
+      <GeographicBoundaries areas={displayAreas} level={state ? 'county' : 'state'} stateOverview={stateOverview}
+        selectedCounty={county?.properties.fips} countyProfiles={countyProfiles} onSelect={onSelectArea} />
       {stateOverview && outline && <GeoJSON key={outline.properties.fips} data={outline} interactive={false}
         style={{ className: 'state-outline', color: 'var(--map-boundary)', weight: 1.4, fill: false }} />}
       {detailed && <ClusteredCityMarkers index={index} cities={displayCities} scaleCities={cities} onSelect={onSelect} selectedId={selectedCity?.id} />}
@@ -49,7 +50,8 @@ export function CityMap({ cities, visibleCities, onSelect, selectedCity, resetVe
         onNational={onNational} onBackToState={onBackToState} onCloseCity={onCloseCity} onCounty={onSelectArea} onCity={onSelect} />
     </MapContainer>}
     {!overview && <p className="marker-key">
-      {stateOverview ? 'County bubbles · FBI reported victims · — No data' : 'City markers · Women Count USA documented profiles'}
+      {state && <span><i className="county-key" aria-hidden="true" />FBI reported victims by county · — No data</span>}
+      {detailed && visibleCities.length > 0 && <span><i className="profile-key" aria-hidden="true" />Women Count USA documented profiles by city</span>}
     </p>}
     {detailed && tileError && <p className="tile-warning" role="status">Some background tiles could not load. Geographic data remains available.</p>}
   </div>

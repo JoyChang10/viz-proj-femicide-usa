@@ -1,7 +1,11 @@
-.explorer { display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); grid-template-rows: minmax(0, 1fr); height: min(760px, calc(100dvh - 170px)); min-height: 505px; }
+.explorer { --profile-ink: color-mix(in srgb, var(--gold) 37%, var(--near-black)); --profile-wash: color-mix(in srgb, var(--gold) 32%, var(--white)); display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); grid-template-rows: minmax(0, 1fr); height: min(760px, calc(100dvh - 170px)); min-height: 505px; }
 .map-frame { --map-land: #efefea; --map-boundary: #737b75; display: flex; flex-direction: column; position: relative; min-width: 0; min-height: 0; height: 100%; background: #f7f7f3; }
 .city-map { flex: 1; width: 100%; min-height: 0; background: #f7f7f3; z-index: 0; }
-.marker-key { flex-shrink: 0; padding: 5px 10px; border-top: 1px solid #dedfdb; color: #484c49; font-size: 11px; }
+.marker-key { display: flex; flex-wrap: wrap; gap: 2px 15px; flex-shrink: 0; padding: 5px 10px; border-top: 1px solid #dedfdb; color: #484c49; font-size: 11px; }
+.marker-key span { display: inline-flex; align-items: center; gap: 5px; }
+.marker-key i { flex: none; width: 10px; height: 10px; }
+.county-key { border: 1px solid var(--teal-border); border-radius: 50%; background: var(--teal-wash); }
+.profile-key { border: 1px solid var(--profile-ink); border-radius: 50% 50% 50% 1px; background: var(--gold); transform: rotate(-45deg); }
 .county-count-marker, .case-cluster-marker, .single-city-marker .marker-count {
   display: grid; place-items: center; border-radius: 50%; font: 700 11px/1 system-ui, sans-serif;
   font-variant-numeric: tabular-nums; white-space: nowrap;
@@ -9,13 +13,15 @@
 .county-count-marker { background: var(--teal-wash); border: 1px solid var(--teal-border); color: var(--near-black); cursor: pointer; }
 .county-count-marker[data-count="missing"] { background: var(--map-land); border-style: dashed; }
 .county-count-marker:hover { background: var(--teal-marker); border-color: var(--teal-ink); }
-.case-cluster-marker { background: var(--teal-ink); border: 2px solid var(--white); color: var(--white); cursor: pointer; }
-.case-cluster-marker:hover { border-color: var(--gold); }
+.case-cluster-marker { background: var(--profile-wash); border: 2px solid var(--profile-ink); border-radius: 30%; box-shadow: 0 0 0 1px var(--white); color: var(--near-black); cursor: pointer; }
+.case-cluster-marker:hover { background: var(--gold); }
 .city-map :is(.county-count-marker,.case-cluster-marker,.single-city-marker):focus-visible { outline: 2px solid var(--teal-ink); outline-offset: 3px; }
 .single-city-marker { display: flex; align-items: center; justify-content: center; background: transparent; border: 0; cursor: pointer; }
-.single-city-marker .marker-count { background: var(--teal-marker); color: var(--near-black); border: 1px solid var(--teal-border); box-shadow: 0 0 0 1px var(--white); }
-.single-city-marker:hover .marker-count { background: var(--teal); }
-.single-city-marker.is-selected .marker-count { outline: 3px solid var(--gold); outline-offset: 2px; }
+.single-city-marker .marker-count { position: relative; background: var(--gold); color: var(--near-black); border: 1px solid var(--profile-ink); box-shadow: 0 0 0 1px var(--white); }
+.single-city-marker .marker-count::before, .single-city-marker .marker-count::after { content: ''; position: absolute; top: calc(100% - 1px); left: 50%; transform: translateX(-50%); width: 0; height: 0; border: 4px solid transparent; border-bottom: 0; border-top: 6px solid var(--profile-ink); }
+.single-city-marker .marker-count::after { border-width: 4px 2px 0; border-top-color: var(--gold); }
+.single-city-marker:hover .marker-count { background: var(--profile-wash); }
+.single-city-marker.is-selected .marker-count { outline: 2px solid var(--profile-ink); outline-offset: 2px; }
 .tile-warning { position: absolute; z-index: 400; top: 10px; left: 55px; right: 12px; padding: 8px 10px; background: #fff9e9; color: #604713; font-size: 12px; }
 .explorer-sidebar { --panel-inset: 28px; display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100%; overflow: hidden; padding-left: var(--panel-inset); }
 .area-statistics { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); align-items: center; gap: 8px 12px; position: relative; flex-shrink: 0; padding: 3px 2px 9px; }
@@ -57,7 +63,7 @@
 .icon-button { flex: 0 0 30px; height: 30px; padding: 0; border: 0; border-radius: 0; color: var(--near-black); font-size: 25px; line-height: 1; }
 .city-profile-title { margin: 9px 0 3px; }
 .city-case-count { color: #5e6563; font-size: 14px; font-variant-numeric: tabular-nums; }
-.city-case-count strong, .profile-availability strong { color: var(--teal-ink); font-weight: 700; }
+.city-case-count strong { color: var(--teal-ink); font-weight: 700; }
 .city-view-note { margin-top: 16px; color: #5e6563; font-size: 12px; line-height: 1.65; }
 .city-dot-view > [role="status"], .city-dot-view > [role="alert"] { margin-top: 24px; font-size: 14px; }
 .city-dot-view { display: flex; flex-direction: column; height: 100%; min-height: 0; }
@@ -151,7 +157,14 @@
 .count-info:hover { background: var(--teal-wash); }
 .interface-tooltip.count-tooltip { position: static; }
 .count-tooltip .tooltip-text { bottom: auto; top: calc(100% - 4px); left: auto; right: 2px; width: min(100%, 19rem); pointer-events: none; }
-.profile-availability { margin: 4px 0 2px; font-size: 15px; font-weight: 550; }
+.county-statistics { align-items: start; }
+.county-statistics .count-line { align-items: center; }
+.county-statistics .count-label { margin: 0; }
+.county-statistics .area-count { font-size: clamp(20px, 2vw, 26px); }
+.county-statistics .area-count[data-missing="true"] { font-size: 13px; }
+.profile-count-line .area-count { color: var(--profile-ink); }
+.separate-datasets { display: flex; align-items: center; justify-content: flex-end; gap: 5px; margin-top: 4px; font-size: 11px; color: var(--muted-ink); }
+.separate-datasets .count-info { width: 18px; height: 18px; }
 .county-profiles h3 { margin: 4px 0 0; }
 .exploration-note { margin-top: 14px; }
 .city-map path[role=button]:focus-visible { outline: none; stroke: #111; stroke-width: 3; }

@@ -12,6 +12,7 @@ import { FBI_COUNT_SOURCE, loadGeography, loadCounties, type GeographyData, type
 import type { City, DataIndex, VictimCase } from '../../shared/types'
 
 const EMPTY_AREAS: Areas = { type: 'FeatureCollection', features: [] }
+const EMPTY_CITIES: City[] = []
 const countText = (count: number | null) => count === null ? 'No reported data' : number(count)
 const countDefinition = `${FBI_COUNT_SOURCE}: reported female homicide victims with a recorded male offender. This measure does not establish gender motivation. Counts do not account for population size.`
 
@@ -27,8 +28,9 @@ export function MapSection({ stateFips, onStateChange, renderTrends, renderLayou
   const [geo, setGeo] = useState<GeographyData>()
   const state = geo?.states.features.find(area => area.properties.fips === stateFips)
   const [panel, setPanel] = useState<'trends' | 'profiles'>('trends')
-  const [county, setCounty] = useState<AreaFeature>()
+  const [countyFips, setCountyFips] = useState<string>()
   const [counties, setCounties] = useState<Areas>()
+  const county = counties?.features.find(area => area.properties.fips === countyFips)
   const [countyError, setCountyError] = useState<string | null>(null)
   const [countyAttempt, setCountyAttempt] = useState(0)
   const [error, setError] = useState<string | null>(null)
@@ -109,30 +111,45 @@ export function MapSection({ stateFips, onStateChange, renderTrends, renderLayou
   }, [record, getCityScroll])
   const selectState = useCallback((next: AreaFeature) => {
     if (next.properties.fips === stateFips) return
-    closeCity(); setCounty(undefined); setCounties(undefined); setPanel('trends')
+    closeCity(); setCountyFips(undefined); setCounties(undefined); setPanel('trends')
     onStateChange?.(next.properties.fips)
   }, [closeCity, onStateChange, stateFips])
   const selectCounty = useCallback((next: AreaFeature) => {
-    if (next.properties.fips === county?.properties.fips) return
-    closeCity(); setCounty(next); setPanel('profiles')
-  }, [closeCity, county?.properties.fips])
+    if (next.properties.fips === countyFips) return
+    closeCity(); setCountyFips(next.properties.fips); setPanel('profiles')
+  }, [closeCity, countyFips])
   const onSelectArea = useCallback((next: AreaFeature) => {
     if (state) selectCounty(next)
     else selectState(next)
   }, [state, selectCounty, selectState])
   const reset = useCallback(() => {
-    closeCity(); setCounty(undefined); setCounties(undefined); setResetVersion(v => v + 1); setPanel('trends')
+    closeCity(); setCountyFips(undefined); setCounties(undefined); setResetVersion(v => v + 1); setPanel('trends')
     onStateChange?.()
   }, [closeCity, onStateChange])
   const backToState = useCallback(() => {
-    closeCity(); setCounty(undefined)
+    closeCity(); setCountyFips(undefined)
   }, [closeCity])
-  const visibleCities = useMemo(() => !county || !geo || !data ? city ? [city] : [] : data.cities.filter(c => geo.cityCounty[c.id] === county.properties.fips), [county, geo, data, city])
-  const profileCount = visibleCities.reduce((sum, c) => sum + c.caseCount, 0)
+  const countyProfiles = useMemo(() => {
+    const inventory = new Map<string, { cities: City[]; count: number }>()
+    if (!geo || !data) return inventory
+    for (const candidate of data.cities) {
+      const fips = geo.cityCounty[candidate.id]
+      if (!fips) continue
+      const entry = inventory.get(fips) ?? { cities: [], count: 0 }
+      entry.cities.push(candidate)
+      entry.count += candidate.caseCount
+      inventory.set(fips, entry)
+    }
+    return inventory
+  }, [geo, data])
+  const countyInventory = countyFips ? countyProfiles.get(countyFips) : undefined
+  const visibleCities = useMemo(() => countyFips ? countyInventory?.cities ?? EMPTY_CITIES : city ? [city] : EMPTY_CITIES,
+    [countyFips, countyInventory, city])
+  const profileCount = countyInventory?.count ?? 0
   const years = geo ? `${geo.metadata.yearMin}–${geo.metadata.yearMax}` : ''
   const areas = state ? counties ?? EMPTY_AREAS : geo?.states ?? EMPTY_AREAS
   const showTrends = !!state && panel === 'trends' && !!renderTrends
-  const statsArea = showTrends ? state : county ?? state
+  const statsArea = county ?? state
   const reportedCount = statsArea ? statsArea.properties.count : geo?.metadata.count ?? null
   const content = !data || !geo ? <div className="loading-state" role={error ? 'alert' : 'status'}>
       {error ? <><h2>Data could not be loaded</h2><p>{error}</p><button onClick={() => setIndexAttempt(v => v + 1)}>Retry loading</button></> : 'Loading geographic data…'}
@@ -155,15 +172,15 @@ export function MapSection({ stateFips, onStateChange, renderTrends, renderLayou
         </Tooltip>
         <CityProfileSearch cities={data.cities} selectedCity={city} onSelect={next => {
           if (next.id === city?.id) return
-          const countyFips = geo.cityCounty[next.id]
-          const targetState = geo.states.features.find(area => countyFips
-            ? area.properties.fips === countyFips.slice(0, 2)
+          const targetCountyFips = geo.cityCounty[next.id]
+          const targetState = geo.states.features.find(area => targetCountyFips
+            ? area.properties.fips === targetCountyFips.slice(0, 2)
             : area.properties.state_abb === next.label.slice(-2))
           if (targetState !== state) {
             setCounties(undefined)
             onStateChange?.(targetState?.properties.fips)
           }
-          setCounty(targetState === state ? counties?.features.find(area => area.properties.fips === countyFips) : undefined)
+          setCountyFips(targetCountyFips)
           selectCity(next)
         }} />
         <button type="button" className="reset-button" onClick={reset}>
@@ -175,7 +192,7 @@ export function MapSection({ stateFips, onStateChange, renderTrends, renderLayou
       </div>
       <div className="explorer">
         <CityMap cities={data.cities} visibleCities={visibleCities} selectedCity={city} onSelect={selectCity} resetVersion={resetVersion}
-          areas={areas} nationalStates={geo.states} state={state} county={county} onSelectArea={onSelectArea}
+          areas={areas} nationalStates={geo.states} state={state} county={county} countyProfiles={countyProfiles} onSelectArea={onSelectArea}
           onNational={reset} onBackToState={backToState} onCloseCity={closeCity} />
         <aside className="explorer-sidebar" aria-label="Geographic statistics and individual profiles">
           {state && <nav className="geo-navigation" aria-label="Map navigation">
@@ -183,25 +200,39 @@ export function MapSection({ stateFips, onStateChange, renderTrends, renderLayou
             {county && <button type="button" onClick={backToState}><span aria-hidden="true">←</span> {state.properties.name} Counties</button>}
             {city && <button type="button" onClick={closeCity}><span aria-hidden="true">←</span> {county?.properties.name ?? `${state.properties.name} counties`}</button>}
           </nav>}
-          {(!city || showTrends) && <div className="area-statistics">
+          {(county || !city || showTrends) && <div className={`area-statistics${county ? ' county-statistics' : ''}`}>
             <h2 id="area-title">{statsArea?.properties.name ?? 'National victim count'}</h2>
             <div className="area-statistic">
               <div className="count-line">
                 <span className="area-count" data-missing={reportedCount === null} data-testid="shr-count">{countText(reportedCount)}</span>
-                <span className="count-years">{years}</span>
-                <Tooltip text={countDefinition} className="count-tooltip">
+                {county && <span className="count-label">FBI-reported victims</span>}
+                {!county && <span className="count-years">{years}</span>}
+                <Tooltip text={county ? `${countDefinition} ${years}. Reporting coverage varies by county and year.` : countDefinition} className="count-tooltip">
                   {descriptionId => <button className="count-info" type="button" aria-label="About reported victims"
                     aria-describedby={descriptionId} onClick={event => event.currentTarget.focus()}>i</button>}
                 </Tooltip>
               </div>
-              <p className="count-label">Reported female victims · male offender recorded</p>
+              {!county && <p className="count-label">Reported female victims · male offender recorded</p>}
+              {county && <>
+                <div className="count-line profile-count-line">
+                  <span className="area-count" data-testid="profile-count">{number(profileCount)}</span>
+                  <span className="count-label">available victim {profileCount === 1 ? 'profile' : 'profiles'}</span>
+                </div>
+                <div className="separate-datasets">
+                  <span>Separate datasets</span>
+                  <Tooltip text="Women Count USA documents selected cases from the 1950s–2026. The two sources differ in definitions, years and reporting coverage. Individual records have not been matched." className="count-tooltip">
+                    {descriptionId => <button className="count-info" type="button" aria-label="About the separate datasets"
+                      aria-describedby={descriptionId} onClick={event => event.currentTarget.focus()}>i</button>}
+                  </Tooltip>
+                </div>
+              </>}
             </div>
           </div>}
           {state && renderTrends && <div className="panel-control" role="group" aria-label="Information view">
             <button type="button" aria-pressed={showTrends} aria-controls="trends-panel" onClick={() => setPanel('trends')}>Socioeconomic Trends</button>
             <button type="button" aria-pressed={!showTrends} aria-controls="profiles-panel" onClick={() => setPanel('profiles')}>Individual Profiles</button>
           </div>}
-          {state && !city && (countyError
+          {state && (!city || countyFips) && (countyError
             ? <div className="county-status" role="alert"><p>{countyError}</p><button onClick={() => setCountyAttempt(v => v + 1)}>Retry counties</button></div>
             : !counties ? <p className="county-status" role="status">Loading counties…</p>
               : !counties.features.length && <p className="county-status">County boundaries are unavailable for this territory.</p>)}
@@ -234,13 +265,12 @@ export function MapSection({ stateFips, onStateChange, renderTrends, renderLayou
                 </details>}
                 </> : <div className="county-profiles">
                 <h3>Individual Victim Profiles</h3>
-                <p className="profile-availability" data-testid="profile-count"><strong>{number(profileCount)}</strong> documented {profileCount === 1 ? 'case' : 'cases'} · <strong>{number(visibleCities.length)}</strong> {visibleCities.length === 1 ? 'city' : 'cities'}</p>
-                <p className="muted">Women Count USA</p>
+                <p className="muted">Women Count USA{visibleCities.length > 0 && ` · ${number(visibleCities.length)} ${visibleCities.length === 1 ? 'city' : 'cities'}`}</p>
                 {visibleCities.length > 0 ? <details className="geography-list"><summary>City list</summary><label className="sr-only" htmlFor="city-select">Choose a city</label>
                   <select id="city-select" value="" onChange={e => { const next = visibleCities.find(c => c.id === e.target.value); if (next) selectCity(next) }}>
                     <option value="" disabled>Choose a city…</option>
                     {visibleCities.map(c => <option key={c.id} value={c.id}>{c.label} ({number(c.caseCount)} profiles)</option>)}
-                  </select></details> : <p className="muted exploration-note">No detailed city profiles are linked to this county.</p>}
+                  </select></details> : <p className="muted exploration-note">No individual profiles available.</p>}
               </div>}
             </>}
             </div>
@@ -251,8 +281,9 @@ export function MapSection({ stateFips, onStateChange, renderTrends, renderLayou
       <div className="method-note">
         <p>{!state && !city
           ? 'State shading shows annual rates per 100,000 women. The national victim count is a separate statistic for the period shown in the sidebar. Missing data is not zero.'
-          : state && !county ? 'County bubbles show FBI victim counts. Use the county list for counts hidden by overlap.'
-            : 'City and cluster markers show documented Women Count USA profiles.'}</p>
+          : state && !county && !city ? 'County bubbles show FBI victim counts. Use the county list for counts hidden by overlap.'
+            : county ? 'Select a surrounding county bubble to switch counties. Gold pins and clusters show available city profiles.'
+              : 'Gold pins show available Women Count USA profiles by city.'}</p>
         <details><summary>Sources, geography, and limitations</summary>
           {!state && !city && <p><strong>State rates</strong> use reported female homicide victims divided by the same year’s female population, multiplied by 100,000. The map shows the latest year in the supplied state-rate dataset. The rate includes female victims regardless of recorded offender sex and does not establish gender motivation.</p>}
           <p><strong>{FBI_COUNT_SOURCE} ({years})</strong> provide aggregate counts of reported female homicide victims with a recorded male offender. The counts use a cleaned county-year table. Geographic reporting coverage varies, and missing county-years remain unfilled.</p>

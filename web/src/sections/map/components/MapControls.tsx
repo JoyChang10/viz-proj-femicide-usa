@@ -23,6 +23,8 @@ export function MapControls({ selectedCity, index, focusArea, county, stateOverv
   const stateZoom = useRef(4)
   const countyZoom = useRef(4)
   const cityZoom = useRef(4)
+  const cityRef = useRef(selectedCity)
+  cityRef.current = selectedCity
   const lastZoom = useRef(map.getZoom())
 
   useEffect(() => {
@@ -121,9 +123,15 @@ export function MapControls({ selectedCity, index, focusArea, county, stateOverv
 
   useEffect(() => {
     if (!county) return
+    const bounds = L.geoJSON(geographicDisplayArea(county)).getBounds()
+    if (cityRef.current) {
+      // County boundaries can finish loading after a city search has focused the map.
+      countyZoom.current = Math.min(8, map.getBoundsZoom(bounds, false, L.point(72, 72)))
+      return
+    }
     configuring.current = true
     if (!(transition.current?.level === 'county' && transition.current.id === county.properties.fips && performance.now() < transition.current.until)) {
-      map.fitBounds(L.geoJSON(geographicDisplayArea(county)).getBounds(), { padding: [36, 36], maxZoom: 8, animate: false })
+      map.fitBounds(bounds, { padding: [36, 36], maxZoom: 8, animate: false })
     }
     countyZoom.current = map.getZoom()
     lastZoom.current = map.getZoom()

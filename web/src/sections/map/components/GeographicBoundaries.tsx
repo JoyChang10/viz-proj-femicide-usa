@@ -7,23 +7,28 @@ import { number } from '../../../shared/format'
 const BUBBLE_DIAMETER = 32
 const BUBBLE_GAP = 3
 
-function tooltip(label: string) {
-  const element = document.createElement('span')
-  element.textContent = label
+function tooltip(lines: string[]) {
+  const element = document.createElement('div')
+  for (const [index, line] of lines.entries()) {
+    const row = document.createElement(index === 0 && lines.length > 1 ? 'strong' : 'div')
+    row.textContent = line
+    element.append(row)
+  }
   return element
 }
 
-export function GeographicBoundaries({ areas, level, showCounts, selectedCounty, onSelect }: {
+export function GeographicBoundaries({ areas, level, stateOverview, selectedCounty, countyProfiles, onSelect }: {
   areas: Areas
   level: 'state' | 'county'
-  showCounts: boolean
+  stateOverview: boolean
   selectedCounty?: string
+  countyProfiles: ReadonlyMap<string, { count: number }>
   onSelect: (area: AreaFeature) => void
 }) {
   const map = useMap()
 
   useEffect(() => {
-    const anchors: { area: AreaFeature; boundary: L.Polygon; label: string }[] = []
+    const anchors: { area: AreaFeature; boundary: L.Polygon; lines: string[]; label: string }[] = []
     const layer = L.geoJSON(areas, {
       style: feature => {
         const selected = feature?.properties.fips === selectedCounty
@@ -31,17 +36,22 @@ export function GeographicBoundaries({ areas, level, showCounts, selectedCounty,
           color: selected ? 'var(--gold)' : 'var(--map-boundary)',
           weight: selected ? 2.5 : 0.85,
           fillColor: 'var(--map-land)',
-          fillOpacity: showCounts ? 0.82 : 0.24,
+          fillOpacity: stateOverview ? 0.82 : 0.24,
         }
       },
       onEachFeature: (feature, areaLayer) => {
         const area = feature as AreaFeature
         const { fips, name, state_abb, count } = area.properties
-        const label = `${level === 'county' ? `${name}, ${state_abb}` : name} · ${count === null ? 'No reported data' : `${number(count)} reported victims (FBI SHR)`}`
+        const profiles = countyProfiles.get(fips)?.count ?? 0
+        const reported = count === null ? 'FBI: No reported data' : `${number(count)} FBI-reported victims`
+        const lines = level === 'county'
+          ? [`${name}, ${state_abb}`, reported, `${number(profiles)} available victim ${profiles === 1 ? 'profile' : 'profiles'}`]
+          : [`${name} · ${reported}`]
+        const label = lines.join(' · ')
         const activate = () => onSelect(area)
         const boundary = areaLayer as L.Polygon
-        anchors.push({ area, boundary, label })
-        boundary.bindTooltip(tooltip(label), { sticky: true }).on({
+        anchors.push({ area, boundary, lines, label })
+        boundary.bindTooltip(tooltip(lines), { sticky: true }).on({
           click: activate,
           mouseover: () => boundary.setStyle({ color: 'var(--gold)', weight: 2.5 }),
           mouseout: () => layer.resetStyle(boundary),
@@ -62,19 +72,30 @@ export function GeographicBoundaries({ areas, level, showCounts, selectedCounty,
               activate()
             }
           }
+          const open = () => boundary.openTooltip(boundary.getCenter())
+          const close = () => boundary.closeTooltip()
           element.addEventListener('keydown', onKeyDown)
-          boundary.once('remove', () => element.removeEventListener('keydown', onKeyDown))
+          element.addEventListener('focus', open)
+          element.addEventListener('blur', close)
+          boundary.once('remove', () => {
+            element.removeEventListener('keydown', onKeyDown)
+            element.removeEventListener('focus', open)
+            element.removeEventListener('blur', close)
+          })
         })
       },
     }).addTo(map)
 
-    if (!showCounts) return () => { layer.remove() }
+    if (level !== 'county') return () => { layer.remove() }
 
+    const pane = map.getPane('county-counts') ?? map.createPane('county-counts')
+    pane.style.zIndex = '590'
     const bubbles = L.layerGroup().addTo(map)
     const markers = new Map<string, L.Marker>()
-    const candidates = anchors.sort((a, b) => (b.area.properties.count ?? -1) - (a.area.properties.count ?? -1)
+    const candidates = anchors.filter(({ area }) => area.properties.fips !== selectedCounty)
+      .sort((a, b) => (b.area.properties.count ?? -1) - (a.area.properties.count ?? -1)
       || a.area.properties.fips.localeCompare(b.area.properties.fips))
-      .map(({ area, boundary, label }) => ({ area, label, center: boundary.getCenter() }))
+      .map(({ area, boundary, lines, label }) => ({ area, lines, label, center: boundary.getCenter() }))
     const radius = BUBBLE_DIAMETER / 2
     let frame: number | undefined
 
@@ -82,7 +103,7 @@ export function GeographicBoundaries({ areas, level, showCounts, selectedCounty,
       const size = map.getSize()
       const occupied: L.Point[] = []
       const visible = new Set<string>()
-      for (const { area, center, label } of candidates) {
+      for (const { area, center, lines, label } of candidates) {
         const point = map.latLngToContainerPoint(center)
         if (point.x < radius || point.y < radius || point.x > size.x - radius || point.y > size.y - radius) continue
         if (occupied.some(other => point.distanceTo(other) < BUBBLE_DIAMETER + BUBBLE_GAP)) continue
@@ -95,9 +116,10 @@ export function GeographicBoundaries({ areas, level, showCounts, selectedCounty,
         text.textContent = count === null ? '—' : number(count)
         const marker = L.marker(center, {
           icon: L.divIcon({ className: 'county-count-marker', html: text, iconSize: [BUBBLE_DIAMETER, BUBBLE_DIAMETER] }),
+          pane: 'county-counts',
           autoPanOnFocus: false,
           riseOnHover: true,
-        }).bindTooltip(tooltip(label)).on('click', () => onSelect(area)).addTo(bubbles)
+        }).bindTooltip(tooltip(lines)).on('click', () => onSelect(area)).addTo(bubbles)
         const element = marker.getElement()
         if (element) {
           element.dataset.countyFips = fips
@@ -138,7 +160,7 @@ export function GeographicBoundaries({ areas, level, showCounts, selectedCounty,
       bubbles.remove()
       layer.remove()
     }
-  }, [map, areas, level, showCounts, selectedCounty, onSelect])
+  }, [map, areas, level, stateOverview, selectedCounty, countyProfiles, onSelect])
 
   return null
 }

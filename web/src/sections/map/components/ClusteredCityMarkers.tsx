@@ -24,7 +24,7 @@ function featureKey(feature: MapFeature) {
 function markerIcon(feature: MapFeature, cityDiameter: (count: number) => number) {
   const clustered = isCluster(feature)
   const diameter = clustered ? clusterDiameter(feature.properties.caseCount) : cityDiameter(feature.properties.caseCount)
-  // City circles have a white 2px halo and retain a useful minimum hit target.
+  // Keep the count-based body and hit target, and anchor each pin at its tip.
   const size = clustered ? diameter : Math.max(22, diameter + 4)
   const content = document.createElement('span')
   content.className = 'marker-count'
@@ -41,7 +41,9 @@ function markerIcon(feature: MapFeature, cityDiameter: (count: number) => number
   }
   return L.divIcon({
     className: clustered ? 'case-cluster-marker' : 'single-city-marker',
-    html: content, iconSize: [size, size], iconAnchor: [size / 2, size / 2],
+    html: content, iconSize: [size, size],
+    iconAnchor: [size / 2, clustered ? size / 2 : (size + diameter) / 2 + 5],
+    tooltipAnchor: clustered ? [0, 0] : [0, -diameter / 2 - 5],
   })
 }
 
