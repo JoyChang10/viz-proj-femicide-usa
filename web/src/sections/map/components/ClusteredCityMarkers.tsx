@@ -28,7 +28,7 @@ function markerIcon(feature: MapFeature, cityDiameter: (count: number) => number
   const size = clustered ? diameter : Math.max(22, diameter + 4)
   const content = document.createElement('span')
   content.className = 'marker-count'
-  content.textContent = clustered ? number(feature.properties.caseCount) : ''
+  content.textContent = number(feature.properties.caseCount)
   // These attributes also make counts and identities inspectable without a map global.
   content.dataset.caseCount = String(feature.properties.caseCount)
   if (clustered) {
@@ -96,7 +96,7 @@ export function ClusteredCityMarkers({ index, cities, onSelect, selectedId, scal
         const count = number(feature.properties.caseCount)
         const label = cluster
           ? `${count} documented cases across ${number(feature.properties.point_count)} cities. Click to zoom in.`
-          : `${feature.properties.label} · ${count} ${feature.properties.caseCount === 1 ? 'case' : 'cases'}`
+          : `${feature.properties.label} · ${count} documented ${feature.properties.caseCount === 1 ? 'profile' : 'profiles'}`
         const tip = document.createElement('span')
         tip.textContent = label
         const marker = L.marker([lat, lng], {

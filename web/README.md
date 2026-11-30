@@ -45,7 +45,7 @@ npm run build
 Commit both `theme.py` and the generated `src/shared/palette.css`. Use `var(--gold)`,
 `var(--teal)`, `var(--near-black)`, and `var(--white)` in website styles.
 Palette generation requires Python. The site build uses the committed CSS and
-only needs Node.js. Map count colors are defined separately.
+only needs Node.js. Map encodings are styled in `src/sections/map/map.css`.
 
 ## Map and case navigation
 
@@ -53,15 +53,13 @@ only needs Node.js. Map count colors are defined separately.
    Alaska and Hawaii insets. It shows the 50 states and D.C. without a surrounding
    world basemap. Hover for the state name and rate, then click a state or use its dropdown
    to reveal counties. Territories remain available from the dropdown.
-2. County shading uses the same sequential cyan palette, with a new scale calculated
-   from that state's actual positive counts. The legend shows the displayed
-   level and endpoints. The square-root scale has no predefined count bins.
-3. Select a county to retain its shaded context and show its available Women
-   Count USA city markers. The side panel labels the SHR count and profile
-   availability separately. These are counts, not population-adjusted rates.
-4. City markers use the existing full-dataset square-root area scale (8–28px)
-   and weighted city clustering. Cluster labels refer to Women Count USA
-   profiles, not SHR counts. No city markers appear nationally by default.
+2. County boundaries use neutral fills. Numbered bubbles show FBI victim counts.
+   Where bubbles would overlap, larger counts take priority. The county selector
+   and boundary tooltips show every county's count. A dash marks missing data.
+3. Select a county to view its neutral boundary on the detailed basemap and its
+   Women Count USA city markers. The sidebar identifies each source separately.
+4. Numbered city markers use the full-dataset continuous area scale (22–42 px).
+   City and cluster numbers show Women Count USA documented profiles.
 5. Cities with two or more cases open the existing dot grid; a single case
    opens its profile directly. Every dot retains the original record ID.
 6. Close/Back/Escape restores the grid selection, focus, and scroll. Map position
@@ -77,7 +75,7 @@ charcoal text and profile markers, and white/off-white backgrounds. Gold does
 not encode counts. The overview uses [D3's Albers U.S. projection](https://d3js.org/d3-geo/conic#geoAlbersUsa);
 Leaflet continues to render geographic county/case views at real locations.
 
-White means an observed zero. Gray means no reported data. Missing county-years
+On the national choropleth, white means an observed zero and gray means no data. Missing county-years
 are not filled with zero. County geography uses a consistent 2010 Census layer,
 with a 2024 Guam supplement, because the supplied FIPS retain retired counties.
 These are generalized display boundaries, not year-specific or survey-grade

@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 async function expectStateFits(page: Page) {
   const map = page.locator('.state-frame .city-map')
   const outline = map.locator('.state-outline')
-  const legend = page.getByLabel('county count legend')
+  const legend = page.locator('.state-frame .marker-key')
   await expect(outline).toBeVisible()
   await expect.poll(async () => {
     const m = (await map.boundingBox())!

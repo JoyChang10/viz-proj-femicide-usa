@@ -149,7 +149,7 @@ export function MapSection({ initialState = null, onStateChange, renderStateLink
       </div>
       <div className={`explorer${state ? ' explorer-state' : ''}`}>
         <CityMap cities={data.cities} visibleCities={visibleCities} selectedCity={city} onSelect={selectCity} resetVersion={resetVersion}
-          areas={areas} nationalStates={geo.states} state={state} county={county} onSelectArea={onSelectArea} onNational={reset} years={years} />
+          areas={areas} nationalStates={geo.states} state={state} county={county} onSelectArea={onSelectArea} onNational={reset} />
         <aside className="explorer-sidebar" aria-label="Geographic statistics and individual profiles">
           {state && <nav className="geo-navigation" aria-label="Map navigation">
             <button type="button" onClick={reset}><span aria-hidden="true">←</span> All States</button>
@@ -176,13 +176,13 @@ export function MapSection({ initialState = null, onStateChange, renderStateLink
               </> : !county ? <>
                 <div className="state-profile-guide">
                   <p><strong>Behind every number is a person.</strong></p>
-                  <p>Select a county and click the dots on the map to explore individual victims' stories.</p>
+                  <p>Choose any county below or select it on the map. City markers then lead to individual stories.</p>
                 </div>
                 {countyError ? <div role="alert"><p>{countyError}</p><button onClick={() => setCountyAttempt(v => v + 1)}>Retry counties</button></div> : !counties ? <p role="status">Loading counties…</p> : <>
                   <label className="city-label" htmlFor="county-select">Choose a county</label>
                   <select id="county-select" value="" onChange={e => { const next = counties.features.find(f => f.properties.fips === e.target.value); if (next) selectCounty(next) }}>
                     <option value="" disabled>Choose a county…</option>
-                    {[...counties.features].sort((a, b) => a.properties.name.localeCompare(b.properties.name)).map(f => <option key={f.properties.fips} value={f.properties.fips}>{f.properties.name}</option>)}
+                    {[...counties.features].sort((a, b) => a.properties.name.localeCompare(b.properties.name)).map(f => <option key={f.properties.fips} value={f.properties.fips}>{f.properties.name} · {countText(f.properties.count)}</option>)}
                   </select>
                   {!counties.features.length && <p className="muted">County boundaries are unavailable for this territory.</p>}
                 </>}
@@ -207,7 +207,8 @@ export function MapSection({ initialState = null, onStateChange, renderStateLink
       <div className="method-note">
         <p>{!state && !city
           ? 'State shading shows annual rates per 100,000 women. The national victim count is a separate statistic for the period shown in the sidebar. Missing data is not zero.'
-          : 'Shading shows reported counts, not population-adjusted risk. Missing data is not zero.'}</p>
+          : state && !county ? 'County bubbles show FBI victim counts. Use the county list for counts hidden by overlap.'
+            : 'City and cluster markers show documented Women Count USA profiles.'}</p>
         <details><summary>Sources, geography, and limitations</summary>
           {!state && !city && <p><strong>State rates</strong> use reported female homicide victims divided by the same year’s female population, multiplied by 100,000. The map shows the latest year in the supplied state-rate dataset. The rate includes female victims regardless of recorded offender sex and does not establish gender motivation.</p>}
           <p><strong>{FBI_COUNT_SOURCE} ({years})</strong> provide aggregate counts of reported female homicide victims with a recorded male offender. The counts use a cleaned county-year table. Geographic reporting coverage varies, and missing county-years remain unfilled.</p>

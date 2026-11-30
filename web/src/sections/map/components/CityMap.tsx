@@ -6,7 +6,7 @@ import { ClusteredCityMarkers } from './ClusteredCityMarkers'
 import { cityRevealZoom, createCityClusterIndex, MAX_MAP_ZOOM, type CityClusterIndex } from '../lib/clustering'
 import type { AreaFeature, Areas } from '../../../shared/geography'
 import { geographicDisplayArea, geographicDisplayAreas } from '../lib/mapGeometry'
-import { ChoroplethLayer, ChoroplethLegend } from './ChoroplethLayer'
+import { GeographicBoundaries } from './GeographicBoundaries'
 import { NationalOverview } from './NationalOverview'
 
 const tileUrl = import.meta.env.VITE_TILE_URL || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
@@ -38,15 +38,17 @@ function MapControls({ selectedCity, index, focusArea, county, stateOverview, on
       if (!bounds) return
       configuring.current = true
       map.setMinZoom(1)
-      map.setMaxBounds(bounds.pad(0.35))
+      // Fit the new extent before enabling the pan constraint, which can start a pan itself.
+      map.setMaxBounds(L.latLngBounds([]))
       map.fitBounds(bounds, { padding: [24, 24], maxZoom: 8, animate: false })
+      map.setMaxBounds(bounds.pad(0.35))
       // One further zoom-out step returns to the complete projected overview.
       overviewZoom.current = Math.max(1, map.getZoom() - 1)
       map.setMinZoom(overviewZoom.current)
       configuring.current = false
     }
 
-    // Read the new layout before fitting. The state legend sits outside this container.
+    // Read the new layout before fitting. The marker key sits outside this container.
     map.invalidateSize({ animate: false })
     if (stateOverview || previousFocus.current !== focusArea) fitArea()
     previousFocus.current = focusArea
@@ -75,10 +77,10 @@ function MapControls({ selectedCity, index, focusArea, county, stateOverview, on
   }, [map, selectedCity, index, focusArea])
   return null
 }
-export function CityMap({ cities, visibleCities, onSelect, selectedCity, resetVersion, areas, nationalStates, state, county, onSelectArea, onNational, years }: {
+export function CityMap({ cities, visibleCities, onSelect, selectedCity, resetVersion, areas, nationalStates, state, county, onSelectArea, onNational }: {
   cities: City[]; visibleCities: City[]; onSelect: (city: City) => void; selectedCity?: City; resetVersion: number
   areas: Areas; nationalStates: Areas; state?: AreaFeature; county?: AreaFeature
-  onSelectArea: (area: AreaFeature) => void; onNational: () => void; years: string
+  onSelectArea: (area: AreaFeature) => void; onNational: () => void
 }) {
   const overview = !state && !selectedCity
   const stateOverview = !!state && !county && !selectedCity
@@ -98,13 +100,16 @@ export function CityMap({ cities, visibleCities, onSelect, selectedCity, resetVe
       maxBoundsViscosity={1} scrollWheelZoom keyboard zoomAnimation={false} markerZoomAnimation={false} fadeAnimation={false}
       zoomSnap={0} wheelPxPerZoomLevel={60} className="city-map">
       {detailed && <TileLayer url={tileUrl} attribution={tileAttribution} maxZoom={MAX_MAP_ZOOM} noWrap eventHandlers={tileEvents} />}
-      <ChoroplethLayer areas={displayAreas} level={state ? 'county' : 'state'} selectedCounty={county?.properties.fips} onSelect={onSelectArea} />
+      <GeographicBoundaries areas={displayAreas} level={state ? 'county' : 'state'} showCounts={stateOverview}
+        selectedCounty={county?.properties.fips} onSelect={onSelectArea} />
       {stateOverview && outline && <GeoJSON key={outline.properties.fips} data={outline} interactive={false}
-        style={{ className: 'state-outline', color: '#586867', weight: 1.4, fill: false }} />}
+        style={{ className: 'state-outline', color: 'var(--map-boundary)', weight: 1.4, fill: false }} />}
       {detailed && <ClusteredCityMarkers index={index} cities={displayCities} scaleCities={cities} onSelect={onSelect} selectedId={selectedCity?.id} />}
       <MapControls selectedCity={selectedCity} index={index} focusArea={focusArea} county={county} stateOverview={stateOverview} onNational={onNational} />
     </MapContainer>}
-    {!overview && <ChoroplethLegend areas={areas} level={state ? 'county' : 'state'} years={years} profiles={detailed} />}
+    {!overview && <p className="marker-key">
+      {stateOverview ? 'County bubbles · FBI reported victims · — No data' : 'City markers · Women Count USA documented profiles'}
+    </p>}
     {detailed && tileError && <p className="tile-warning" role="status">Some background tiles could not load. Geographic data remains available.</p>}
   </div>
 }

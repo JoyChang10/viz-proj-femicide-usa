@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { chooseCity } from './helpers'
-import { createCountScale, MISSING_COLOR, ZERO_COLOR } from '../src/sections/map/lib/countScale'
 import type { GeographyData, Areas } from '../src/shared/geography'
 import type { DataIndex, VictimCase } from '../src/shared/types'
 const geo = JSON.parse(readFileSync('public/data/shr/index.json', 'utf8')) as GeographyData
@@ -10,11 +9,7 @@ const houston = data.cities.find(c => c.label === 'Houston, TX')!
 const houstonCases = JSON.parse(readFileSync(`public/data/cities/${houston.id}.json`, 'utf8')).cases as VictimCase[]
 const texas = JSON.parse(readFileSync('public/data/shr/counties/48.geojson', 'utf8')) as Areas
 
-test('the national count and county choropleth retain SHR totals and distinct missing/zero colors', async ({ page }) => {
-  const scale = createCountScale(texas.features)
-  expect(scale.color(null)).toBe(MISSING_COLOR)
-  expect(scale.color(0)).toBe(ZERO_COLOR)
-  expect(scale.color(scale.min)).not.toBe(scale.color(scale.max))
+test('county bubbles and the national count retain SHR totals', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('path[data-level=state]')).toHaveCount(geo.states.features.filter(f => Number(f.properties.fips) <= 56).length)
   await expect(page.locator('.single-city-marker,.case-cluster-marker')).toHaveCount(0)
@@ -42,16 +37,38 @@ test('the national count and county choropleth retain SHR totals and distinct mi
   expect(firstTopic.width).toBeCloseTo(secondTopic.width)
   expect(firstTopic.y).toBe(secondTopic.y)
   await expect(page.locator('path[data-level=county]')).toHaveCount(texas.features.length)
-  await expect(page.getByLabel('county count legend')).toContainText(createCountScale(texas.features).max.toLocaleString('en-US'))
-  await page.getByLabel('Choose a county', {exact:true}).selectOption('48201')
-  await expect(trends).toHaveCount(0)
   const harris = texas.features.find(f => f.properties.fips === '48201')!
+  await expect(page.locator('.marker-key')).toContainText('FBI reported victims')
+  await expect(page.locator('.choropleth-legend')).toHaveCount(0)
+  const marker = page.locator('.county-count-marker[data-county-fips="48201"]')
+  await expect(marker).toHaveText(harris.properties.count!.toLocaleString('en-US'))
+  const bubbles = await page.locator('.county-count-marker').evaluateAll(nodes =>
+    nodes.map(node => {
+      const { x, y, width, height } = node.getBoundingClientRect()
+      return { fips: (node as HTMLElement).dataset.countyFips, x: x + width / 2, y: y + height / 2, radius: width / 2 }
+    }))
+  expect(bubbles.length).toBeLessThan(texas.features.length)
+  for (const [index, first] of bubbles.entries()) {
+    for (const next of bubbles.slice(index + 1)) {
+      expect(Math.hypot(first.x - next.x, first.y - next.y)).toBeGreaterThanOrEqual(first.radius + next.radius)
+    }
+  }
+  const hidden = texas.features.find(area => !bubbles.some(bubble => bubble.fips === area.properties.fips))!
+  await expect(page.locator(`path[data-area-fips="${hidden.properties.fips}"]`)).toHaveAttribute('fill', 'var(--map-land)')
+  await expect(page.locator(`#county-select option[value="${hidden.properties.fips}"]`)).toContainText(hidden.properties.name)
+  await marker.focus()
+  await expect(page.locator('.leaflet-tooltip')).toContainText('reported victims (FBI SHR)')
+  await page.keyboard.press('Enter')
+  await expect(trends).toHaveCount(0)
   await expect(page.getByTestId('shr-count')).toHaveText(harris.properties.count!.toLocaleString('en-US'))
   const linked = data.cities.filter(c=>geo.cityCounty[c.id]==='48201')
   await expect(page.getByTestId('profile-count')).toContainText(linked.reduce((s,c)=>s+c.caseCount,0).toLocaleString('en-US'))
   await expect(sidebar.getByRole('heading', { name: 'Individual Victim Profiles' })).toBeVisible()
   await expect(page.locator('.county-profiles')).toContainText('These documented cases come from a separate collection.')
-  await expect(page.locator('[data-area-fips="48201"]')).toHaveAttribute('fill-opacity','0.3')
+  await expect(page.locator('[data-area-fips="48201"]')).toHaveAttribute('fill', 'var(--map-land)')
+  await expect(page.locator('[data-area-fips="48201"]')).toHaveAttribute('stroke', 'var(--gold)')
+  await expect(page.locator('.county-count-marker,.choropleth-legend')).toHaveCount(0)
+  await expect(page.locator('.marker-key')).toContainText('Women Count USA documented profiles')
   await page.getByLabel('Choose a city').selectOption(houston.id)
   await expect(page.locator('.victim-dot')).toHaveCount(houston.caseCount)
   await page.getByRole('button',{name:'Close city cases'}).click()
@@ -67,7 +84,7 @@ test('the national count and county choropleth retain SHR totals and distinct mi
   await expect(page.locator('path[data-level=state]')).toHaveCount(geo.states.features.filter(f => Number(f.properties.fips) <= 56).length)
 })
 
-test('missing and zero counties remain distinguishable and FIPS stay exact', async ({ page }) => {
+test('missing and zero county counts remain distinct without quantitative fills', async ({ page }) => {
   let missing: {state:string;fips:string}|undefined, zero: {state:string;fips:string}|undefined
   for (const state of geo.states.features) {
     const counties = JSON.parse(readFileSync(`public/data/shr/counties/${state.id}.geojson`, 'utf8')) as Areas
@@ -76,11 +93,14 @@ test('missing and zero counties remain distinguishable and FIPS stay exact', asy
     if(b&&!zero) zero={state:String(state.id),fips:String(b.id)}
   }
   expect(missing).toBeDefined();expect(zero).toBeDefined()
-  for(const [area,color] of [[missing!,MISSING_COLOR],[zero!,ZERO_COLOR]] as const){
+  for(const [area,count,label] of [[missing!,'missing','No reported data'],[zero!,'0','0']] as const){
     await page.goto('/')
     await page.getByLabel('Choose a state or territory').selectOption(area.state)
     await page.getByLabel('Choose a county',{exact:true}).selectOption(area.fips)
-    await expect(page.locator(`[data-area-fips="${area.fips}"]`)).toHaveAttribute('fill',color)
+    const boundary = page.locator(`[data-area-fips="${area.fips}"]`)
+    await expect(boundary).toHaveAttribute('fill','var(--map-land)')
+    await expect(boundary).toHaveAttribute('data-count',count)
+    await expect(page.getByTestId('shr-count')).toHaveText(label)
   }
 })
 
