@@ -57,7 +57,7 @@ test('focused wheel zoom drills from the nation to a state, county, and single c
     () => page.getByRole('heading', { name: 'Taylor County', exact: true }).isVisible())
   await expect(page.getByRole('heading', { name: 'Taylor County', exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Individual Profiles' })).toHaveAttribute('aria-pressed', 'true')
-  const abilene = page.getByRole('button', { name: /Abilene, TX · 13 documented profiles/ })
+  const abilene = page.getByRole('button', { name: /Abilene, TX · 13 available victim profiles/ })
   await expect(abilene).toBeVisible()
   const location = (await abilene.boundingBox())!
   await zoomToward(page, { x: location.x + location.width / 2, y: location.y + location.height / 2 },

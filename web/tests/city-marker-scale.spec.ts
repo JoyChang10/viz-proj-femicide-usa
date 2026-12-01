@@ -53,7 +53,7 @@ test('real city circles stay scaled through hover, selection, profile opening, a
   await expect(circle).toHaveText(largest.caseCount.toLocaleString('en-US'))
   await expect(circle).toHaveCSS('width', `${MAX_CITY_DIAMETER}px`)
   await marker.hover()
-  await expect(page.locator('.leaflet-tooltip')).toHaveText(`${largest.label} · ${largest.caseCount.toLocaleString('en-US')} documented profiles`)
+  await expect(page.locator('.leaflet-tooltip')).toHaveText(`${largest.label} · ${largest.caseCount.toLocaleString('en-US')} available victim profiles`)
   await expect(circle).toHaveCSS('width', `${MAX_CITY_DIAMETER}px`)
   await page.locator('.victim-dot').first().click()
   await expect(page.getByTestId('victim-profile')).toBeVisible()
@@ -68,7 +68,7 @@ test('real city circles stay scaled through hover, selection, profile opening, a
   await smallMarker.hover()
   await expect(smallMarker.locator('.marker-count')).toHaveCSS('width', `${MIN_CITY_DIAMETER}px`)
   await expect(smallMarker.locator('.marker-count')).toHaveText(String(smallest.caseCount))
-  await expect(page.locator('.leaflet-tooltip')).toHaveText(`${smallest.label} · ${smallest.caseCount} documented profile`)
+  await expect(page.locator('.leaflet-tooltip')).toHaveText(`${smallest.label} · ${smallest.caseCount} available victim profile`)
 })
 
 test('visible city sizes use the global scale even when the viewport shows only one region', async ({ page }) => {

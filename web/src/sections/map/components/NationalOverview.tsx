@@ -90,7 +90,7 @@ export function NationalOverview({ areas, onSelect, onZoomSelect }: {
     return () => element.removeEventListener('wheel', wheel)
   }, [states, onZoomSelect])
   const path = useMemo(() => geoPath(geoAlbersUsa().fitExtent(
-    [[12, 12], [Math.max(30, size.width - 12), Math.max(40, size.height - 26)]],
+    [[12, 100], [Math.max(30, size.width - 12), Math.max(130, size.height - 26)]],
     { type: 'FeatureCollection', features: states },
   )), [states, size])
   const preview = (area: AreaFeature, x: number, y: number) => setHover({
@@ -140,7 +140,7 @@ export function NationalOverview({ areas, onSelect, onZoomSelect }: {
         {hover.area.properties.name} · {rateLabel(hover.area)}
       </div>}
     </div>
-    <div className="choropleth-legend" aria-label="State rate legend">
+    <div className="floating-map-legend choropleth-legend" aria-label="State rate legend">
       <strong>State femicide rates{data && ` · ${data.year}`}</strong>
       <span>Female homicide victims per 100,000 women</span>
       {data ? <>

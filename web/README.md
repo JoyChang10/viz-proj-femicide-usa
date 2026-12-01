@@ -58,14 +58,16 @@ are preserved. Statewide charts remain tied to the selected state's FIPS.
 1. The national view shows the 50 states and D.C. using the existing Albers
    projection and Alaska and Hawaii insets. Hover for a rate and click or zoom
    into a state. Territories are available through the state selector.
-2. County boundaries use neutral fills. Numbered bubbles show FBI victim counts.
-   Where bubbles would overlap, larger counts take priority. Boundaries are
-   keyboard-selectable, and the collapsed county list under Individual
-   Profiles provides an alternate route to every county. A dash marks missing data.
-3. Select a county to view its neutral boundary on the detailed basemap and its
-   Women Count USA city markers. The sidebar identifies each source separately.
-4. Numbered city markers use the full-dataset continuous area scale (22–42 px).
-   City and cluster numbers show Women Count USA documented profiles.
+2. Numbered teal circles show FBI-reported county victim counts. Where circles
+   overlap, larger counts take priority. Boundaries are keyboard-selectable, and
+   Choose a county under Individual Profiles lets you search every county by
+   name. A dashed circle marks missing data.
+3. A gold outline and light fill show the selected county. The sidebar shows
+   separate statistics for the FBI count and available Women Count USA profiles.
+4. Numbered gold pins show city and cluster profile counts. City pins use the
+   full-dataset continuous area scale (22–42 px). The floating legend follows
+   the active map layers. City search prioritizes the selected county or state
+   and continues to search nationwide.
 5. Cities with two or more cases open the existing dot grid; a single case
    opens its profile directly. Every dot retains the original record ID.
 6. Close/Back/Escape restores the grid selection, focus, and scroll. Back
@@ -77,12 +79,12 @@ view enters a state after sustained inward zoom inside its boundary. Within a
 state, a focused area around the cursor must fit within one county. A county
 automatically opens a city only when the viewport contains one candidate and
 the cursor is near it at a detailed zoom. Ambiguous areas remain selectable
-through polygons, bubbles, or collapsed lists. Cities are the finest geography.
+through polygons, markers, or search. Cities are the finest geography.
 
 The restrained palette follows [Women Count USA](https://womencountusa.org/home):
-gold `#e7b70d` for accents and selection, turquoise/cyan quantitative shading,
-charcoal text and profile markers, and white/off-white backgrounds. Gold does
-not encode counts. The overview uses [D3's Albers U.S. projection](https://d3js.org/d3-geo/conic#geoAlbersUsa);
+gold `#e7b70d` for profile pins and selection, turquoise for county circles and
+the national rate scale, charcoal text, and white/off-white backgrounds.
+The overview uses [D3's Albers U.S. projection](https://d3js.org/d3-geo/conic#geoAlbersUsa);
 Leaflet continues to render geographic county/case views at real locations.
 
 On the national choropleth, white means an observed zero and gray means no data. Missing county-years

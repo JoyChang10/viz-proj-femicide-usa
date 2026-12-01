@@ -1,8 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { readFileSync } from 'node:fs'
-import type { DataIndex } from '../src/shared/types'
-
-const data = JSON.parse(readFileSync('public/data/index.json', 'utf8')) as DataIndex
+import { selectCounty } from './helpers'
 
 test('main controls search existing profile cities and navigate states', async ({ page }) => {
   await page.goto('/')
@@ -21,10 +18,10 @@ test('main controls search existing profile cities and navigate states', async (
   await expect(toolbar.getByRole('tooltip')).toBeHidden()
   await page.keyboard.press('Tab')
   await expect(city).toBeFocused()
-  await expect(toolbar.getByRole('tooltip')).toHaveText('Go directly to documented cases in a city.')
+  await expect(toolbar.getByRole('listbox', { name: 'City suggestions' }).getByRole('group', { name: 'Nationwide' })).toBeVisible()
   await page.keyboard.press('Tab')
   await expect(reset).toBeFocused()
-  expect(await page.locator('datalist option').evaluateAll(options => options.map(o => (o as HTMLOptionElement).value))).toEqual(data.cities.map(c => c.label))
+  await expect(toolbar.getByRole('listbox')).toHaveCount(0)
   const a = (await state.boundingBox())!, b = (await city.boundingBox())!, c = (await reset.boundingBox())!, map = (await page.locator('.city-map').boundingBox())!
   expect(a.y).toBe(b.y)
   expect(a.y).toBe(c.y)
@@ -49,6 +46,38 @@ test('main controls search existing profile cities and navigate states', async (
   await expect(city).toHaveValue('')
   await expect(page.locator('.method-note input,.method-note select')).toHaveCount(0)
   await expect(page.locator('.site-header')).not.toContainText('131,668')
+})
+
+test('city suggestions prioritize county and state results while preserving nationwide search', async ({ page }) => {
+  await page.goto('/')
+  const city = page.getByRole('combobox', { name: 'Find victim profiles by city' })
+  const results = page.getByRole('listbox', { name: 'City suggestions' })
+  await city.fill('Dallas')
+  await expect(results.getByRole('group', { name: 'Nationwide', exact: true }).getByRole('option')).toHaveCount(3)
+  await city.press('Escape')
+  await expect(results).toHaveCount(0)
+  await page.getByLabel('Explore a state or territory').selectOption('48')
+  await city.fill('Dallas')
+  await city.click()
+  await expect(results.getByRole('group').first()).toHaveAccessibleName('In Texas')
+  await expect(results.getByRole('group').first().getByRole('option')).toHaveText('Dallas, TX')
+  await city.press('Escape')
+
+  await selectCounty(page, '48201')
+  await expect(page.getByRole('combobox', { name: 'Choose a county' })).toHaveCount(0)
+  await city.fill('Bay')
+  const groups = results.getByRole('group')
+  await expect(groups.first()).toHaveAccessibleName('In Harris County')
+  await expect(groups.nth(1)).toHaveAccessibleName('Elsewhere in Texas')
+  await expect(groups.nth(2)).toHaveAccessibleName('Nationwide · other states and territories')
+  await city.press('ArrowDown')
+  await expect(results.getByRole('option', { selected: true })).toHaveText('Baytown, TX')
+  await city.press('Enter')
+  await expect(page.locator('#city-title')).toHaveText('Baytown, TX')
+  await city.fill('Dallas, GA')
+  await expect(page.getByLabel('Explore a state or territory')).toHaveValue('13')
+  await expect(city).toHaveValue('Dallas, GA')
+  await expect(page.locator('.single-city-marker.is-selected')).toHaveAccessibleName(/Dallas, GA/)
 })
 
 test('controls stack on mobile and the search keeps the existing single-profile behavior', async ({ page }) => {

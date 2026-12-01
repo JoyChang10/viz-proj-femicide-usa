@@ -27,8 +27,10 @@ function markerIcon(feature: MapFeature, cityDiameter: (count: number) => number
   // Keep the count-based body and hit target, and anchor each pin at its tip.
   const size = clustered ? diameter : Math.max(22, diameter + 4)
   const content = document.createElement('span')
-  content.className = 'marker-count'
+  content.className = 'marker-count geo-symbol profile-symbol'
   content.textContent = number(feature.properties.caseCount)
+  content.style.width = `${diameter}px`
+  content.style.height = `${diameter}px`
   // These attributes also make counts and identities inspectable without a map global.
   content.dataset.caseCount = String(feature.properties.caseCount)
   if (clustered) {
@@ -36,14 +38,12 @@ function markerIcon(feature: MapFeature, cityDiameter: (count: number) => number
     content.dataset.cityCount = String(feature.properties.point_count)
   } else {
     content.dataset.cityId = feature.properties.cityId
-    content.style.width = `${diameter}px`
-    content.style.height = `${diameter}px`
   }
   return L.divIcon({
     className: clustered ? 'case-cluster-marker' : 'single-city-marker',
     html: content, iconSize: [size, size],
-    iconAnchor: [size / 2, clustered ? size / 2 : (size + diameter) / 2 + 5],
-    tooltipAnchor: clustered ? [0, 0] : [0, -diameter / 2 - 5],
+    iconAnchor: [size / 2, (size + diameter) / 2 + 5],
+    tooltipAnchor: [0, -diameter / 2 - 5],
   })
 }
 
@@ -97,8 +97,8 @@ export function ClusteredCityMarkers({ index, cities, onSelect, selectedId, scal
         const cluster = isCluster(feature)
         const count = number(feature.properties.caseCount)
         const label = cluster
-          ? `${count} documented cases across ${number(feature.properties.point_count)} cities. Click to zoom in.`
-          : `${feature.properties.label} · ${count} documented ${feature.properties.caseCount === 1 ? 'profile' : 'profiles'}`
+          ? `${count} available victim profiles across ${number(feature.properties.point_count)} cities. Click to zoom in.`
+          : `${feature.properties.label} · ${count} available victim ${feature.properties.caseCount === 1 ? 'profile' : 'profiles'}`
         const tip = document.createElement('span')
         tip.textContent = label
         const marker = L.marker([lat, lng], {

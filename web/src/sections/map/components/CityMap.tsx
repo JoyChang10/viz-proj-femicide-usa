@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
-import { GeoJSON, MapContainer, TileLayer } from 'react-leaflet'
+import { GeoJSON, MapContainer, TileLayer, ZoomControl } from 'react-leaflet'
 import type { City } from '../../../shared/types'
 import { ClusteredCityMarkers } from './ClusteredCityMarkers'
 import { createCityClusterIndex, MAX_MAP_ZOOM } from '../lib/clustering'
@@ -22,6 +22,9 @@ export function CityMap({ cities, visibleCities, onSelect, selectedCity, resetVe
   const overview = !state && !selectedCity
   const stateOverview = !!state && !county && !selectedCity
   const detailed = !!county || !!selectedCity
+  const showCountyKey = !!state
+  const showProfileKey = detailed && visibleCities.length > 0
+  const showMissingKey = showCountyKey && areas.features.some(area => area.properties.count === null)
   const focusArea = state ?? nationalStates.features.find(f => f.properties.state_abb === selectedCity?.label.slice(-2))
   const displayCities = useMemo(() => focusArea?.properties.state_abb === 'AK'
     ? visibleCities.map(c => c.longitude > 0 ? { ...c, longitude: c.longitude - 360 } : c)
@@ -38,7 +41,8 @@ export function CityMap({ cities, visibleCities, onSelect, selectedCity, resetVe
     }} /> : <MapContainer
       key={resetVersion} center={[38, -98]} zoom={4} minZoom={1} maxZoom={MAX_MAP_ZOOM}
       maxBoundsViscosity={1} scrollWheelZoom keyboard zoomAnimation={false} markerZoomAnimation={false} fadeAnimation={false}
-      zoomSnap={0} wheelPxPerZoomLevel={60} className="city-map">
+      zoomSnap={0} wheelPxPerZoomLevel={60} zoomControl={false} className="city-map">
+      <ZoomControl position="topright" />
       {detailed && <TileLayer url={tileUrl} attribution={tileAttribution} maxZoom={MAX_MAP_ZOOM} noWrap eventHandlers={tileEvents} />}
       <GeographicBoundaries areas={displayAreas} level={state ? 'county' : 'state'} stateOverview={stateOverview}
         selectedCounty={county?.properties.fips} countyProfiles={countyProfiles} onSelect={onSelectArea} />
@@ -49,10 +53,11 @@ export function CityMap({ cities, visibleCities, onSelect, selectedCity, resetVe
         stateOverview={stateOverview} areas={displayAreas} cities={displayCities} transition={transition}
         onNational={onNational} onBackToState={onBackToState} onCloseCity={onCloseCity} onCounty={onSelectArea} onCity={onSelect} />
     </MapContainer>}
-    {!overview && <p className="marker-key">
-      {state && <span><i className="county-key" aria-hidden="true" />FBI reported victims by county · — No data</span>}
-      {detailed && visibleCities.length > 0 && <span><i className="profile-key" aria-hidden="true" />Women Count USA documented profiles by city</span>}
-    </p>}
+    {!overview && (showCountyKey || showProfileKey) && <ul className="floating-map-legend marker-key" aria-label="Map legend">
+      {showCountyKey && <li><span className="geo-symbol county-symbol" aria-hidden="true" />Reported victims</li>}
+      {showProfileKey && <li><span className="geo-symbol profile-symbol" aria-hidden="true" />Available victim profiles</li>}
+      {showMissingKey && <li><span className="geo-symbol county-symbol missing-symbol" aria-hidden="true">—</span>No data</li>}
+    </ul>}
     {detailed && tileError && <p className="tile-warning" role="status">Some background tiles could not load. Geographic data remains available.</p>}
   </div>
 }

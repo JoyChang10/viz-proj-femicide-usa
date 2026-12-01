@@ -11,6 +11,6 @@ export function CityCaseHeader({ city, onClose }: { city: City; onClose: () => v
       <button className="icon-button" aria-label="Close city cases" onClick={onClose}>×</button>
     </div>
     <h3 className="city-profile-title">Individual Victim Profiles</h3>
-    <p className="city-case-count"><strong>{number(city.caseCount)}</strong> documented {city.caseCount === 1 ? 'case' : 'cases'}</p>
+    <p className="city-case-count"><strong>{number(city.caseCount)}</strong> available victim {city.caseCount === 1 ? 'profile' : 'profiles'}</p>
   </>
 }

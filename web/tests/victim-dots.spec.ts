@@ -75,7 +75,7 @@ test('one-case city opens its profile directly, closes reliably, and reopens fro
   await expect(page.locator(dots)).toHaveCount(0)
   const mapBefore = await page.locator('.leaflet-map-pane').getAttribute('style')
   await page.getByRole('button', { name: 'Close victim profile' }).click()
-  await expect(page.getByText('City list', { exact: true })).toBeVisible()
+  await expect(page.getByText('Select a gold pin on the map to explore individual stories.')).toBeVisible()
   expect(await page.locator('.leaflet-map-pane').getAttribute('style')).toBe(mapBefore)
   await page.locator(`.single-city-marker:has([data-city-id="${single.id}"])`).click()
   await expect(profile).toHaveAttribute('data-case-id', expected.id)
@@ -105,7 +105,7 @@ for (const selected of [small, fifteen, large]) {
     expect(await page.locator(dots).evaluateAll(nodes => nodes.map(node => (node as HTMLElement).dataset.caseId))).toEqual(ids)
     await page.getByRole('button', { name: 'Close city cases' }).click()
     await expect(page.locator(dots)).toHaveCount(0)
-    await expect(page.getByText('City list', { exact: true })).toBeVisible()
+    await expect(page.getByText('Select a gold pin on the map to explore individual stories.')).toBeVisible()
   })
 }
 

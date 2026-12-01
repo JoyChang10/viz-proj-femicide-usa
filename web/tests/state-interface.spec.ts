@@ -13,7 +13,7 @@ async function expectStateFits(page: Page) {
     const o = (await outline.boundingBox())!
     const l = (await legend.boundingBox())!
     return o.x >= m.x + 12 && o.y >= m.y + 12 && o.x + o.width <= m.x + m.width - 12
-      && o.y + o.height <= m.y + m.height - 12 && l.y >= m.y + m.height
+      && o.y + o.height <= m.y + m.height - 12 && l.y >= m.y && l.y < m.y + 20 && l.x >= m.x && l.x < m.x + 20
   }).toBe(true)
 }
 
@@ -22,7 +22,7 @@ test('state and national counts have a compact label and accessible definition',
   const sidebar = page.getByRole('complementary', { name: 'Geographic statistics and individual profiles' })
   const info = sidebar.getByRole('button', { name: 'About reported victims' })
   const definition = sidebar.getByRole('tooltip')
-  await expect(sidebar.getByText('Reported female victims · male offender recorded', { exact: true })).toBeVisible()
+  await expect(sidebar.getByText('Reported victims', { exact: true })).toBeVisible()
   await expect(sidebar.getByText('1976–2024', { exact: true })).toBeVisible()
   await expect(definition).toBeHidden()
   const sources = page.locator('.method-note details')
@@ -34,8 +34,9 @@ test('state and national counts have a compact label and accessible definition',
   await info.hover()
   await expect(definition).toContainText('FBI Supplementary Homicide Reports')
   await expect(definition).toContainText('female homicide victims with a recorded male offender')
-  await expect(definition).toContainText('This measure does not establish gender motivation.')
+  await expect(definition).toContainText('Counts do not account for population size or establish gender motivation.')
   await page.getByLabel('Explore a state or territory').selectOption('48')
+  await page.keyboard.press('Tab')
   await info.focus()
   await expect(definition).toBeVisible()
   await page.keyboard.press('Escape')
