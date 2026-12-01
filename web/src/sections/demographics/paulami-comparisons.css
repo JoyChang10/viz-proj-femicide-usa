@@ -1,0 +1,39 @@
+.pdc-root { margin: 26px 0 16px; border-top: 1px solid var(--rule, #dedfdb); padding-top: 18px; max-width: 1280px; }
+.pdc-heading { margin-bottom: 14px; }
+.pdc-heading h3 { font-size: 19px; margin: 0 0 3px; }
+.pdc-subheading { font-size: 13px; color: var(--muted-ink, #515b57); margin: 2px 0 5px; }
+.pdc-description { font-size: 12px; color: var(--muted-ink, #515b57); line-height: 1.4; margin: 0 0 12px; }
+.pdc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.pdc-panel { min-width: 0; border: 1px solid var(--rule, #dedfdb); background: var(--paper, #fffefb); border-radius: 4px; padding: 13px 14px; }
+.pdc-panel h4 { font-size: 14px; margin: 0 0 4px; font-weight: 680; }
+.pdc-caption, .pdc-source-note { font-size: 11px; line-height: 1.4; color: var(--muted-ink, #515b57); margin: 9px 0 0; }
+.pdc-source-note { margin-top: 11px; }
+.pdc-bar-list, .pdc-weapon-list { display: grid; gap: 10px; }
+.pdc-share-row, .pdc-weapon-row { display: grid; grid-template-columns: minmax(80px, 1.3fr) minmax(45px, 2fr) 47px; align-items: center; gap: 4px 8px; font-size: 12px; }
+.pdc-label, .pdc-weapon-label { line-height: 1.2; }
+.pdc-number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 12px; }
+.pdc-detail { grid-column: 2 / 4; justify-self: end; margin-top: -3px; font-size: 10px; color: var(--muted-ink, #515b57); font-variant-numeric: tabular-nums; }
+.pdc-bar-track { height: 14px; background: color-mix(in srgb, var(--near-black, #212a27) 7%, var(--paper, #fffefb)); overflow: hidden; border-radius: 2px; }
+.pdc-bar { height: 100%; min-width: 0; }
+.pdc-bar-female, .pdc-key-female { background: var(--gold, #d6ab00); }
+.pdc-bar-male, .pdc-key-male { background: var(--teal, #248780); }
+.pdc-bar-weapon { background: var(--teal, #248780); }
+.pdc-sex-key { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted-ink, #515b57); margin-bottom: 12px; }
+.pdc-key-female, .pdc-key-male { display: inline-block; width: 10px; height: 10px; margin-left: 7px; }
+.pdc-age-list { display: grid; gap: 8px; }
+.pdc-age-row { display: grid; grid-template-columns: 60px 1fr; gap: 9px; align-items: center; }
+.pdc-age-label { font-size: 12px; }
+.pdc-age-pair { display: grid; gap: 3px; }
+.pdc-age-measure { display: grid; grid-template-columns: 1fr 55px; gap: 8px; align-items: center; }
+.pdc-age-measure span { font-size: 11px; text-align: right; font-variant-numeric: tabular-nums; }
+.pdc-age-track { height: 10px; background: color-mix(in srgb, var(--near-black, #212a27) 7%, var(--paper, #fffefb)); border-radius: 2px; overflow: hidden; }
+.pdc-age-fill { height: 100%; }
+.pdc-matrix-scroll { overflow-x: auto; }
+.pdc-matrix { min-width: 420px; display: grid; grid-template-columns: 89px repeat(6, minmax(0,1fr)); gap: 2px; }
+.pdc-matrix-row { display: contents; }
+.pdc-matrix-header { font-size: 10px; color: var(--muted-ink, #515b57); display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.15; padding: 5px 2px; }
+.pdc-matrix-top-left { font-size: 9px; }
+.pdc-matrix-row-header { justify-content: flex-start; }
+.pdc-matrix-cell { min-height: 38px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; font-variant-numeric: tabular-nums; color: var(--near-black, #161616); cursor: help; }
+@media (max-width: 900px) { .pdc-grid { grid-template-columns: 1fr; } }
+@media (max-width: 470px) { .pdc-panel { padding: 11px 10px; } .pdc-share-row,.pdc-weapon-row { grid-template-columns: minmax(78px, 1fr) minmax(50px, 1fr) 46px; gap: 5px; } }

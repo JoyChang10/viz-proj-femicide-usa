@@ -1,0 +1,2285 @@
+geography,analysis,category,series,count,denominator
+AK,ip_ages_heatmap,18–29,18–29,41,75
+AK,ip_ages_heatmap,18–29,30–39,28,75
+AK,ip_ages_heatmap,18–29,40–49,5,75
+AK,ip_ages_heatmap,18–29,60+,1,75
+AK,ip_ages_heatmap,30–39,18–29,12,65
+AK,ip_ages_heatmap,30–39,30–39,28,65
+AK,ip_ages_heatmap,30–39,40–49,18,65
+AK,ip_ages_heatmap,30–39,50–59,7,65
+AK,ip_ages_heatmap,40–49,18–29,2,49
+AK,ip_ages_heatmap,40–49,30–39,8,49
+AK,ip_ages_heatmap,40–49,40–49,26,49
+AK,ip_ages_heatmap,40–49,50–59,10,49
+AK,ip_ages_heatmap,40–49,60+,3,49
+AK,ip_ages_heatmap,50–59,30–39,2,13
+AK,ip_ages_heatmap,50–59,40–49,4,13
+AK,ip_ages_heatmap,50–59,50–59,5,13
+AK,ip_ages_heatmap,50–59,60+,2,13
+AK,ip_ages_heatmap,60+,50–59,3,11
+AK,ip_ages_heatmap,60+,60+,8,11
+AK,ip_ages_heatmap,Under 18,18–29,3,4
+AK,ip_ages_heatmap,Under 18,Under 18,1,4
+AK,ip_by_age,18–29,Female,77,0
+AK,ip_by_age,18–29,Male,20,0
+AK,ip_by_age,30–39,Female,65,0
+AK,ip_by_age,30–39,Male,32,0
+AK,ip_by_age,40–49,Female,51,0
+AK,ip_by_age,40–49,Male,24,0
+AK,ip_by_age,50–59,Female,13,0
+AK,ip_by_age,50–59,Male,12,0
+AK,ip_by_age,60+,Female,11,0
+AK,ip_by_age,60+,Male,7,0
+AK,ip_by_age,Under 18,Female,4,0
+AK,ip_share,Female,Female,222,466
+AK,ip_share,Male,Male,95,1182
+AK,weapons,Blunt object or personal force,"Female victims, male first offender",127,508
+AK,weapons,"Fire, poison, drugs, other","Female victims, male first offender",10,508
+AK,weapons,Firearm,"Female victims, male first offender",288,508
+AK,weapons,Sharp object,"Female victims, male first offender",66,508
+AK,weapons,Unknown,"Female victims, male first offender",17,508
+AL,ip_ages_heatmap,18–29,18–29,213,362
+AL,ip_ages_heatmap,18–29,30–39,118,362
+AL,ip_ages_heatmap,18–29,40–49,18,362
+AL,ip_ages_heatmap,18–29,50–59,11,362
+AL,ip_ages_heatmap,18–29,Under 18,2,362
+AL,ip_ages_heatmap,30–39,18–29,38,342
+AL,ip_ages_heatmap,30–39,30–39,171,342
+AL,ip_ages_heatmap,30–39,40–49,99,342
+AL,ip_ages_heatmap,30–39,50–59,23,342
+AL,ip_ages_heatmap,30–39,60+,11,342
+AL,ip_ages_heatmap,40–49,18–29,8,202
+AL,ip_ages_heatmap,40–49,30–39,34,202
+AL,ip_ages_heatmap,40–49,40–49,100,202
+AL,ip_ages_heatmap,40–49,50–59,46,202
+AL,ip_ages_heatmap,40–49,60+,14,202
+AL,ip_ages_heatmap,50–59,18–29,1,86
+AL,ip_ages_heatmap,50–59,30–39,5,86
+AL,ip_ages_heatmap,50–59,40–49,17,86
+AL,ip_ages_heatmap,50–59,50–59,42,86
+AL,ip_ages_heatmap,50–59,60+,21,86
+AL,ip_ages_heatmap,60+,40–49,6,78
+AL,ip_ages_heatmap,60+,50–59,4,78
+AL,ip_ages_heatmap,60+,60+,68,78
+AL,ip_ages_heatmap,Under 18,18–29,17,25
+AL,ip_ages_heatmap,Under 18,30–39,2,25
+AL,ip_ages_heatmap,Under 18,Under 18,6,25
+AL,ip_by_age,18–29,Female,387,0
+AL,ip_by_age,18–29,Male,209,0
+AL,ip_by_age,30–39,Female,362,0
+AL,ip_by_age,30–39,Male,310,0
+AL,ip_by_age,40–49,Female,209,0
+AL,ip_by_age,40–49,Male,224,0
+AL,ip_by_age,50–59,Female,90,0
+AL,ip_by_age,50–59,Male,114,0
+AL,ip_by_age,60+,Female,83,0
+AL,ip_by_age,60+,Male,77,0
+AL,ip_by_age,Under 18,Female,25,0
+AL,ip_by_age,Under 18,Male,5,0
+AL,ip_share,Female,Female,1177,2402
+AL,ip_share,Male,Male,957,8020
+AL,weapons,Blunt object or personal force,"Female victims, male first offender",297,2445
+AL,weapons,"Fire, poison, drugs, other","Female victims, male first offender",15,2445
+AL,weapons,Firearm,"Female victims, male first offender",1592,2445
+AL,weapons,Sharp object,"Female victims, male first offender",322,2445
+AL,weapons,Unknown,"Female victims, male first offender",219,2445
+AR,ip_ages_heatmap,18–29,18–29,156,262
+AR,ip_ages_heatmap,18–29,30–39,78,262
+AR,ip_ages_heatmap,18–29,40–49,22,262
+AR,ip_ages_heatmap,18–29,50–59,4,262
+AR,ip_ages_heatmap,18–29,60+,1,262
+AR,ip_ages_heatmap,18–29,Under 18,1,262
+AR,ip_ages_heatmap,30–39,18–29,26,196
+AR,ip_ages_heatmap,30–39,30–39,98,196
+AR,ip_ages_heatmap,30–39,40–49,56,196
+AR,ip_ages_heatmap,30–39,50–59,14,196
+AR,ip_ages_heatmap,30–39,60+,2,196
+AR,ip_ages_heatmap,40–49,18–29,7,165
+AR,ip_ages_heatmap,40–49,30–39,20,165
+AR,ip_ages_heatmap,40–49,40–49,89,165
+AR,ip_ages_heatmap,40–49,50–59,38,165
+AR,ip_ages_heatmap,40–49,60+,11,165
+AR,ip_ages_heatmap,50–59,30–39,4,78
+AR,ip_ages_heatmap,50–59,40–49,16,78
+AR,ip_ages_heatmap,50–59,50–59,37,78
+AR,ip_ages_heatmap,50–59,60+,21,78
+AR,ip_ages_heatmap,60+,40–49,1,51
+AR,ip_ages_heatmap,60+,50–59,5,51
+AR,ip_ages_heatmap,60+,60+,45,51
+AR,ip_ages_heatmap,Under 18,18–29,10,14
+AR,ip_ages_heatmap,Under 18,30–39,2,14
+AR,ip_ages_heatmap,Under 18,Under 18,2,14
+AR,ip_by_age,18–29,Female,264,0
+AR,ip_by_age,18–29,Male,105,0
+AR,ip_by_age,30–39,Female,196,0
+AR,ip_by_age,30–39,Male,161,0
+AR,ip_by_age,40–49,Female,167,0
+AR,ip_by_age,40–49,Male,111,0
+AR,ip_by_age,50–59,Female,78,0
+AR,ip_by_age,50–59,Male,56,0
+AR,ip_by_age,60+,Female,53,0
+AR,ip_by_age,60+,Male,45,0
+AR,ip_by_age,Under 18,Female,14,0
+AR,ip_by_age,Under 18,Male,2,0
+AR,ip_share,Female,Female,777,1700
+AR,ip_share,Male,Male,482,4851
+AR,weapons,Blunt object or personal force,"Female victims, male first offender",299,1932
+AR,weapons,"Fire, poison, drugs, other","Female victims, male first offender",33,1932
+AR,weapons,Firearm,"Female victims, male first offender",1217,1932
+AR,weapons,Sharp object,"Female victims, male first offender",253,1932
+AR,weapons,Unknown,"Female victims, male first offender",130,1932
+AZ,ip_ages_heatmap,18–29,18–29,202,310
+AZ,ip_ages_heatmap,18–29,30–39,83,310
+AZ,ip_ages_heatmap,18–29,40–49,16,310
+AZ,ip_ages_heatmap,18–29,50–59,5,310
+AZ,ip_ages_heatmap,18–29,60+,1,310
+AZ,ip_ages_heatmap,18–29,Under 18,3,310
+AZ,ip_ages_heatmap,30–39,18–29,46,338
+AZ,ip_ages_heatmap,30–39,30–39,172,338
+AZ,ip_ages_heatmap,30–39,40–49,93,338
+AZ,ip_ages_heatmap,30–39,50–59,17,338
+AZ,ip_ages_heatmap,30–39,60+,10,338
+AZ,ip_ages_heatmap,40–49,18–29,8,252
+AZ,ip_ages_heatmap,40–49,30–39,52,252
+AZ,ip_ages_heatmap,40–49,40–49,109,252
+AZ,ip_ages_heatmap,40–49,50–59,70,252
+AZ,ip_ages_heatmap,40–49,60+,13,252
+AZ,ip_ages_heatmap,50–59,18–29,1,136
+AZ,ip_ages_heatmap,50–59,30–39,6,136
+AZ,ip_ages_heatmap,50–59,40–49,29,136
+AZ,ip_ages_heatmap,50–59,50–59,70,136
+AZ,ip_ages_heatmap,50–59,60+,30,136
+AZ,ip_ages_heatmap,60+,30–39,1,182
+AZ,ip_ages_heatmap,60+,40–49,2,182
+AZ,ip_ages_heatmap,60+,50–59,12,182
+AZ,ip_ages_heatmap,60+,60+,167,182
+AZ,ip_ages_heatmap,Under 18,18–29,12,22
+AZ,ip_ages_heatmap,Under 18,30–39,1,22
+AZ,ip_ages_heatmap,Under 18,40–49,1,22
+AZ,ip_ages_heatmap,Under 18,50–59,1,22
+AZ,ip_ages_heatmap,Under 18,Under 18,7,22
+AZ,ip_by_age,18–29,Female,318,0
+AZ,ip_by_age,18–29,Male,94,0
+AZ,ip_by_age,30–39,Female,344,0
+AZ,ip_by_age,30–39,Male,105,0
+AZ,ip_by_age,40–49,Female,253,0
+AZ,ip_by_age,40–49,Male,115,0
+AZ,ip_by_age,50–59,Female,138,0
+AZ,ip_by_age,50–59,Male,62,0
+AZ,ip_by_age,60+,Female,183,0
+AZ,ip_by_age,60+,Male,69,0
+AZ,ip_by_age,Under 18,Female,22,0
+AZ,ip_by_age,Under 18,Male,2,0
+AZ,ip_share,Female,Female,1261,2707
+AZ,ip_share,Male,Male,447,8358
+AZ,weapons,Blunt object or personal force,"Female victims, male first offender",580,2753
+AZ,weapons,"Fire, poison, drugs, other","Female victims, male first offender",25,2753
+AZ,weapons,Firearm,"Female victims, male first offender",1626,2753
+AZ,weapons,Sharp object,"Female victims, male first offender",375,2753
+AZ,weapons,Unknown,"Female victims, male first offender",147,2753
+CA,ip_ages_heatmap,18–29,18–29,1336,2209
+CA,ip_ages_heatmap,18–29,30–39,672,2209
+CA,ip_ages_heatmap,18–29,40–49,137,2209
+CA,ip_ages_heatmap,18–29,50–59,36,2209
+CA,ip_ages_heatmap,18–29,60+,13,2209
+CA,ip_ages_heatmap,18–29,Under 18,15,2209
+CA,ip_ages_heatmap,30–39,18–29,228,1917
+CA,ip_ages_heatmap,30–39,30–39,957,1917
+CA,ip_ages_heatmap,30–39,40–49,545,1917
+CA,ip_ages_heatmap,30–39,50–59,148,1917
+CA,ip_ages_heatmap,30–39,60+,38,1917
+CA,ip_ages_heatmap,30–39,Under 18,1,1917
+CA,ip_ages_heatmap,40–49,18–29,52,1234
+CA,ip_ages_heatmap,40–49,30–39,223,1234
+CA,ip_ages_heatmap,40–49,40–49,590,1234
+CA,ip_ages_heatmap,40–49,50–59,305,1234
+CA,ip_ages_heatmap,40–49,60+,64,1234
+CA,ip_ages_heatmap,50–59,18–29,11,604
+CA,ip_ages_heatmap,50–59,30–39,37,604
+CA,ip_ages_heatmap,50–59,40–49,95,604
+CA,ip_ages_heatmap,50–59,50–59,281,604
+CA,ip_ages_heatmap,50–59,60+,180,604
+CA,ip_ages_heatmap,60+,30–39,6,777
+CA,ip_ages_heatmap,60+,40–49,22,777
+CA,ip_ages_heatmap,60+,50–59,61,777
+CA,ip_ages_heatmap,60+,60+,687,777
+CA,ip_ages_heatmap,60+,Under 18,1,777
+CA,ip_ages_heatmap,Under 18,18–29,108,148
+CA,ip_ages_heatmap,Under 18,30–39,4,148
+CA,ip_ages_heatmap,Under 18,40–49,2,148
+CA,ip_ages_heatmap,Under 18,50–59,1,148
+CA,ip_ages_heatmap,Under 18,Under 18,33,148
+CA,ip_by_age,18–29,Female,2262,0
+CA,ip_by_age,18–29,Male,630,0
+CA,ip_by_age,30–39,Female,1962,0
+CA,ip_by_age,30–39,Male,797,0
+CA,ip_by_age,40–49,Female,1261,0
+CA,ip_by_age,40–49,Male,622,0
+CA,ip_by_age,50–59,Female,611,0
+CA,ip_by_age,50–59,Male,399,0
+CA,ip_by_age,60+,Female,791,0
+CA,ip_by_age,60+,Male,303,0
+CA,ip_by_age,Under 18,Female,153,0
+CA,ip_by_age,Under 18,Male,21,0
+CA,ip_share,Female,Female,7060,16554
+CA,ip_share,Male,Male,2781,61770
+CA,weapons,Blunt object or personal force,"Female victims, male first offender",3716,15930
+CA,weapons,"Fire, poison, drugs, other","Female victims, male first offender",309,15930
+CA,weapons,Firearm,"Female victims, male first offender",8385,15930
+CA,weapons,Sharp object,"Female victims, male first offender",2877,15930
+CA,weapons,Unknown,"Female victims, male first offender",643,15930
+CO,ip_ages_heatmap,18–29,18–29,169,269
+CO,ip_ages_heatmap,18–29,30–39,84,269
+CO,ip_ages_heatmap,18–29,40–49,10,269
+CO,ip_ages_heatmap,18–29,50–59,5,269
+CO,ip_ages_heatmap,18–29,Under 18,1,269
+CO,ip_ages_heatmap,30–39,18–29,28,274
+CO,ip_ages_heatmap,30–39,30–39,150,274
+CO,ip_ages_heatmap,30–39,40–49,80,274
+CO,ip_ages_heatmap,30–39,50–59,15,274
+CO,ip_ages_heatmap,30–39,60+,1,274
+CO,ip_ages_heatmap,40–49,18–29,8,219
+CO,ip_ages_heatmap,40–49,30–39,30,219
+CO,ip_ages_heatmap,40–49,40–49,106,219
+CO,ip_ages_heatmap,40–49,50–59,67,219
+CO,ip_ages_heatmap,40–49,60+,8,219
+CO,ip_ages_heatmap,50–59,18–29,2,104
+CO,ip_ages_heatmap,50–59,30–39,3,104
+CO,ip_ages_heatmap,50–59,40–49,18,104
+CO,ip_ages_heatmap,50–59,50–59,50,104
+CO,ip_ages_heatmap,50–59,60+,31,104
+CO,ip_ages_heatmap,60+,40–49,2,77
+CO,ip_ages_heatmap,60+,50–59,4,77
+CO,ip_ages_heatmap,60+,60+,71,77
+CO,ip_ages_heatmap,Under 18,18–29,12,16
+CO,ip_ages_heatmap,Under 18,30–39,1,16
+CO,ip_ages_heatmap,Under 18,Under 18,3,16
+CO,ip_by_age,18–29,Female,272,0
+CO,ip_by_age,18–29,Male,85,0
+CO,ip_by_age,30–39,Female,280,0
+CO,ip_by_age,30–39,Male,101,0
+CO,ip_by_age,40–49,Female,223,0
+CO,ip_by_age,40–49,Male,74,0
+CO,ip_by_age,50–59,Female,105,0
+CO,ip_by_age,50–59,Male,41,0
+CO,ip_by_age,60+,Female,77,0
+CO,ip_by_age,60+,Male,28,0
+CO,ip_by_age,Under 18,Female,16,0
+CO,ip_by_age,Under 18,Male,5,0
+CO,ip_share,Female,Female,979,1954
+CO,ip_share,Male,Male,335,4435
+CO,weapons,Blunt object or personal force,"Female victims, male first offender",431,2084
+CO,weapons,"Fire, poison, drugs, other","Female victims, male first offender",31,2084
+CO,weapons,Firearm,"Female victims, male first offender",1155,2084
+CO,weapons,Sharp object,"Female victims, male first offender",349,2084
+CO,weapons,Unknown,"Female victims, male first offender",118,2084
+CT,ip_ages_heatmap,18–29,18–29,100,176
+CT,ip_ages_heatmap,18–29,30–39,63,176
+CT,ip_ages_heatmap,18–29,40–49,10,176
+CT,ip_ages_heatmap,18–29,50–59,3,176
+CT,ip_ages_heatmap,30–39,18–29,18,124
+CT,ip_ages_heatmap,30–39,30–39,70,124
+CT,ip_ages_heatmap,30–39,40–49,28,124
+CT,ip_ages_heatmap,30–39,50–59,6,124
+CT,ip_ages_heatmap,30–39,60+,2,124
+CT,ip_ages_heatmap,40–49,18–29,1,96
+CT,ip_ages_heatmap,40–49,30–39,17,96
+CT,ip_ages_heatmap,40–49,40–49,54,96
+CT,ip_ages_heatmap,40–49,50–59,21,96
+CT,ip_ages_heatmap,40–49,60+,3,96
+CT,ip_ages_heatmap,50–59,30–39,1,51
+CT,ip_ages_heatmap,50–59,40–49,11,51
+CT,ip_ages_heatmap,50–59,50–59,30,51
+CT,ip_ages_heatmap,50–59,60+,9,51
+CT,ip_ages_heatmap,60+,18–29,1,65
+CT,ip_ages_heatmap,60+,40–49,1,65
+CT,ip_ages_heatmap,60+,50–59,6,65
+CT,ip_ages_heatmap,60+,60+,57,65
+CT,ip_ages_heatmap,Under 18,18–29,5,8
+CT,ip_ages_heatmap,Under 18,30–39,2,8
+CT,ip_ages_heatmap,Under 18,Under 18,1,8
+CT,ip_by_age,18–29,Female,179,0
+CT,ip_by_age,18–29,Male,32,0
+CT,ip_by_age,30–39,Female,126,0
+CT,ip_by_age,30–39,Male,35,0
+CT,ip_by_age,40–49,Female,97,0
+CT,ip_by_age,40–49,Male,29,0
+CT,ip_by_age,50–59,Female,51,0
+CT,ip_by_age,50–59,Male,22,0
+CT,ip_by_age,60+,Female,65,0
+CT,ip_by_age,60+,Male,17,0
+CT,ip_by_age,Under 18,Female,8,0
+CT,ip_by_age,Under 18,Male,1,0
+CT,ip_share,Female,Female,527,1077
+CT,ip_share,Male,Male,136,2580
+CT,weapons,Blunt object or personal force,"Female victims, male first offender",237,1101
+CT,weapons,"Fire, poison, drugs, other","Female victims, male first offender",37,1101
+CT,weapons,Firearm,"Female victims, male first offender",486,1101
+CT,weapons,Sharp object,"Female victims, male first offender",282,1101
+CT,weapons,Unknown,"Female victims, male first offender",59,1101
+DC,ip_ages_heatmap,18–29,18–29,26,39
+DC,ip_ages_heatmap,18–29,30–39,9,39
+DC,ip_ages_heatmap,18–29,40–49,2,39
+DC,ip_ages_heatmap,18–29,50–59,2,39
+DC,ip_ages_heatmap,30–39,18–29,4,31
+DC,ip_ages_heatmap,30–39,30–39,12,31
+DC,ip_ages_heatmap,30–39,40–49,6,31
+DC,ip_ages_heatmap,30–39,50–59,6,31
+DC,ip_ages_heatmap,30–39,60+,3,31
+DC,ip_ages_heatmap,40–49,30–39,3,16
+DC,ip_ages_heatmap,40–49,40–49,7,16
+DC,ip_ages_heatmap,40–49,50–59,4,16
+DC,ip_ages_heatmap,40–49,60+,2,16
+DC,ip_ages_heatmap,50–59,30–39,1,7
+DC,ip_ages_heatmap,50–59,40–49,3,7
+DC,ip_ages_heatmap,50–59,50–59,2,7
+DC,ip_ages_heatmap,50–59,60+,1,7
+DC,ip_ages_heatmap,60+,30–39,2,12
+DC,ip_ages_heatmap,60+,40–49,2,12
+DC,ip_ages_heatmap,60+,50–59,3,12
+DC,ip_ages_heatmap,60+,60+,5,12
+DC,ip_ages_heatmap,Under 18,18–29,3,5
+DC,ip_ages_heatmap,Under 18,Under 18,2,5
+DC,ip_by_age,18–29,Female,50,0
+DC,ip_by_age,18–29,Male,28,0
+DC,ip_by_age,30–39,Female,47,0
+DC,ip_by_age,30–39,Male,41,0
+DC,ip_by_age,40–49,Female,18,0
+DC,ip_by_age,40–49,Male,27,0
+DC,ip_by_age,50–59,Female,11,0
+DC,ip_by_age,50–59,Male,19,0
+DC,ip_by_age,60+,Female,15,0
+DC,ip_by_age,60+,Male,10,0
+DC,ip_by_age,Under 18,Female,6,0
+DC,ip_by_age,Under 18,Male,1,0
+DC,ip_share,Female,Female,148,462
+DC,ip_share,Male,Male,127,2074
+DC,weapons,Blunt object or personal force,"Female victims, male first offender",92,464
+DC,weapons,"Fire, poison, drugs, other","Female victims, male first offender",20,464
+DC,weapons,Firearm,"Female victims, male first offender",229,464
+DC,weapons,Sharp object,"Female victims, male first offender",101,464
+DC,weapons,Unknown,"Female victims, male first offender",22,464
+DE,ip_ages_heatmap,18–29,18–29,38,54
+DE,ip_ages_heatmap,18–29,30–39,13,54
+DE,ip_ages_heatmap,18–29,40–49,2,54
+DE,ip_ages_heatmap,18–29,50–59,1,54
+DE,ip_ages_heatmap,30–39,18–29,2,45
+DE,ip_ages_heatmap,30–39,30–39,29,45
+DE,ip_ages_heatmap,30–39,40–49,12,45
+DE,ip_ages_heatmap,30–39,50–59,2,45
+DE,ip_ages_heatmap,40–49,18–29,1,35
+DE,ip_ages_heatmap,40–49,30–39,7,35
+DE,ip_ages_heatmap,40–49,40–49,17,35
+DE,ip_ages_heatmap,40–49,50–59,7,35
+DE,ip_ages_heatmap,40–49,60+,3,35
+DE,ip_ages_heatmap,50–59,30–39,1,22
+DE,ip_ages_heatmap,50–59,40–49,1,22
+DE,ip_ages_heatmap,50–59,50–59,17,22
+DE,ip_ages_heatmap,50–59,60+,3,22
+DE,ip_ages_heatmap,60+,50–59,1,26
+DE,ip_ages_heatmap,60+,60+,25,26
+DE,ip_ages_heatmap,Under 18,18–29,2,2
+DE,ip_by_age,18–29,Female,58,0
+DE,ip_by_age,18–29,Male,8,0
+DE,ip_by_age,30–39,Female,45,0
+DE,ip_by_age,30–39,Male,14,0
+DE,ip_by_age,40–49,Female,35,0
+DE,ip_by_age,40–49,Male,12,0
+DE,ip_by_age,50–59,Female,23,0
+DE,ip_by_age,50–59,Male,14,0
+DE,ip_by_age,60+,Female,27,0
+DE,ip_by_age,60+,Male,9,0
+DE,ip_by_age,Under 18,Female,2,0
+DE,ip_share,Female,Female,191,352
+DE,ip_share,Male,Male,57,822
+DE,weapons,Blunt object or personal force,"Female victims, male first offender",80,378
+DE,weapons,"Fire, poison, drugs, other","Female victims, male first offender",9,378
+DE,weapons,Firearm,"Female victims, male first offender",195,378
+DE,weapons,Sharp object,"Female victims, male first offender",76,378
+DE,weapons,Unknown,"Female victims, male first offender",18,378
+FL,ip_ages_heatmap,18–29,18–29,287,527
+FL,ip_ages_heatmap,18–29,30–39,185,527
+FL,ip_ages_heatmap,18–29,40–49,44,527
+FL,ip_ages_heatmap,18–29,50–59,5,527
+FL,ip_ages_heatmap,18–29,60+,4,527
+FL,ip_ages_heatmap,18–29,Under 18,2,527
+FL,ip_ages_heatmap,30–39,18–29,42,480
+FL,ip_ages_heatmap,30–39,30–39,211,480
+FL,ip_ages_heatmap,30–39,40–49,154,480
+FL,ip_ages_heatmap,30–39,50–59,53,480
+FL,ip_ages_heatmap,30–39,60+,19,480
+FL,ip_ages_heatmap,30–39,Under 18,1,480
+FL,ip_ages_heatmap,40–49,18–29,12,283
+FL,ip_ages_heatmap,40–49,30–39,40,283
+FL,ip_ages_heatmap,40–49,40–49,131,283
+FL,ip_ages_heatmap,40–49,50–59,76,283
+FL,ip_ages_heatmap,40–49,60+,24,283
+FL,ip_ages_heatmap,50–59,18–29,3,153
+FL,ip_ages_heatmap,50–59,30–39,8,153
+FL,ip_ages_heatmap,50–59,40–49,28,153
+FL,ip_ages_heatmap,50–59,50–59,69,153
+FL,ip_ages_heatmap,50–59,60+,45,153
+FL,ip_ages_heatmap,60+,30–39,3,181
+FL,ip_ages_heatmap,60+,40–49,3,181
+FL,ip_ages_heatmap,60+,50–59,15,181
+FL,ip_ages_heatmap,60+,60+,160,181
+FL,ip_ages_heatmap,Under 18,18–29,23,31
+FL,ip_ages_heatmap,Under 18,30–39,4,31
+FL,ip_ages_heatmap,Under 18,50–59,1,31
+FL,ip_ages_heatmap,Under 18,Under 18,3,31
+FL,ip_by_age,18–29,Female,551,0
+FL,ip_by_age,18–29,Male,258,0
+FL,ip_by_age,30–39,Female,490,0
+FL,ip_by_age,30–39,Male,327,0
+FL,ip_by_age,40–49,Female,286,0
+FL,ip_by_age,40–49,Male,280,0
+FL,ip_by_age,50–59,Female,157,0
+FL,ip_by_age,50–59,Male,175,0
+FL,ip_by_age,60+,Female,184,0
+FL,ip_by_age,60+,Male,79,0
+FL,ip_by_age,Under 18,Female,31,0
+FL,ip_by_age,Under 18,Male,7,0
+FL,ip_share,Female,Female,1709,3303
+FL,ip_share,Male,Male,1133,9142
+FL,weapons,Blunt object or personal force,"Female victims, male first offender",621,3445
+FL,weapons,"Fire, poison, drugs, other","Female victims, male first offender",56,3445
+FL,weapons,Firearm,"Female victims, male first offender",2082,3445
+FL,weapons,Sharp object,"Female victims, male first offender",537,3445
+FL,weapons,Unknown,"Female victims, male first offender",149,3445
+GA,ip_ages_heatmap,18–29,18–29,424,720
+GA,ip_ages_heatmap,18–29,30–39,232,720
+GA,ip_ages_heatmap,18–29,40–49,45,720
+GA,ip_ages_heatmap,18–29,50–59,8,720
+GA,ip_ages_heatmap,18–29,60+,5,720
+GA,ip_ages_heatmap,18–29,Under 18,6,720
+GA,ip_ages_heatmap,30–39,18–29,64,655
+GA,ip_ages_heatmap,30–39,30–39,349,655
+GA,ip_ages_heatmap,30–39,40–49,182,655
+GA,ip_ages_heatmap,30–39,50–59,44,655
+GA,ip_ages_heatmap,30–39,60+,16,655
+GA,ip_ages_heatmap,40–49,18–29,12,442
+GA,ip_ages_heatmap,40–49,30–39,63,442
+GA,ip_ages_heatmap,40–49,40–49,206,442
+GA,ip_ages_heatmap,40–49,50–59,135,442
+GA,ip_ages_heatmap,40–49,60+,26,442
+GA,ip_ages_heatmap,50–59,18–29,3,185
+GA,ip_ages_heatmap,50–59,30–39,11,185
+GA,ip_ages_heatmap,50–59,40–49,31,185
+GA,ip_ages_heatmap,50–59,50–59,94,185
+GA,ip_ages_heatmap,50–59,60+,46,185
+GA,ip_ages_heatmap,60+,18–29,2,163
+GA,ip_ages_heatmap,60+,30–39,6,163
+GA,ip_ages_heatmap,60+,40–49,11,163
+GA,ip_ages_heatmap,60+,50–59,21,163
+GA,ip_ages_heatmap,60+,60+,123,163
+GA,ip_ages_heatmap,Under 18,18–29,31,46
+GA,ip_ages_heatmap,Under 18,30–39,3,46
+GA,ip_ages_heatmap,Under 18,40–49,1,46
+GA,ip_ages_heatmap,Under 18,60+,1,46
+GA,ip_ages_heatmap,Under 18,Under 18,10,46
+GA,ip_by_age,18–29,Female,741,0
+GA,ip_by_age,18–29,Male,322,0
+GA,ip_by_age,30–39,Female,673,0
+GA,ip_by_age,30–39,Male,395,0
+GA,ip_by_age,40–49,Female,450,0
+GA,ip_by_age,40–49,Male,313,0
+GA,ip_by_age,50–59,Female,191,0
+GA,ip_by_age,50–59,Male,163,0
+GA,ip_by_age,60+,Female,163,0
+GA,ip_by_age,60+,Male,105,0
+GA,ip_by_age,Under 18,Female,47,0
+GA,ip_by_age,Under 18,Male,8,0
+GA,ip_share,Female,Female,2282,5021
+GA,ip_share,Male,Male,1327,14092
+GA,weapons,Blunt object or personal force,"Female victims, male first offender",820,5025
+GA,weapons,"Fire, poison, drugs, other","Female victims, male first offender",53,5025
+GA,weapons,Firearm,"Female victims, male first offender",3120,5025
+GA,weapons,Sharp object,"Female victims, male first offender",715,5025
+GA,weapons,Unknown,"Female victims, male first offender",317,5025
+HI,ip_ages_heatmap,18–29,18–29,39,66
+HI,ip_ages_heatmap,18–29,30–39,20,66
+HI,ip_ages_heatmap,18–29,40–49,6,66
+HI,ip_ages_heatmap,18–29,60+,1,66
+HI,ip_ages_heatmap,30–39,18–29,6,61
+HI,ip_ages_heatmap,30–39,30–39,33,61
+HI,ip_ages_heatmap,30–39,40–49,22,61
+HI,ip_ages_heatmap,40–49,18–29,2,53
+HI,ip_ages_heatmap,40–49,30–39,8,53
+HI,ip_ages_heatmap,40–49,40–49,23,53
+HI,ip_ages_heatmap,40–49,50–59,14,53
+HI,ip_ages_heatmap,40–49,60+,6,53
+HI,ip_ages_heatmap,50–59,40–49,4,17
+HI,ip_ages_heatmap,50–59,50–59,10,17
+HI,ip_ages_heatmap,50–59,60+,2,17
+HI,ip_ages_heatmap,50–59,Under 18,1,17
+HI,ip_ages_heatmap,60+,40–49,2,19
+HI,ip_ages_heatmap,60+,50–59,1,19
+HI,ip_ages_heatmap,60+,60+,16,19
+HI,ip_ages_heatmap,Under 18,18–29,2,2
+HI,ip_by_age,18–29,Female,66,0
+HI,ip_by_age,18–29,Male,8,0
+HI,ip_by_age,30–39,Female,61,0
+HI,ip_by_age,30–39,Male,21,0
+HI,ip_by_age,40–49,Female,53,0
+HI,ip_by_age,40–49,Male,10,0
+HI,ip_by_age,50–59,Female,17,0
+HI,ip_by_age,50–59,Male,5,0
+HI,ip_by_age,60+,Female,19,0
+HI,ip_by_age,60+,Male,7,0
+HI,ip_by_age,Under 18,Female,2,0
+HI,ip_share,Female,Female,218,440
+HI,ip_share,Male,Male,51,972
+HI,weapons,Blunt object or personal force,"Female victims, male first offender",129,437
+HI,weapons,"Fire, poison, drugs, other","Female victims, male first offender",11,437
+HI,weapons,Firearm,"Female victims, male first offender",154,437
+HI,weapons,Sharp object,"Female victims, male first offender",116,437
+HI,weapons,Unknown,"Female victims, male first offender",27,437
+IA,ip_ages_heatmap,18–29,18–29,57,97
+IA,ip_ages_heatmap,18–29,30–39,32,97
+IA,ip_ages_heatmap,18–29,40–49,3,97
+IA,ip_ages_heatmap,18–29,60+,2,97
+IA,ip_ages_heatmap,18–29,Under 18,3,97
+IA,ip_ages_heatmap,30–39,18–29,13,87
+IA,ip_ages_heatmap,30–39,30–39,40,87
+IA,ip_ages_heatmap,30–39,40–49,27,87
+IA,ip_ages_heatmap,30–39,50–59,5,87
+IA,ip_ages_heatmap,30–39,60+,2,87
+IA,ip_ages_heatmap,40–49,18–29,4,78
+IA,ip_ages_heatmap,40–49,30–39,15,78
+IA,ip_ages_heatmap,40–49,40–49,43,78
+IA,ip_ages_heatmap,40–49,50–59,14,78
+IA,ip_ages_heatmap,40–49,60+,2,78
+IA,ip_ages_heatmap,50–59,30–39,2,28
+IA,ip_ages_heatmap,50–59,40–49,4,28
+IA,ip_ages_heatmap,50–59,50–59,14,28
+IA,ip_ages_heatmap,50–59,60+,8,28
+IA,ip_ages_heatmap,60+,50–59,7,36
+IA,ip_ages_heatmap,60+,60+,29,36
+IA,ip_ages_heatmap,Under 18,18–29,3,7
+IA,ip_ages_heatmap,Under 18,30–39,1,7
+IA,ip_ages_heatmap,Under 18,Under 18,3,7
+IA,ip_by_age,18–29,Female,97,0
+IA,ip_by_age,18–29,Male,17,0
+IA,ip_by_age,30–39,Female,87,0
+IA,ip_by_age,30–39,Male,28,0
+IA,ip_by_age,40–49,Female,79,0
+IA,ip_by_age,40–49,Male,25,0
+IA,ip_by_age,50–59,Female,28,0
+IA,ip_by_age,50–59,Male,15,0
+IA,ip_by_age,60+,Female,36,0
+IA,ip_by_age,60+,Male,9,0
+IA,ip_by_age,Under 18,Female,7,0
+IA,ip_share,Female,Female,336,712
+IA,ip_share,Male,Male,94,1215
+IA,weapons,Blunt object or personal force,"Female victims, male first offender",190,784
+IA,weapons,"Fire, poison, drugs, other","Female victims, male first offender",23,784
+IA,weapons,Firearm,"Female victims, male first offender",367,784
+IA,weapons,Sharp object,"Female victims, male first offender",136,784
+IA,weapons,Unknown,"Female victims, male first offender",68,784
+ID,ip_ages_heatmap,18–29,18–29,32,60
+ID,ip_ages_heatmap,18–29,30–39,23,60
+ID,ip_ages_heatmap,18–29,40–49,4,60
+ID,ip_ages_heatmap,18–29,60+,1,60
+ID,ip_ages_heatmap,30–39,18–29,10,61
+ID,ip_ages_heatmap,30–39,30–39,35,61
+ID,ip_ages_heatmap,30–39,40–49,11,61
+ID,ip_ages_heatmap,30–39,50–59,3,61
+ID,ip_ages_heatmap,30–39,60+,2,61
+ID,ip_ages_heatmap,40–49,18–29,2,49
+ID,ip_ages_heatmap,40–49,30–39,9,49
+ID,ip_ages_heatmap,40–49,40–49,27,49
+ID,ip_ages_heatmap,40–49,50–59,9,49
+ID,ip_ages_heatmap,40–49,60+,2,49
+ID,ip_ages_heatmap,50–59,30–39,2,24
+ID,ip_ages_heatmap,50–59,40–49,2,24
+ID,ip_ages_heatmap,50–59,50–59,12,24
+ID,ip_ages_heatmap,50–59,60+,8,24
+ID,ip_ages_heatmap,60+,50–59,1,38
+ID,ip_ages_heatmap,60+,60+,37,38
+ID,ip_ages_heatmap,Under 18,18–29,4,5
+ID,ip_ages_heatmap,Under 18,Under 18,1,5
+ID,ip_by_age,18–29,Female,60,0
+ID,ip_by_age,18–29,Male,10,0
+ID,ip_by_age,30–39,Female,62,0
+ID,ip_by_age,30–39,Male,26,0
+ID,ip_by_age,40–49,Female,49,0
+ID,ip_by_age,40–49,Male,21,0
+ID,ip_by_age,50–59,Female,24,0
+ID,ip_by_age,50–59,Male,17,0
+ID,ip_by_age,60+,Female,38,0
+ID,ip_by_age,60+,Male,8,0
+ID,ip_by_age,Under 18,Female,5,0
+ID,ip_share,Female,Female,238,467
+ID,ip_share,Male,Male,82,870
+ID,weapons,Blunt object or personal force,"Female victims, male first offender",94,495
+ID,weapons,"Fire, poison, drugs, other","Female victims, male first offender",8,495
+ID,weapons,Firearm,"Female victims, male first offender",282,495
+ID,weapons,Sharp object,"Female victims, male first offender",70,495
+ID,weapons,Unknown,"Female victims, male first offender",41,495
+IL,ip_ages_heatmap,18–29,18–29,332,585
+IL,ip_ages_heatmap,18–29,30–39,193,585
+IL,ip_ages_heatmap,18–29,40–49,40,585
+IL,ip_ages_heatmap,18–29,50–59,15,585
+IL,ip_ages_heatmap,18–29,60+,2,585
+IL,ip_ages_heatmap,18–29,Under 18,3,585
+IL,ip_ages_heatmap,30–39,18–29,57,474
+IL,ip_ages_heatmap,30–39,30–39,237,474
+IL,ip_ages_heatmap,30–39,40–49,141,474
+IL,ip_ages_heatmap,30–39,50–59,36,474
+IL,ip_ages_heatmap,30–39,60+,3,474
+IL,ip_ages_heatmap,40–49,18–29,9,254
+IL,ip_ages_heatmap,40–49,30–39,61,254
+IL,ip_ages_heatmap,40–49,40–49,106,254
+IL,ip_ages_heatmap,40–49,50–59,65,254
+IL,ip_ages_heatmap,40–49,60+,13,254
+IL,ip_ages_heatmap,50–59,18–29,2,128
+IL,ip_ages_heatmap,50–59,30–39,13,128
+IL,ip_ages_heatmap,50–59,40–49,25,128
+IL,ip_ages_heatmap,50–59,50–59,56,128
+IL,ip_ages_heatmap,50–59,60+,32,128
+IL,ip_ages_heatmap,60+,30–39,1,109
+IL,ip_ages_heatmap,60+,40–49,2,109
+IL,ip_ages_heatmap,60+,50–59,11,109
+IL,ip_ages_heatmap,60+,60+,95,109
+IL,ip_ages_heatmap,Under 18,18–29,24,33
+IL,ip_ages_heatmap,Under 18,30–39,3,33
+IL,ip_ages_heatmap,Under 18,Under 18,6,33
+IL,ip_by_age,18–29,Female,593,0
+IL,ip_by_age,18–29,Male,351,0
+IL,ip_by_age,30–39,Female,478,0
+IL,ip_by_age,30–39,Male,375,0
+IL,ip_by_age,40–49,Female,261,0
+IL,ip_by_age,40–49,Male,249,0
+IL,ip_by_age,50–59,Female,129,0
+IL,ip_by_age,50–59,Male,161,0
+IL,ip_by_age,60+,Female,111,0
+IL,ip_by_age,60+,Male,82,0
+IL,ip_by_age,Under 18,Female,34,0
+IL,ip_by_age,Under 18,Male,16,0
+IL,ip_share,Female,Female,1607,3951
+IL,ip_share,Male,Male,1236,14957
+IL,weapons,Blunt object or personal force,"Female victims, male first offender",942,4112
+IL,weapons,"Fire, poison, drugs, other","Female victims, male first offender",100,4112
+IL,weapons,Firearm,"Female victims, male first offender",1990,4112
+IL,weapons,Sharp object,"Female victims, male first offender",859,4112
+IL,weapons,Unknown,"Female victims, male first offender",221,4112
+IN,ip_ages_heatmap,18–29,18–29,179,306
+IN,ip_ages_heatmap,18–29,30–39,90,306
+IN,ip_ages_heatmap,18–29,40–49,26,306
+IN,ip_ages_heatmap,18–29,50–59,6,306
+IN,ip_ages_heatmap,18–29,60+,4,306
+IN,ip_ages_heatmap,18–29,Under 18,1,306
+IN,ip_ages_heatmap,30–39,18–29,35,328
+IN,ip_ages_heatmap,30–39,30–39,174,328
+IN,ip_ages_heatmap,30–39,40–49,96,328
+IN,ip_ages_heatmap,30–39,50–59,18,328
+IN,ip_ages_heatmap,30–39,60+,5,328
+IN,ip_ages_heatmap,40–49,18–29,4,195
+IN,ip_ages_heatmap,40–49,30–39,34,195
+IN,ip_ages_heatmap,40–49,40–49,103,195
+IN,ip_ages_heatmap,40–49,50–59,47,195
+IN,ip_ages_heatmap,40–49,60+,7,195
+IN,ip_ages_heatmap,50–59,18–29,4,105
+IN,ip_ages_heatmap,50–59,30–39,1,105
+IN,ip_ages_heatmap,50–59,40–49,16,105
+IN,ip_ages_heatmap,50–59,50–59,51,105
+IN,ip_ages_heatmap,50–59,60+,33,105
+IN,ip_ages_heatmap,60+,40–49,4,82
+IN,ip_ages_heatmap,60+,50–59,7,82
+IN,ip_ages_heatmap,60+,60+,71,82
+IN,ip_ages_heatmap,Under 18,18–29,8,14
+IN,ip_ages_heatmap,Under 18,30–39,1,14
+IN,ip_ages_heatmap,Under 18,40–49,1,14
+IN,ip_ages_heatmap,Under 18,Under 18,4,14
+IN,ip_by_age,18–29,Female,321,0
+IN,ip_by_age,18–29,Male,134,0
+IN,ip_by_age,30–39,Female,339,0
+IN,ip_by_age,30–39,Male,145,0
+IN,ip_by_age,40–49,Female,201,0
+IN,ip_by_age,40–49,Male,114,0
+IN,ip_by_age,50–59,Female,109,0
+IN,ip_by_age,50–59,Male,86,0
+IN,ip_by_age,60+,Female,85,0
+IN,ip_by_age,60+,Male,53,0
+IN,ip_by_age,Under 18,Female,15,0
+IN,ip_by_age,Under 18,Male,3,0
+IN,ip_share,Female,Female,1077,2531
+IN,ip_share,Male,Male,540,6778
+IN,weapons,Blunt object or personal force,"Female victims, male first offender",525,2695
+IN,weapons,"Fire, poison, drugs, other","Female victims, male first offender",52,2695
+IN,weapons,Firearm,"Female victims, male first offender",1619,2695
+IN,weapons,Sharp object,"Female victims, male first offender",371,2695
+IN,weapons,Unknown,"Female victims, male first offender",128,2695
+KS,ip_ages_heatmap,18–29,18–29,81,132
+KS,ip_ages_heatmap,18–29,30–39,40,132
+KS,ip_ages_heatmap,18–29,40–49,8,132
+KS,ip_ages_heatmap,18–29,60+,1,132
+KS,ip_ages_heatmap,18–29,Under 18,2,132
+KS,ip_ages_heatmap,30–39,18–29,12,117
+KS,ip_ages_heatmap,30–39,30–39,62,117
+KS,ip_ages_heatmap,30–39,40–49,35,117
+KS,ip_ages_heatmap,30–39,50–59,6,117
+KS,ip_ages_heatmap,30–39,60+,2,117
+KS,ip_ages_heatmap,40–49,18–29,2,78
+KS,ip_ages_heatmap,40–49,30–39,14,78
+KS,ip_ages_heatmap,40–49,40–49,42,78
+KS,ip_ages_heatmap,40–49,50–59,16,78
+KS,ip_ages_heatmap,40–49,60+,4,78
+KS,ip_ages_heatmap,50–59,30–39,3,45
+KS,ip_ages_heatmap,50–59,40–49,11,45
+KS,ip_ages_heatmap,50–59,50–59,21,45
+KS,ip_ages_heatmap,50–59,60+,10,45
+KS,ip_ages_heatmap,60+,40–49,3,40
+KS,ip_ages_heatmap,60+,50–59,1,40
+KS,ip_ages_heatmap,60+,60+,36,40
+KS,ip_ages_heatmap,Under 18,18–29,5,7
+KS,ip_ages_heatmap,Under 18,Under 18,2,7
+KS,ip_by_age,18–29,Female,133,0
+KS,ip_by_age,18–29,Male,43,0
+KS,ip_by_age,30–39,Female,121,0
+KS,ip_by_age,30–39,Male,57,0
+KS,ip_by_age,40–49,Female,78,0
+KS,ip_by_age,40–49,Male,32,0
+KS,ip_by_age,50–59,Female,45,0
+KS,ip_by_age,50–59,Male,25,0
+KS,ip_by_age,60+,Female,41,0
+KS,ip_by_age,60+,Male,23,0
+KS,ip_by_age,Under 18,Female,7,0
+KS,ip_share,Female,Female,425,1001
+KS,ip_share,Male,Male,181,2178
+KS,weapons,Blunt object or personal force,"Female victims, male first offender",236,1074
+KS,weapons,"Fire, poison, drugs, other","Female victims, male first offender",23,1074
+KS,weapons,Firearm,"Female victims, male first offender",557,1074
+KS,weapons,Sharp object,"Female victims, male first offender",136,1074
+KS,weapons,Unknown,"Female victims, male first offender",122,1074
+KY,ip_ages_heatmap,18–29,18–29,134,239
+KY,ip_ages_heatmap,18–29,30–39,78,239
+KY,ip_ages_heatmap,18–29,40–49,17,239
+KY,ip_ages_heatmap,18–29,50–59,9,239
+KY,ip_ages_heatmap,18–29,Under 18,1,239
+KY,ip_ages_heatmap,30–39,18–29,23,272
+KY,ip_ages_heatmap,30–39,30–39,134,272
+KY,ip_ages_heatmap,30–39,40–49,80,272
+KY,ip_ages_heatmap,30–39,50–59,24,272
+KY,ip_ages_heatmap,30–39,60+,11,272
+KY,ip_ages_heatmap,40–49,18–29,3,168
+KY,ip_ages_heatmap,40–49,30–39,19,168
+KY,ip_ages_heatmap,40–49,40–49,89,168
+KY,ip_ages_heatmap,40–49,50–59,50,168
+KY,ip_ages_heatmap,40–49,60+,7,168
+KY,ip_ages_heatmap,50–59,18–29,1,78
+KY,ip_ages_heatmap,50–59,30–39,3,78
+KY,ip_ages_heatmap,50–59,40–49,16,78
+KY,ip_ages_heatmap,50–59,50–59,39,78
+KY,ip_ages_heatmap,50–59,60+,19,78
+KY,ip_ages_heatmap,60+,30–39,1,82
+KY,ip_ages_heatmap,60+,40–49,2,82
+KY,ip_ages_heatmap,60+,50–59,6,82
+KY,ip_ages_heatmap,60+,60+,73,82
+KY,ip_ages_heatmap,Under 18,18–29,8,10
+KY,ip_ages_heatmap,Under 18,30–39,1,10
+KY,ip_ages_heatmap,Under 18,Under 18,1,10
+KY,ip_by_age,18–29,Female,246,0
+KY,ip_by_age,18–29,Male,86,0
+KY,ip_by_age,30–39,Female,274,0
+KY,ip_by_age,30–39,Male,141,0
+KY,ip_by_age,40–49,Female,171,0
+KY,ip_by_age,40–49,Male,107,0
+KY,ip_by_age,50–59,Female,78,0
+KY,ip_by_age,50–59,Male,63,0
+KY,ip_by_age,60+,Female,82,0
+KY,ip_by_age,60+,Male,58,0
+KY,ip_by_age,Under 18,Female,10,0
+KY,ip_by_age,Under 18,Male,2,0
+KY,ip_share,Female,Female,864,1879
+KY,ip_share,Male,Male,457,5209
+KY,weapons,Blunt object or personal force,"Female victims, male first offender",327,1985
+KY,weapons,"Fire, poison, drugs, other","Female victims, male first offender",34,1985
+KY,weapons,Firearm,"Female victims, male first offender",1286,1985
+KY,weapons,Sharp object,"Female victims, male first offender",202,1985
+KY,weapons,Unknown,"Female victims, male first offender",136,1985
+LA,ip_ages_heatmap,18–29,18–29,360,575
+LA,ip_ages_heatmap,18–29,30–39,157,575
+LA,ip_ages_heatmap,18–29,40–49,41,575
+LA,ip_ages_heatmap,18–29,50–59,10,575
+LA,ip_ages_heatmap,18–29,60+,3,575
+LA,ip_ages_heatmap,18–29,Under 18,4,575
+LA,ip_ages_heatmap,30–39,18–29,66,464
+LA,ip_ages_heatmap,30–39,30–39,242,464
+LA,ip_ages_heatmap,30–39,40–49,127,464
+LA,ip_ages_heatmap,30–39,50–59,22,464
+LA,ip_ages_heatmap,30–39,60+,6,464
+LA,ip_ages_heatmap,30–39,Under 18,1,464
+LA,ip_ages_heatmap,40–49,18–29,9,231
+LA,ip_ages_heatmap,40–49,30–39,41,231
+LA,ip_ages_heatmap,40–49,40–49,114,231
+LA,ip_ages_heatmap,40–49,50–59,51,231
+LA,ip_ages_heatmap,40–49,60+,16,231
+LA,ip_ages_heatmap,50–59,30–39,3,85
+LA,ip_ages_heatmap,50–59,40–49,15,85
+LA,ip_ages_heatmap,50–59,50–59,44,85
+LA,ip_ages_heatmap,50–59,60+,23,85
+LA,ip_ages_heatmap,60+,30–39,2,106
+LA,ip_ages_heatmap,60+,40–49,6,106
+LA,ip_ages_heatmap,60+,50–59,7,106
+LA,ip_ages_heatmap,60+,60+,91,106
+LA,ip_ages_heatmap,Under 18,18–29,15,19
+LA,ip_ages_heatmap,Under 18,30–39,1,19
+LA,ip_ages_heatmap,Under 18,40–49,1,19
+LA,ip_ages_heatmap,Under 18,Under 18,2,19
+LA,ip_by_age,18–29,Female,590,0
+LA,ip_by_age,18–29,Male,267,0
+LA,ip_by_age,30–39,Female,475,0
+LA,ip_by_age,30–39,Male,338,0
+LA,ip_by_age,40–49,Female,237,0
+LA,ip_by_age,40–49,Male,209,0
+LA,ip_by_age,50–59,Female,86,0
+LA,ip_by_age,50–59,Male,129,0
+LA,ip_by_age,60+,Female,106,0
+LA,ip_by_age,60+,Male,68,0
+LA,ip_by_age,Under 18,Female,20,0
+LA,ip_by_age,Under 18,Male,3,0
+LA,ip_share,Female,Female,1536,3441
+LA,ip_share,Male,Male,1026,11801
+LA,weapons,Blunt object or personal force,"Female victims, male first offender",509,3599
+LA,weapons,"Fire, poison, drugs, other","Female victims, male first offender",63,3599
+LA,weapons,Firearm,"Female victims, male first offender",2352,3599
+LA,weapons,Sharp object,"Female victims, male first offender",529,3599
+LA,weapons,Unknown,"Female victims, male first offender",146,3599
+MA,ip_ages_heatmap,18–29,18–29,111,178
+MA,ip_ages_heatmap,18–29,30–39,47,178
+MA,ip_ages_heatmap,18–29,40–49,14,178
+MA,ip_ages_heatmap,18–29,50–59,3,178
+MA,ip_ages_heatmap,18–29,60+,1,178
+MA,ip_ages_heatmap,18–29,Under 18,2,178
+MA,ip_ages_heatmap,30–39,18–29,18,170
+MA,ip_ages_heatmap,30–39,30–39,91,170
+MA,ip_ages_heatmap,30–39,40–49,49,170
+MA,ip_ages_heatmap,30–39,50–59,10,170
+MA,ip_ages_heatmap,30–39,60+,2,170
+MA,ip_ages_heatmap,40–49,18–29,3,108
+MA,ip_ages_heatmap,40–49,30–39,20,108
+MA,ip_ages_heatmap,40–49,40–49,62,108
+MA,ip_ages_heatmap,40–49,50–59,20,108
+MA,ip_ages_heatmap,40–49,60+,3,108
+MA,ip_ages_heatmap,50–59,18–29,1,55
+MA,ip_ages_heatmap,50–59,40–49,11,55
+MA,ip_ages_heatmap,50–59,50–59,32,55
+MA,ip_ages_heatmap,50–59,60+,11,55
+MA,ip_ages_heatmap,60+,40–49,1,62
+MA,ip_ages_heatmap,60+,50–59,2,62
+MA,ip_ages_heatmap,60+,60+,59,62
+MA,ip_ages_heatmap,Under 18,18–29,6,7
+MA,ip_ages_heatmap,Under 18,Under 18,1,7
+MA,ip_by_age,18–29,Female,180,0
+MA,ip_by_age,18–29,Male,40,0
+MA,ip_by_age,30–39,Female,173,0
+MA,ip_by_age,30–39,Male,48,0
+MA,ip_by_age,40–49,Female,108,0
+MA,ip_by_age,40–49,Male,31,0
+MA,ip_by_age,50–59,Female,55,0
+MA,ip_by_age,50–59,Male,21,0
+MA,ip_by_age,60+,Female,63,0
+MA,ip_by_age,60+,Male,16,0
+MA,ip_by_age,Under 18,Female,7,0
+MA,ip_by_age,Under 18,Male,1,0
+MA,ip_share,Female,Female,592,1249
+MA,ip_share,Male,Male,157,2797
+MA,weapons,Blunt object or personal force,"Female victims, male first offender",351,1369
+MA,weapons,"Fire, poison, drugs, other","Female victims, male first offender",59,1369
+MA,weapons,Firearm,"Female victims, male first offender",418,1369
+MA,weapons,Sharp object,"Female victims, male first offender",449,1369
+MA,weapons,Unknown,"Female victims, male first offender",92,1369
+MD,ip_ages_heatmap,18–29,18–29,224,368
+MD,ip_ages_heatmap,18–29,30–39,104,368
+MD,ip_ages_heatmap,18–29,40–49,25,368
+MD,ip_ages_heatmap,18–29,50–59,8,368
+MD,ip_ages_heatmap,18–29,60+,1,368
+MD,ip_ages_heatmap,18–29,Under 18,6,368
+MD,ip_ages_heatmap,30–39,18–29,48,363
+MD,ip_ages_heatmap,30–39,30–39,183,363
+MD,ip_ages_heatmap,30–39,40–49,97,363
+MD,ip_ages_heatmap,30–39,50–59,28,363
+MD,ip_ages_heatmap,30–39,60+,7,363
+MD,ip_ages_heatmap,40–49,18–29,11,237
+MD,ip_ages_heatmap,40–49,30–39,30,237
+MD,ip_ages_heatmap,40–49,40–49,113,237
+MD,ip_ages_heatmap,40–49,50–59,73,237
+MD,ip_ages_heatmap,40–49,60+,10,237
+MD,ip_ages_heatmap,50–59,30–39,6,89
+MD,ip_ages_heatmap,50–59,40–49,8,89
+MD,ip_ages_heatmap,50–59,50–59,59,89
+MD,ip_ages_heatmap,50–59,60+,16,89
+MD,ip_ages_heatmap,60+,40–49,5,80
+MD,ip_ages_heatmap,60+,50–59,6,80
+MD,ip_ages_heatmap,60+,60+,69,80
+MD,ip_ages_heatmap,Under 18,18–29,20,31
+MD,ip_ages_heatmap,Under 18,30–39,1,31
+MD,ip_ages_heatmap,Under 18,40–49,2,31
+MD,ip_ages_heatmap,Under 18,Under 18,8,31
+MD,ip_by_age,18–29,Female,376,0
+MD,ip_by_age,18–29,Male,112,0
+MD,ip_by_age,30–39,Female,369,0
+MD,ip_by_age,30–39,Male,132,0
+MD,ip_by_age,40–49,Female,241,0
+MD,ip_by_age,40–49,Male,111,0
+MD,ip_by_age,50–59,Female,90,0
+MD,ip_by_age,50–59,Male,55,0
+MD,ip_by_age,60+,Female,80,0
+MD,ip_by_age,60+,Male,21,0
+MD,ip_by_age,Under 18,Female,31,0
+MD,ip_by_age,Under 18,Male,3,0
+MD,ip_share,Female,Female,1190,2721
+MD,ip_share,Male,Male,435,7739
+MD,weapons,Blunt object or personal force,"Female victims, male first offender",613,2847
+MD,weapons,"Fire, poison, drugs, other","Female victims, male first offender",64,2847
+MD,weapons,Firearm,"Female victims, male first offender",1437,2847
+MD,weapons,Sharp object,"Female victims, male first offender",579,2847
+MD,weapons,Unknown,"Female victims, male first offender",154,2847
+ME,ip_ages_heatmap,18–29,18–29,32,59
+ME,ip_ages_heatmap,18–29,30–39,18,59
+ME,ip_ages_heatmap,18–29,40–49,7,59
+ME,ip_ages_heatmap,18–29,50–59,1,59
+ME,ip_ages_heatmap,18–29,60+,1,59
+ME,ip_ages_heatmap,30–39,18–29,7,60
+ME,ip_ages_heatmap,30–39,30–39,32,60
+ME,ip_ages_heatmap,30–39,40–49,18,60
+ME,ip_ages_heatmap,30–39,50–59,2,60
+ME,ip_ages_heatmap,30–39,60+,1,60
+ME,ip_ages_heatmap,40–49,18–29,2,39
+ME,ip_ages_heatmap,40–49,30–39,4,39
+ME,ip_ages_heatmap,40–49,40–49,23,39
+ME,ip_ages_heatmap,40–49,50–59,10,39
+ME,ip_ages_heatmap,50–59,40–49,2,23
+ME,ip_ages_heatmap,50–59,50–59,12,23
+ME,ip_ages_heatmap,50–59,60+,9,23
+ME,ip_ages_heatmap,60+,50–59,1,22
+ME,ip_ages_heatmap,60+,60+,21,22
+ME,ip_ages_heatmap,Under 18,18–29,1,2
+ME,ip_ages_heatmap,Under 18,Under 18,1,2
+ME,ip_by_age,18–29,Female,59,0
+ME,ip_by_age,18–29,Male,11,0
+ME,ip_by_age,30–39,Female,61,0
+ME,ip_by_age,30–39,Male,15,0
+ME,ip_by_age,40–49,Female,41,0
+ME,ip_by_age,40–49,Male,8,0
+ME,ip_by_age,50–59,Female,23,0
+ME,ip_by_age,50–59,Male,5,0
+ME,ip_by_age,60+,Female,22,0
+ME,ip_by_age,60+,Male,6,0
+ME,ip_by_age,Under 18,Female,2,0
+ME,ip_share,Female,Female,208,418
+ME,ip_share,Male,Male,45,592
+ME,weapons,Blunt object or personal force,"Female victims, male first offender",115,422
+ME,weapons,"Fire, poison, drugs, other","Female victims, male first offender",4,422
+ME,weapons,Firearm,"Female victims, male first offender",223,422
+ME,weapons,Sharp object,"Female victims, male first offender",64,422
+ME,weapons,Unknown,"Female victims, male first offender",16,422
+MI,ip_ages_heatmap,18–29,18–29,321,553
+MI,ip_ages_heatmap,18–29,30–39,171,553
+MI,ip_ages_heatmap,18–29,40–49,45,553
+MI,ip_ages_heatmap,18–29,50–59,9,553
+MI,ip_ages_heatmap,18–29,60+,2,553
+MI,ip_ages_heatmap,18–29,Under 18,5,553
+MI,ip_ages_heatmap,30–39,18–29,61,565
+MI,ip_ages_heatmap,30–39,30–39,296,565
+MI,ip_ages_heatmap,30–39,40–49,149,565
+MI,ip_ages_heatmap,30–39,50–59,55,565
+MI,ip_ages_heatmap,30–39,60+,4,565
+MI,ip_ages_heatmap,40–49,18–29,8,337
+MI,ip_ages_heatmap,40–49,30–39,39,337
+MI,ip_ages_heatmap,40–49,40–49,185,337
+MI,ip_ages_heatmap,40–49,50–59,86,337
+MI,ip_ages_heatmap,40–49,60+,19,337
+MI,ip_ages_heatmap,50–59,18–29,2,173
+MI,ip_ages_heatmap,50–59,30–39,9,173
+MI,ip_ages_heatmap,50–59,40–49,23,173
+MI,ip_ages_heatmap,50–59,50–59,96,173
+MI,ip_ages_heatmap,50–59,60+,43,173
+MI,ip_ages_heatmap,60+,40–49,6,174
+MI,ip_ages_heatmap,60+,50–59,17,174
+MI,ip_ages_heatmap,60+,60+,151,174
+MI,ip_ages_heatmap,Under 18,18–29,20,37
+MI,ip_ages_heatmap,Under 18,30–39,2,37
+MI,ip_ages_heatmap,Under 18,40–49,1,37
+MI,ip_ages_heatmap,Under 18,Under 18,14,37
+MI,ip_by_age,18–29,Female,559,0
+MI,ip_by_age,18–29,Male,260,0
+MI,ip_by_age,30–39,Female,576,0
+MI,ip_by_age,30–39,Male,327,0
+MI,ip_by_age,40–49,Female,344,0
+MI,ip_by_age,40–49,Male,252,0
+MI,ip_by_age,50–59,Female,173,0
+MI,ip_by_age,50–59,Male,138,0
+MI,ip_by_age,60+,Female,174,0
+MI,ip_by_age,60+,Male,69,0
+MI,ip_by_age,Under 18,Female,37,0
+MI,ip_by_age,Under 18,Male,6,0
+MI,ip_share,Female,Female,1865,5134
+MI,ip_share,Male,Male,1052,14687
+MI,weapons,Blunt object or personal force,"Female victims, male first offender",1064,5567
+MI,weapons,"Fire, poison, drugs, other","Female victims, male first offender",160,5567
+MI,weapons,Firearm,"Female victims, male first offender",3064,5567
+MI,weapons,Sharp object,"Female victims, male first offender",837,5567
+MI,weapons,Unknown,"Female victims, male first offender",442,5567
+MN,ip_ages_heatmap,18–29,18–29,117,175
+MN,ip_ages_heatmap,18–29,30–39,43,175
+MN,ip_ages_heatmap,18–29,40–49,8,175
+MN,ip_ages_heatmap,18–29,50–59,2,175
+MN,ip_ages_heatmap,18–29,60+,1,175
+MN,ip_ages_heatmap,18–29,Under 18,4,175
+MN,ip_ages_heatmap,30–39,18–29,11,135
+MN,ip_ages_heatmap,30–39,30–39,82,135
+MN,ip_ages_heatmap,30–39,40–49,34,135
+MN,ip_ages_heatmap,30–39,50–59,8,135
+MN,ip_ages_heatmap,40–49,18–29,4,108
+MN,ip_ages_heatmap,40–49,30–39,18,108
+MN,ip_ages_heatmap,40–49,40–49,51,108
+MN,ip_ages_heatmap,40–49,50–59,31,108
+MN,ip_ages_heatmap,40–49,60+,4,108
+MN,ip_ages_heatmap,50–59,30–39,2,60
+MN,ip_ages_heatmap,50–59,40–49,8,60
+MN,ip_ages_heatmap,50–59,50–59,35,60
+MN,ip_ages_heatmap,50–59,60+,15,60
+MN,ip_ages_heatmap,60+,30–39,2,54
+MN,ip_ages_heatmap,60+,50–59,6,54
+MN,ip_ages_heatmap,60+,60+,46,54
+MN,ip_ages_heatmap,Under 18,18–29,10,15
+MN,ip_ages_heatmap,Under 18,30–39,1,15
+MN,ip_ages_heatmap,Under 18,Under 18,4,15
+MN,ip_by_age,18–29,Female,177,0
+MN,ip_by_age,18–29,Male,35,0
+MN,ip_by_age,30–39,Female,136,0
+MN,ip_by_age,30–39,Male,43,0
+MN,ip_by_age,40–49,Female,109,0
+MN,ip_by_age,40–49,Male,36,0
+MN,ip_by_age,50–59,Female,60,0
+MN,ip_by_age,50–59,Male,19,0
+MN,ip_by_age,60+,Female,54,0
+MN,ip_by_age,60+,Male,14,0
+MN,ip_by_age,Under 18,Female,15,0
+MN,ip_by_age,Under 18,Male,2,0
+MN,ip_share,Female,Female,551,1236
+MN,ip_share,Male,Male,149,2661
+MN,weapons,Blunt object or personal force,"Female victims, male first offender",319,1264
+MN,weapons,"Fire, poison, drugs, other","Female victims, male first offender",30,1264
+MN,weapons,Firearm,"Female victims, male first offender",582,1264
+MN,weapons,Sharp object,"Female victims, male first offender",260,1264
+MN,weapons,Unknown,"Female victims, male first offender",73,1264
+MO,ip_ages_heatmap,18–29,18–29,194,343
+MO,ip_ages_heatmap,18–29,30–39,115,343
+MO,ip_ages_heatmap,18–29,40–49,24,343
+MO,ip_ages_heatmap,18–29,50–59,6,343
+MO,ip_ages_heatmap,18–29,Under 18,4,343
+MO,ip_ages_heatmap,30–39,18–29,24,313
+MO,ip_ages_heatmap,30–39,30–39,166,313
+MO,ip_ages_heatmap,30–39,40–49,84,313
+MO,ip_ages_heatmap,30–39,50–59,32,313
+MO,ip_ages_heatmap,30–39,60+,7,313
+MO,ip_ages_heatmap,40–49,18–29,4,227
+MO,ip_ages_heatmap,40–49,30–39,26,227
+MO,ip_ages_heatmap,40–49,40–49,116,227
+MO,ip_ages_heatmap,40–49,50–59,63,227
+MO,ip_ages_heatmap,40–49,60+,18,227
+MO,ip_ages_heatmap,50–59,18–29,1,120
+MO,ip_ages_heatmap,50–59,30–39,4,120
+MO,ip_ages_heatmap,50–59,40–49,18,120
+MO,ip_ages_heatmap,50–59,50–59,63,120
+MO,ip_ages_heatmap,50–59,60+,34,120
+MO,ip_ages_heatmap,60+,18–29,1,130
+MO,ip_ages_heatmap,60+,40–49,5,130
+MO,ip_ages_heatmap,60+,50–59,12,130
+MO,ip_ages_heatmap,60+,60+,112,130
+MO,ip_ages_heatmap,Under 18,18–29,13,21
+MO,ip_ages_heatmap,Under 18,Under 18,8,21
+MO,ip_by_age,18–29,Female,352,0
+MO,ip_by_age,18–29,Male,119,0
+MO,ip_by_age,30–39,Female,317,0
+MO,ip_by_age,30–39,Male,167,0
+MO,ip_by_age,40–49,Female,229,0
+MO,ip_by_age,40–49,Male,155,0
+MO,ip_by_age,50–59,Female,121,0
+MO,ip_by_age,50–59,Male,104,0
+MO,ip_by_age,60+,Female,130,0
+MO,ip_by_age,60+,Male,69,0
+MO,ip_by_age,Under 18,Female,22,0
+MO,ip_by_age,Under 18,Male,3,0
+MO,ip_share,Female,Female,1173,2870
+MO,ip_share,Male,Male,619,8142
+MO,weapons,Blunt object or personal force,"Female victims, male first offender",586,3161
+MO,weapons,"Fire, poison, drugs, other","Female victims, male first offender",85,3161
+MO,weapons,Firearm,"Female victims, male first offender",1842,3161
+MO,weapons,Sharp object,"Female victims, male first offender",441,3161
+MO,weapons,Unknown,"Female victims, male first offender",207,3161
+MS,ip_ages_heatmap,18–29,18–29,132,213
+MS,ip_ages_heatmap,18–29,30–39,62,213
+MS,ip_ages_heatmap,18–29,40–49,14,213
+MS,ip_ages_heatmap,18–29,50–59,3,213
+MS,ip_ages_heatmap,18–29,60+,2,213
+MS,ip_ages_heatmap,30–39,18–29,24,213
+MS,ip_ages_heatmap,30–39,30–39,106,213
+MS,ip_ages_heatmap,30–39,40–49,59,213
+MS,ip_ages_heatmap,30–39,50–59,22,213
+MS,ip_ages_heatmap,30–39,60+,2,213
+MS,ip_ages_heatmap,40–49,18–29,5,117
+MS,ip_ages_heatmap,40–49,30–39,16,117
+MS,ip_ages_heatmap,40–49,40–49,67,117
+MS,ip_ages_heatmap,40–49,50–59,26,117
+MS,ip_ages_heatmap,40–49,60+,3,117
+MS,ip_ages_heatmap,50–59,40–49,12,48
+MS,ip_ages_heatmap,50–59,50–59,25,48
+MS,ip_ages_heatmap,50–59,60+,11,48
+MS,ip_ages_heatmap,60+,18–29,1,34
+MS,ip_ages_heatmap,60+,40–49,2,34
+MS,ip_ages_heatmap,60+,50–59,6,34
+MS,ip_ages_heatmap,60+,60+,25,34
+MS,ip_ages_heatmap,Under 18,18–29,7,8
+MS,ip_ages_heatmap,Under 18,30–39,1,8
+MS,ip_by_age,18–29,Female,219,0
+MS,ip_by_age,18–29,Male,146,0
+MS,ip_by_age,30–39,Female,218,0
+MS,ip_by_age,30–39,Male,192,0
+MS,ip_by_age,40–49,Female,119,0
+MS,ip_by_age,40–49,Male,123,0
+MS,ip_by_age,50–59,Female,49,0
+MS,ip_by_age,50–59,Male,62,0
+MS,ip_by_age,60+,Female,34,0
+MS,ip_by_age,60+,Male,37,0
+MS,ip_by_age,Under 18,Female,9,0
+MS,ip_by_age,Under 18,Male,2,0
+MS,ip_share,Female,Female,656,1478
+MS,ip_share,Male,Male,574,4773
+MS,weapons,Blunt object or personal force,"Female victims, male first offender",243,1505
+MS,weapons,"Fire, poison, drugs, other","Female victims, male first offender",18,1505
+MS,weapons,Firearm,"Female victims, male first offender",976,1505
+MS,weapons,Sharp object,"Female victims, male first offender",199,1505
+MS,weapons,Unknown,"Female victims, male first offender",69,1505
+MT,ip_ages_heatmap,18–29,18–29,20,37
+MT,ip_ages_heatmap,18–29,30–39,13,37
+MT,ip_ages_heatmap,18–29,40–49,3,37
+MT,ip_ages_heatmap,18–29,50–59,1,37
+MT,ip_ages_heatmap,30–39,18–29,2,38
+MT,ip_ages_heatmap,30–39,30–39,18,38
+MT,ip_ages_heatmap,30–39,40–49,12,38
+MT,ip_ages_heatmap,30–39,50–59,4,38
+MT,ip_ages_heatmap,30–39,60+,2,38
+MT,ip_ages_heatmap,40–49,18–29,2,37
+MT,ip_ages_heatmap,40–49,30–39,5,37
+MT,ip_ages_heatmap,40–49,40–49,15,37
+MT,ip_ages_heatmap,40–49,50–59,10,37
+MT,ip_ages_heatmap,40–49,60+,5,37
+MT,ip_ages_heatmap,50–59,30–39,1,21
+MT,ip_ages_heatmap,50–59,40–49,6,21
+MT,ip_ages_heatmap,50–59,50–59,9,21
+MT,ip_ages_heatmap,50–59,60+,5,21
+MT,ip_ages_heatmap,60+,50–59,2,15
+MT,ip_ages_heatmap,60+,60+,13,15
+MT,ip_ages_heatmap,Under 18,18–29,1,1
+MT,ip_by_age,18–29,Female,37,0
+MT,ip_by_age,18–29,Male,12,0
+MT,ip_by_age,30–39,Female,38,0
+MT,ip_by_age,30–39,Male,13,0
+MT,ip_by_age,40–49,Female,37,0
+MT,ip_by_age,40–49,Male,16,0
+MT,ip_by_age,50–59,Female,21,0
+MT,ip_by_age,50–59,Male,9,0
+MT,ip_by_age,60+,Female,15,0
+MT,ip_by_age,60+,Male,7,0
+MT,ip_by_age,Under 18,Female,1,0
+MT,ip_share,Female,Female,149,275
+MT,ip_share,Male,Male,58,543
+MT,weapons,Blunt object or personal force,"Female victims, male first offender",57,307
+MT,weapons,Firearm,"Female victims, male first offender",185,307
+MT,weapons,Sharp object,"Female victims, male first offender",46,307
+MT,weapons,Unknown,"Female victims, male first offender",19,307
+NC,ip_ages_heatmap,18–29,18–29,439,699
+NC,ip_ages_heatmap,18–29,30–39,201,699
+NC,ip_ages_heatmap,18–29,40–49,40,699
+NC,ip_ages_heatmap,18–29,50–59,9,699
+NC,ip_ages_heatmap,18–29,60+,6,699
+NC,ip_ages_heatmap,18–29,Under 18,4,699
+NC,ip_ages_heatmap,30–39,18–29,71,696
+NC,ip_ages_heatmap,30–39,30–39,385,696
+NC,ip_ages_heatmap,30–39,40–49,191,696
+NC,ip_ages_heatmap,30–39,50–59,40,696
+NC,ip_ages_heatmap,30–39,60+,9,696
+NC,ip_ages_heatmap,40–49,18–29,12,483
+NC,ip_ages_heatmap,40–49,30–39,88,483
+NC,ip_ages_heatmap,40–49,40–49,238,483
+NC,ip_ages_heatmap,40–49,50–59,113,483
+NC,ip_ages_heatmap,40–49,60+,32,483
+NC,ip_ages_heatmap,50–59,18–29,3,196
+NC,ip_ages_heatmap,50–59,30–39,9,196
+NC,ip_ages_heatmap,50–59,40–49,35,196
+NC,ip_ages_heatmap,50–59,50–59,93,196
+NC,ip_ages_heatmap,50–59,60+,56,196
+NC,ip_ages_heatmap,60+,30–39,2,163
+NC,ip_ages_heatmap,60+,40–49,7,163
+NC,ip_ages_heatmap,60+,50–59,14,163
+NC,ip_ages_heatmap,60+,60+,140,163
+NC,ip_ages_heatmap,Under 18,18–29,23,39
+NC,ip_ages_heatmap,Under 18,30–39,3,39
+NC,ip_ages_heatmap,Under 18,40–49,2,39
+NC,ip_ages_heatmap,Under 18,60+,1,39
+NC,ip_ages_heatmap,Under 18,Under 18,10,39
+NC,ip_by_age,18–29,Female,717,0
+NC,ip_by_age,18–29,Male,278,0
+NC,ip_by_age,30–39,Female,717,0
+NC,ip_by_age,30–39,Male,407,0
+NC,ip_by_age,40–49,Female,495,0
+NC,ip_by_age,40–49,Male,294,0
+NC,ip_by_age,50–59,Female,199,0
+NC,ip_by_age,50–59,Male,157,0
+NC,ip_by_age,60+,Female,165,0
+NC,ip_by_age,60+,Male,90,0
+NC,ip_by_age,Under 18,Female,39,0
+NC,ip_by_age,Under 18,Male,5,0
+NC,ip_share,Female,Female,2357,4676
+NC,ip_share,Male,Male,1240,13606
+NC,weapons,Blunt object or personal force,"Female victims, male first offender",758,5277
+NC,weapons,"Fire, poison, drugs, other","Female victims, male first offender",78,5277
+NC,weapons,Firearm,"Female victims, male first offender",3218,5277
+NC,weapons,Sharp object,"Female victims, male first offender",755,5277
+NC,weapons,Unknown,"Female victims, male first offender",468,5277
+ND,ip_ages_heatmap,18–29,18–29,12,22
+ND,ip_ages_heatmap,18–29,30–39,8,22
+ND,ip_ages_heatmap,18–29,40–49,2,22
+ND,ip_ages_heatmap,30–39,18–29,6,22
+ND,ip_ages_heatmap,30–39,30–39,12,22
+ND,ip_ages_heatmap,30–39,40–49,4,22
+ND,ip_ages_heatmap,40–49,30–39,2,17
+ND,ip_ages_heatmap,40–49,40–49,8,17
+ND,ip_ages_heatmap,40–49,50–59,7,17
+ND,ip_ages_heatmap,50–59,40–49,4,8
+ND,ip_ages_heatmap,50–59,50–59,2,8
+ND,ip_ages_heatmap,50–59,60+,2,8
+ND,ip_ages_heatmap,60+,30–39,1,8
+ND,ip_ages_heatmap,60+,50–59,1,8
+ND,ip_ages_heatmap,60+,60+,6,8
+ND,ip_ages_heatmap,Under 18,18–29,1,1
+ND,ip_by_age,18–29,Female,23,0
+ND,ip_by_age,18–29,Male,3,0
+ND,ip_by_age,30–39,Female,22,0
+ND,ip_by_age,30–39,Male,6,0
+ND,ip_by_age,40–49,Female,17,0
+ND,ip_by_age,40–49,Male,7,0
+ND,ip_by_age,50–59,Female,8,0
+ND,ip_by_age,50–59,Male,1,0
+ND,ip_by_age,60+,Female,8,0
+ND,ip_by_age,60+,Male,1,0
+ND,ip_by_age,Under 18,Female,1,0
+ND,ip_share,Female,Female,79,157
+ND,ip_share,Male,Male,18,290
+ND,weapons,Blunt object or personal force,"Female victims, male first offender",38,154
+ND,weapons,"Fire, poison, drugs, other","Female victims, male first offender",6,154
+ND,weapons,Firearm,"Female victims, male first offender",79,154
+ND,weapons,Sharp object,"Female victims, male first offender",17,154
+ND,weapons,Unknown,"Female victims, male first offender",14,154
+NE,ip_ages_heatmap,18–29,18–29,37,58
+NE,ip_ages_heatmap,18–29,30–39,13,58
+NE,ip_ages_heatmap,18–29,40–49,6,58
+NE,ip_ages_heatmap,18–29,50–59,1,58
+NE,ip_ages_heatmap,18–29,60+,1,58
+NE,ip_ages_heatmap,30–39,18–29,7,59
+NE,ip_ages_heatmap,30–39,30–39,33,59
+NE,ip_ages_heatmap,30–39,40–49,17,59
+NE,ip_ages_heatmap,30–39,50–59,1,59
+NE,ip_ages_heatmap,30–39,60+,1,59
+NE,ip_ages_heatmap,40–49,18–29,3,46
+NE,ip_ages_heatmap,40–49,30–39,6,46
+NE,ip_ages_heatmap,40–49,40–49,22,46
+NE,ip_ages_heatmap,40–49,50–59,13,46
+NE,ip_ages_heatmap,40–49,60+,2,46
+NE,ip_ages_heatmap,50–59,40–49,2,23
+NE,ip_ages_heatmap,50–59,50–59,16,23
+NE,ip_ages_heatmap,50–59,60+,5,23
+NE,ip_ages_heatmap,60+,50–59,1,24
+NE,ip_ages_heatmap,60+,60+,23,24
+NE,ip_ages_heatmap,Under 18,18–29,2,3
+NE,ip_ages_heatmap,Under 18,Under 18,1,3
+NE,ip_by_age,18–29,Female,59,0
+NE,ip_by_age,18–29,Male,26,0
+NE,ip_by_age,30–39,Female,60,0
+NE,ip_by_age,30–39,Male,21,0
+NE,ip_by_age,40–49,Female,46,0
+NE,ip_by_age,40–49,Male,10,0
+NE,ip_by_age,50–59,Female,23,0
+NE,ip_by_age,50–59,Male,14,0
+NE,ip_by_age,60+,Female,25,0
+NE,ip_by_age,60+,Male,3,0
+NE,ip_by_age,Under 18,Female,3,0
+NE,ip_share,Female,Female,218,453
+NE,ip_share,Male,Male,74,991
+NE,weapons,Blunt object or personal force,"Female victims, male first offender",120,454
+NE,weapons,"Fire, poison, drugs, other","Female victims, male first offender",11,454
+NE,weapons,Firearm,"Female victims, male first offender",233,454
+NE,weapons,Sharp object,"Female victims, male first offender",54,454
+NE,weapons,Unknown,"Female victims, male first offender",36,454
+NH,ip_ages_heatmap,18–29,18–29,27,39
+NH,ip_ages_heatmap,18–29,30–39,9,39
+NH,ip_ages_heatmap,18–29,40–49,2,39
+NH,ip_ages_heatmap,18–29,Under 18,1,39
+NH,ip_ages_heatmap,30–39,18–29,1,33
+NH,ip_ages_heatmap,30–39,30–39,19,33
+NH,ip_ages_heatmap,30–39,40–49,10,33
+NH,ip_ages_heatmap,30–39,50–59,2,33
+NH,ip_ages_heatmap,30–39,60+,1,33
+NH,ip_ages_heatmap,40–49,30–39,3,33
+NH,ip_ages_heatmap,40–49,40–49,18,33
+NH,ip_ages_heatmap,40–49,50–59,8,33
+NH,ip_ages_heatmap,40–49,60+,4,33
+NH,ip_ages_heatmap,50–59,30–39,1,11
+NH,ip_ages_heatmap,50–59,40–49,3,11
+NH,ip_ages_heatmap,50–59,50–59,6,11
+NH,ip_ages_heatmap,50–59,60+,1,11
+NH,ip_ages_heatmap,60+,50–59,2,23
+NH,ip_ages_heatmap,60+,60+,21,23
+NH,ip_ages_heatmap,Under 18,18–29,1,3
+NH,ip_ages_heatmap,Under 18,30–39,1,3
+NH,ip_ages_heatmap,Under 18,Under 18,1,3
+NH,ip_by_age,18–29,Female,39,0
+NH,ip_by_age,18–29,Male,9,0
+NH,ip_by_age,30–39,Female,35,0
+NH,ip_by_age,30–39,Male,9,0
+NH,ip_by_age,40–49,Female,34,0
+NH,ip_by_age,40–49,Male,6,0
+NH,ip_by_age,50–59,Female,11,0
+NH,ip_by_age,50–59,Male,5,0
+NH,ip_by_age,60+,Female,23,0
+NH,ip_by_age,60+,Male,5,0
+NH,ip_by_age,Under 18,Female,3,0
+NH,ip_share,Female,Female,145,278
+NH,ip_share,Male,Male,34,411
+NH,weapons,Blunt object or personal force,"Female victims, male first offender",75,290
+NH,weapons,"Fire, poison, drugs, other","Female victims, male first offender",5,290
+NH,weapons,Firearm,"Female victims, male first offender",134,290
+NH,weapons,Sharp object,"Female victims, male first offender",64,290
+NH,weapons,Unknown,"Female victims, male first offender",12,290
+NJ,ip_ages_heatmap,18–29,18–29,204,347
+NJ,ip_ages_heatmap,18–29,30–39,102,347
+NJ,ip_ages_heatmap,18–29,40–49,31,347
+NJ,ip_ages_heatmap,18–29,50–59,7,347
+NJ,ip_ages_heatmap,18–29,Under 18,3,347
+NJ,ip_ages_heatmap,30–39,18–29,40,379
+NJ,ip_ages_heatmap,30–39,30–39,202,379
+NJ,ip_ages_heatmap,30–39,40–49,111,379
+NJ,ip_ages_heatmap,30–39,50–59,26,379
+NJ,ip_ages_heatmap,40–49,18–29,5,226
+NJ,ip_ages_heatmap,40–49,30–39,29,226
+NJ,ip_ages_heatmap,40–49,40–49,105,226
+NJ,ip_ages_heatmap,40–49,50–59,75,226
+NJ,ip_ages_heatmap,40–49,60+,12,226
+NJ,ip_ages_heatmap,50–59,18–29,2,108
+NJ,ip_ages_heatmap,50–59,30–39,3,108
+NJ,ip_ages_heatmap,50–59,40–49,16,108
+NJ,ip_ages_heatmap,50–59,50–59,56,108
+NJ,ip_ages_heatmap,50–59,60+,31,108
+NJ,ip_ages_heatmap,60+,40–49,2,123
+NJ,ip_ages_heatmap,60+,50–59,6,123
+NJ,ip_ages_heatmap,60+,60+,115,123
+NJ,ip_ages_heatmap,Under 18,18–29,21,23
+NJ,ip_ages_heatmap,Under 18,30–39,1,23
+NJ,ip_ages_heatmap,Under 18,Under 18,1,23
+NJ,ip_by_age,18–29,Female,357,0
+NJ,ip_by_age,18–29,Male,89,0
+NJ,ip_by_age,30–39,Female,395,0
+NJ,ip_by_age,30–39,Male,139,0
+NJ,ip_by_age,40–49,Female,228,0
+NJ,ip_by_age,40–49,Male,89,0
+NJ,ip_by_age,50–59,Female,113,0
+NJ,ip_by_age,50–59,Male,49,0
+NJ,ip_by_age,60+,Female,126,0
+NJ,ip_by_age,60+,Male,30,0
+NJ,ip_by_age,Under 18,Female,23,0
+NJ,ip_by_age,Under 18,Male,2,0
+NJ,ip_share,Female,Female,1245,2992
+NJ,ip_share,Male,Male,400,7308
+NJ,weapons,Blunt object or personal force,"Female victims, male first offender",872,2985
+NJ,weapons,"Fire, poison, drugs, other","Female victims, male first offender",135,2985
+NJ,weapons,Firearm,"Female victims, male first offender",1062,2985
+NJ,weapons,Sharp object,"Female victims, male first offender",817,2985
+NJ,weapons,Unknown,"Female victims, male first offender",99,2985
+NM,ip_ages_heatmap,18–29,18–29,69,108
+NM,ip_ages_heatmap,18–29,30–39,27,108
+NM,ip_ages_heatmap,18–29,40–49,8,108
+NM,ip_ages_heatmap,18–29,60+,1,108
+NM,ip_ages_heatmap,18–29,Under 18,3,108
+NM,ip_ages_heatmap,30–39,18–29,15,120
+NM,ip_ages_heatmap,30–39,30–39,68,120
+NM,ip_ages_heatmap,30–39,40–49,31,120
+NM,ip_ages_heatmap,30–39,50–59,6,120
+NM,ip_ages_heatmap,40–49,18–29,2,70
+NM,ip_ages_heatmap,40–49,30–39,12,70
+NM,ip_ages_heatmap,40–49,40–49,33,70
+NM,ip_ages_heatmap,40–49,50–59,17,70
+NM,ip_ages_heatmap,40–49,60+,6,70
+NM,ip_ages_heatmap,50–59,30–39,2,37
+NM,ip_ages_heatmap,50–59,40–49,6,37
+NM,ip_ages_heatmap,50–59,50–59,24,37
+NM,ip_ages_heatmap,50–59,60+,5,37
+NM,ip_ages_heatmap,60+,30–39,1,48
+NM,ip_ages_heatmap,60+,50–59,2,48
+NM,ip_ages_heatmap,60+,60+,45,48
+NM,ip_ages_heatmap,Under 18,18–29,4,7
+NM,ip_ages_heatmap,Under 18,30–39,1,7
+NM,ip_ages_heatmap,Under 18,Under 18,2,7
+NM,ip_by_age,18–29,Female,113,0
+NM,ip_by_age,18–29,Male,40,0
+NM,ip_by_age,30–39,Female,124,0
+NM,ip_by_age,30–39,Male,57,0
+NM,ip_by_age,40–49,Female,75,0
+NM,ip_by_age,40–49,Male,58,0
+NM,ip_by_age,50–59,Female,37,0
+NM,ip_by_age,50–59,Male,16,0
+NM,ip_by_age,60+,Female,48,0
+NM,ip_by_age,60+,Male,14,0
+NM,ip_by_age,Under 18,Female,7,0
+NM,ip_by_age,Under 18,Male,1,0
+NM,ip_share,Female,Female,409,973
+NM,ip_share,Male,Male,187,3087
+NM,weapons,Blunt object or personal force,"Female victims, male first offender",201,971
+NM,weapons,"Fire, poison, drugs, other","Female victims, male first offender",16,971
+NM,weapons,Firearm,"Female victims, male first offender",558,971
+NM,weapons,Sharp object,"Female victims, male first offender",120,971
+NM,weapons,Unknown,"Female victims, male first offender",76,971
+NV,ip_ages_heatmap,18–29,18–29,106,184
+NV,ip_ages_heatmap,18–29,30–39,60,184
+NV,ip_ages_heatmap,18–29,40–49,12,184
+NV,ip_ages_heatmap,18–29,50–59,4,184
+NV,ip_ages_heatmap,18–29,Under 18,2,184
+NV,ip_ages_heatmap,30–39,18–29,22,188
+NV,ip_ages_heatmap,30–39,30–39,90,188
+NV,ip_ages_heatmap,30–39,40–49,59,188
+NV,ip_ages_heatmap,30–39,50–59,12,188
+NV,ip_ages_heatmap,30–39,60+,5,188
+NV,ip_ages_heatmap,40–49,18–29,2,123
+NV,ip_ages_heatmap,40–49,30–39,23,123
+NV,ip_ages_heatmap,40–49,40–49,59,123
+NV,ip_ages_heatmap,40–49,50–59,34,123
+NV,ip_ages_heatmap,40–49,60+,5,123
+NV,ip_ages_heatmap,50–59,18–29,1,88
+NV,ip_ages_heatmap,50–59,30–39,4,88
+NV,ip_ages_heatmap,50–59,40–49,22,88
+NV,ip_ages_heatmap,50–59,50–59,35,88
+NV,ip_ages_heatmap,50–59,60+,26,88
+NV,ip_ages_heatmap,60+,40–49,1,86
+NV,ip_ages_heatmap,60+,50–59,9,86
+NV,ip_ages_heatmap,60+,60+,76,86
+NV,ip_ages_heatmap,Under 18,18–29,5,10
+NV,ip_ages_heatmap,Under 18,30–39,2,10
+NV,ip_ages_heatmap,Under 18,40–49,1,10
+NV,ip_ages_heatmap,Under 18,Under 18,2,10
+NV,ip_by_age,18–29,Female,187,0
+NV,ip_by_age,18–29,Male,54,0
+NV,ip_by_age,30–39,Female,195,0
+NV,ip_by_age,30–39,Male,67,0
+NV,ip_by_age,40–49,Female,126,0
+NV,ip_by_age,40–49,Male,54,0
+NV,ip_by_age,50–59,Female,89,0
+NV,ip_by_age,50–59,Male,45,0
+NV,ip_by_age,60+,Female,86,0
+NV,ip_by_age,60+,Male,27,0
+NV,ip_by_age,Under 18,Female,10,0
+NV,ip_by_age,Under 18,Male,1,0
+NV,ip_share,Female,Female,697,1457
+NV,ip_share,Male,Male,249,3362
+NV,weapons,Blunt object or personal force,"Female victims, male first offender",352,1489
+NV,weapons,"Fire, poison, drugs, other","Female victims, male first offender",27,1489
+NV,weapons,Firearm,"Female victims, male first offender",815,1489
+NV,weapons,Sharp object,"Female victims, male first offender",219,1489
+NV,weapons,Unknown,"Female victims, male first offender",76,1489
+NY,ip_ages_heatmap,18–29,18–29,457,820
+NY,ip_ages_heatmap,18–29,30–39,252,820
+NY,ip_ages_heatmap,18–29,40–49,85,820
+NY,ip_ages_heatmap,18–29,50–59,18,820
+NY,ip_ages_heatmap,18–29,60+,1,820
+NY,ip_ages_heatmap,18–29,Under 18,7,820
+NY,ip_ages_heatmap,30–39,18–29,76,725
+NY,ip_ages_heatmap,30–39,30–39,369,725
+NY,ip_ages_heatmap,30–39,40–49,216,725
+NY,ip_ages_heatmap,30–39,50–59,51,725
+NY,ip_ages_heatmap,30–39,60+,13,725
+NY,ip_ages_heatmap,40–49,18–29,14,486
+NY,ip_ages_heatmap,40–49,30–39,82,486
+NY,ip_ages_heatmap,40–49,40–49,227,486
+NY,ip_ages_heatmap,40–49,50–59,143,486
+NY,ip_ages_heatmap,40–49,60+,20,486
+NY,ip_ages_heatmap,50–59,18–29,5,248
+NY,ip_ages_heatmap,50–59,30–39,13,248
+NY,ip_ages_heatmap,50–59,40–49,41,248
+NY,ip_ages_heatmap,50–59,50–59,119,248
+NY,ip_ages_heatmap,50–59,60+,70,248
+NY,ip_ages_heatmap,60+,18–29,2,212
+NY,ip_ages_heatmap,60+,30–39,7,212
+NY,ip_ages_heatmap,60+,40–49,5,212
+NY,ip_ages_heatmap,60+,50–59,20,212
+NY,ip_ages_heatmap,60+,60+,178,212
+NY,ip_ages_heatmap,Under 18,18–29,40,61
+NY,ip_ages_heatmap,Under 18,30–39,4,61
+NY,ip_ages_heatmap,Under 18,40–49,1,61
+NY,ip_ages_heatmap,Under 18,60+,1,61
+NY,ip_ages_heatmap,Under 18,Under 18,15,61
+NY,ip_by_age,18–29,Female,884,0
+NY,ip_by_age,18–29,Male,263,0
+NY,ip_by_age,30–39,Female,778,0
+NY,ip_by_age,30–39,Male,278,0
+NY,ip_by_age,40–49,Female,513,0
+NY,ip_by_age,40–49,Male,219,0
+NY,ip_by_age,50–59,Female,258,0
+NY,ip_by_age,50–59,Male,145,0
+NY,ip_by_age,60+,Female,222,0
+NY,ip_by_age,60+,Male,86,0
+NY,ip_by_age,Under 18,Female,63,0
+NY,ip_by_age,Under 18,Male,15,0
+NY,ip_share,Female,Female,2730,6427
+NY,ip_share,Male,Male,1012,17951
+NY,weapons,Blunt object or personal force,"Female victims, male first offender",1729,7014
+NY,weapons,"Fire, poison, drugs, other","Female victims, male first offender",238,7014
+NY,weapons,Firearm,"Female victims, male first offender",2697,7014
+NY,weapons,Sharp object,"Female victims, male first offender",1940,7014
+NY,weapons,Unknown,"Female victims, male first offender",410,7014
+OH,ip_ages_heatmap,18–29,18–29,343,580
+OH,ip_ages_heatmap,18–29,30–39,171,580
+OH,ip_ages_heatmap,18–29,40–49,45,580
+OH,ip_ages_heatmap,18–29,50–59,15,580
+OH,ip_ages_heatmap,18–29,60+,3,580
+OH,ip_ages_heatmap,18–29,Under 18,3,580
+OH,ip_ages_heatmap,30–39,18–29,59,550
+OH,ip_ages_heatmap,30–39,30–39,284,550
+OH,ip_ages_heatmap,30–39,40–49,171,550
+OH,ip_ages_heatmap,30–39,50–59,24,550
+OH,ip_ages_heatmap,30–39,60+,12,550
+OH,ip_ages_heatmap,40–49,18–29,6,337
+OH,ip_ages_heatmap,40–49,30–39,39,337
+OH,ip_ages_heatmap,40–49,40–49,170,337
+OH,ip_ages_heatmap,40–49,50–59,96,337
+OH,ip_ages_heatmap,40–49,60+,26,337
+OH,ip_ages_heatmap,50–59,18–29,1,163
+OH,ip_ages_heatmap,50–59,30–39,7,163
+OH,ip_ages_heatmap,50–59,40–49,28,163
+OH,ip_ages_heatmap,50–59,50–59,92,163
+OH,ip_ages_heatmap,50–59,60+,35,163
+OH,ip_ages_heatmap,60+,30–39,2,167
+OH,ip_ages_heatmap,60+,40–49,3,167
+OH,ip_ages_heatmap,60+,50–59,15,167
+OH,ip_ages_heatmap,60+,60+,147,167
+OH,ip_ages_heatmap,Under 18,18–29,23,38
+OH,ip_ages_heatmap,Under 18,30–39,3,38
+OH,ip_ages_heatmap,Under 18,40–49,1,38
+OH,ip_ages_heatmap,Under 18,Under 18,11,38
+OH,ip_by_age,18–29,Female,592,0
+OH,ip_by_age,18–29,Male,220,0
+OH,ip_by_age,30–39,Female,562,0
+OH,ip_by_age,30–39,Male,304,0
+OH,ip_by_age,40–49,Female,343,0
+OH,ip_by_age,40–49,Male,204,0
+OH,ip_by_age,50–59,Female,165,0
+OH,ip_by_age,50–59,Male,146,0
+OH,ip_by_age,60+,Female,170,0
+OH,ip_by_age,60+,Male,97,0
+OH,ip_by_age,Under 18,Female,38,0
+OH,ip_by_age,Under 18,Male,4,0
+OH,ip_share,Female,Female,1876,4508
+OH,ip_share,Male,Male,979,11701
+OH,weapons,Blunt object or personal force,"Female victims, male first offender",942,4657
+OH,weapons,"Fire, poison, drugs, other","Female victims, male first offender",181,4657
+OH,weapons,Firearm,"Female victims, male first offender",2581,4657
+OH,weapons,Sharp object,"Female victims, male first offender",669,4657
+OH,weapons,Unknown,"Female victims, male first offender",284,4657
+OK,ip_ages_heatmap,18–29,18–29,200,324
+OK,ip_ages_heatmap,18–29,30–39,96,324
+OK,ip_ages_heatmap,18–29,40–49,21,324
+OK,ip_ages_heatmap,18–29,50–59,2,324
+OK,ip_ages_heatmap,18–29,60+,3,324
+OK,ip_ages_heatmap,18–29,Under 18,2,324
+OK,ip_ages_heatmap,30–39,18–29,42,270
+OK,ip_ages_heatmap,30–39,30–39,134,270
+OK,ip_ages_heatmap,30–39,40–49,74,270
+OK,ip_ages_heatmap,30–39,50–59,12,270
+OK,ip_ages_heatmap,30–39,60+,8,270
+OK,ip_ages_heatmap,40–49,18–29,12,196
+OK,ip_ages_heatmap,40–49,30–39,38,196
+OK,ip_ages_heatmap,40–49,40–49,92,196
+OK,ip_ages_heatmap,40–49,50–59,42,196
+OK,ip_ages_heatmap,40–49,60+,12,196
+OK,ip_ages_heatmap,50–59,18–29,1,111
+OK,ip_ages_heatmap,50–59,30–39,6,111
+OK,ip_ages_heatmap,50–59,40–49,25,111
+OK,ip_ages_heatmap,50–59,50–59,49,111
+OK,ip_ages_heatmap,50–59,60+,30,111
+OK,ip_ages_heatmap,60+,40–49,4,87
+OK,ip_ages_heatmap,60+,50–59,16,87
+OK,ip_ages_heatmap,60+,60+,67,87
+OK,ip_ages_heatmap,Under 18,18–29,20,28
+OK,ip_ages_heatmap,Under 18,Under 18,8,28
+OK,ip_by_age,18–29,Female,329,0
+OK,ip_by_age,18–29,Male,140,0
+OK,ip_by_age,30–39,Female,270,0
+OK,ip_by_age,30–39,Male,194,0
+OK,ip_by_age,40–49,Female,197,0
+OK,ip_by_age,40–49,Male,138,0
+OK,ip_by_age,50–59,Female,111,0
+OK,ip_by_age,50–59,Male,87,0
+OK,ip_by_age,60+,Female,88,0
+OK,ip_by_age,60+,Male,55,0
+OK,ip_by_age,Under 18,Female,28,0
+OK,ip_share,Female,Female,1024,2344
+OK,ip_share,Male,Male,614,6819
+OK,weapons,Blunt object or personal force,"Female victims, male first offender",469,2434
+OK,weapons,"Fire, poison, drugs, other","Female victims, male first offender",152,2434
+OK,weapons,Firearm,"Female victims, male first offender",1364,2434
+OK,weapons,Sharp object,"Female victims, male first offender",314,2434
+OK,weapons,Unknown,"Female victims, male first offender",135,2434
+OR,ip_ages_heatmap,18–29,18–29,91,165
+OR,ip_ages_heatmap,18–29,30–39,57,165
+OR,ip_ages_heatmap,18–29,40–49,16,165
+OR,ip_ages_heatmap,18–29,50–59,1,165
+OR,ip_ages_heatmap,30–39,18–29,19,171
+OR,ip_ages_heatmap,30–39,30–39,86,171
+OR,ip_ages_heatmap,30–39,40–49,54,171
+OR,ip_ages_heatmap,30–39,50–59,9,171
+OR,ip_ages_heatmap,30–39,60+,3,171
+OR,ip_ages_heatmap,40–49,18–29,1,107
+OR,ip_ages_heatmap,40–49,30–39,15,107
+OR,ip_ages_heatmap,40–49,40–49,59,107
+OR,ip_ages_heatmap,40–49,50–59,24,107
+OR,ip_ages_heatmap,40–49,60+,8,107
+OR,ip_ages_heatmap,50–59,18–29,1,67
+OR,ip_ages_heatmap,50–59,30–39,3,67
+OR,ip_ages_heatmap,50–59,40–49,11,67
+OR,ip_ages_heatmap,50–59,50–59,38,67
+OR,ip_ages_heatmap,50–59,60+,14,67
+OR,ip_ages_heatmap,60+,50–59,3,85
+OR,ip_ages_heatmap,60+,60+,82,85
+OR,ip_ages_heatmap,Under 18,18–29,6,8
+OR,ip_ages_heatmap,Under 18,Under 18,2,8
+OR,ip_by_age,18–29,Female,167,0
+OR,ip_by_age,18–29,Male,35,0
+OR,ip_by_age,30–39,Female,173,0
+OR,ip_by_age,30–39,Male,64,0
+OR,ip_by_age,40–49,Female,109,0
+OR,ip_by_age,40–49,Male,40,0
+OR,ip_by_age,50–59,Female,69,0
+OR,ip_by_age,50–59,Male,34,0
+OR,ip_by_age,60+,Female,85,0
+OR,ip_by_age,60+,Male,29,0
+OR,ip_by_age,Under 18,Female,9,0
+OR,ip_share,Female,Female,612,1298
+OR,ip_share,Male,Male,202,2692
+OR,weapons,Blunt object or personal force,"Female victims, male first offender",339,1369
+OR,weapons,"Fire, poison, drugs, other","Female victims, male first offender",23,1369
+OR,weapons,Firearm,"Female victims, male first offender",721,1369
+OR,weapons,Sharp object,"Female victims, male first offender",203,1369
+OR,weapons,Unknown,"Female victims, male first offender",83,1369
+PA,ip_ages_heatmap,18–29,18–29,379,658
+PA,ip_ages_heatmap,18–29,30–39,210,658
+PA,ip_ages_heatmap,18–29,40–49,49,658
+PA,ip_ages_heatmap,18–29,50–59,15,658
+PA,ip_ages_heatmap,18–29,60+,3,658
+PA,ip_ages_heatmap,18–29,Under 18,2,658
+PA,ip_ages_heatmap,30–39,18–29,65,639
+PA,ip_ages_heatmap,30–39,30–39,334,639
+PA,ip_ages_heatmap,30–39,40–49,180,639
+PA,ip_ages_heatmap,30–39,50–59,45,639
+PA,ip_ages_heatmap,30–39,60+,15,639
+PA,ip_ages_heatmap,40–49,18–29,18,476
+PA,ip_ages_heatmap,40–49,30–39,81,476
+PA,ip_ages_heatmap,40–49,40–49,245,476
+PA,ip_ages_heatmap,40–49,50–59,113,476
+PA,ip_ages_heatmap,40–49,60+,19,476
+PA,ip_ages_heatmap,50–59,18–29,2,221
+PA,ip_ages_heatmap,50–59,30–39,14,221
+PA,ip_ages_heatmap,50–59,40–49,34,221
+PA,ip_ages_heatmap,50–59,50–59,119,221
+PA,ip_ages_heatmap,50–59,60+,51,221
+PA,ip_ages_heatmap,50–59,Under 18,1,221
+PA,ip_ages_heatmap,60+,30–39,3,249
+PA,ip_ages_heatmap,60+,40–49,5,249
+PA,ip_ages_heatmap,60+,50–59,8,249
+PA,ip_ages_heatmap,60+,60+,233,249
+PA,ip_ages_heatmap,Under 18,18–29,28,46
+PA,ip_ages_heatmap,Under 18,30–39,1,46
+PA,ip_ages_heatmap,Under 18,Under 18,17,46
+PA,ip_by_age,18–29,Female,670,0
+PA,ip_by_age,18–29,Male,220,0
+PA,ip_by_age,30–39,Female,649,0
+PA,ip_by_age,30–39,Male,247,0
+PA,ip_by_age,40–49,Female,486,0
+PA,ip_by_age,40–49,Male,212,0
+PA,ip_by_age,50–59,Female,226,0
+PA,ip_by_age,50–59,Male,124,0
+PA,ip_by_age,60+,Female,256,0
+PA,ip_by_age,60+,Male,90,0
+PA,ip_by_age,Under 18,Female,48,0
+PA,ip_by_age,Under 18,Male,5,0
+PA,ip_share,Female,Female,2336,5081
+PA,ip_share,Male,Male,898,14550
+PA,weapons,Blunt object or personal force,"Female victims, male first offender",1096,5210
+PA,weapons,"Fire, poison, drugs, other","Female victims, male first offender",181,5210
+PA,weapons,Firearm,"Female victims, male first offender",2715,5210
+PA,weapons,Sharp object,"Female victims, male first offender",948,5210
+PA,weapons,Unknown,"Female victims, male first offender",270,5210
+RI,ip_ages_heatmap,18–29,18–29,19,36
+RI,ip_ages_heatmap,18–29,30–39,10,36
+RI,ip_ages_heatmap,18–29,40–49,6,36
+RI,ip_ages_heatmap,18–29,50–59,1,36
+RI,ip_ages_heatmap,30–39,18–29,1,38
+RI,ip_ages_heatmap,30–39,30–39,26,38
+RI,ip_ages_heatmap,30–39,40–49,9,38
+RI,ip_ages_heatmap,30–39,50–59,2,38
+RI,ip_ages_heatmap,40–49,30–39,7,31
+RI,ip_ages_heatmap,40–49,40–49,14,31
+RI,ip_ages_heatmap,40–49,50–59,10,31
+RI,ip_ages_heatmap,50–59,30–39,1,13
+RI,ip_ages_heatmap,50–59,40–49,3,13
+RI,ip_ages_heatmap,50–59,50–59,5,13
+RI,ip_ages_heatmap,50–59,60+,4,13
+RI,ip_ages_heatmap,60+,60+,7,7
+RI,ip_ages_heatmap,Under 18,18–29,2,2
+RI,ip_by_age,18–29,Female,37,0
+RI,ip_by_age,18–29,Male,4,0
+RI,ip_by_age,30–39,Female,39,0
+RI,ip_by_age,30–39,Male,10,0
+RI,ip_by_age,40–49,Female,32,0
+RI,ip_by_age,40–49,Male,5,0
+RI,ip_by_age,50–59,Female,13,0
+RI,ip_by_age,50–59,Male,1,0
+RI,ip_by_age,60+,Female,7,0
+RI,ip_by_age,60+,Male,1,0
+RI,ip_by_age,Under 18,Female,2,0
+RI,ip_by_age,Under 18,Male,1,0
+RI,ip_share,Female,Female,130,306
+RI,ip_share,Male,Male,22,609
+RI,weapons,Blunt object or personal force,"Female victims, male first offender",90,311
+RI,weapons,"Fire, poison, drugs, other","Female victims, male first offender",11,311
+RI,weapons,Firearm,"Female victims, male first offender",104,311
+RI,weapons,Sharp object,"Female victims, male first offender",77,311
+RI,weapons,Unknown,"Female victims, male first offender",29,311
+SC,ip_ages_heatmap,18–29,18–29,320,546
+SC,ip_ages_heatmap,18–29,30–39,171,546
+SC,ip_ages_heatmap,18–29,40–49,40,546
+SC,ip_ages_heatmap,18–29,50–59,11,546
+SC,ip_ages_heatmap,18–29,60+,1,546
+SC,ip_ages_heatmap,18–29,Under 18,3,546
+SC,ip_ages_heatmap,30–39,18–29,71,531
+SC,ip_ages_heatmap,30–39,30–39,272,531
+SC,ip_ages_heatmap,30–39,40–49,136,531
+SC,ip_ages_heatmap,30–39,50–59,41,531
+SC,ip_ages_heatmap,30–39,60+,11,531
+SC,ip_ages_heatmap,40–49,18–29,13,305
+SC,ip_ages_heatmap,40–49,30–39,47,305
+SC,ip_ages_heatmap,40–49,40–49,139,305
+SC,ip_ages_heatmap,40–49,50–59,77,305
+SC,ip_ages_heatmap,40–49,60+,29,305
+SC,ip_ages_heatmap,50–59,30–39,10,158
+SC,ip_ages_heatmap,50–59,40–49,33,158
+SC,ip_ages_heatmap,50–59,50–59,75,158
+SC,ip_ages_heatmap,50–59,60+,40,158
+SC,ip_ages_heatmap,60+,18–29,1,148
+SC,ip_ages_heatmap,60+,30–39,1,148
+SC,ip_ages_heatmap,60+,40–49,4,148
+SC,ip_ages_heatmap,60+,50–59,15,148
+SC,ip_ages_heatmap,60+,60+,127,148
+SC,ip_ages_heatmap,Under 18,18–29,17,26
+SC,ip_ages_heatmap,Under 18,30–39,3,26
+SC,ip_ages_heatmap,Under 18,Under 18,6,26
+SC,ip_by_age,18–29,Female,553,0
+SC,ip_by_age,18–29,Male,198,0
+SC,ip_by_age,30–39,Female,539,0
+SC,ip_by_age,30–39,Male,302,0
+SC,ip_by_age,40–49,Female,306,0
+SC,ip_by_age,40–49,Male,221,0
+SC,ip_by_age,50–59,Female,159,0
+SC,ip_by_age,50–59,Male,144,0
+SC,ip_by_age,60+,Female,148,0
+SC,ip_by_age,60+,Male,63,0
+SC,ip_by_age,Under 18,Female,27,0
+SC,ip_by_age,Under 18,Male,3,0
+SC,ip_share,Female,Female,1737,3465
+SC,ip_share,Male,Male,932,9969
+SC,weapons,Blunt object or personal force,"Female victims, male first offender",597,3616
+SC,weapons,"Fire, poison, drugs, other","Female victims, male first offender",56,3616
+SC,weapons,Firearm,"Female victims, male first offender",2259,3616
+SC,weapons,Sharp object,"Female victims, male first offender",495,3616
+SC,weapons,Unknown,"Female victims, male first offender",209,3616
+SD,ip_ages_heatmap,18–29,18–29,14,32
+SD,ip_ages_heatmap,18–29,30–39,16,32
+SD,ip_ages_heatmap,18–29,40–49,1,32
+SD,ip_ages_heatmap,18–29,50–59,1,32
+SD,ip_ages_heatmap,30–39,18–29,2,18
+SD,ip_ages_heatmap,30–39,30–39,7,18
+SD,ip_ages_heatmap,30–39,40–49,8,18
+SD,ip_ages_heatmap,30–39,50–59,1,18
+SD,ip_ages_heatmap,40–49,30–39,2,17
+SD,ip_ages_heatmap,40–49,40–49,9,17
+SD,ip_ages_heatmap,40–49,50–59,5,17
+SD,ip_ages_heatmap,40–49,Under 18,1,17
+SD,ip_ages_heatmap,50–59,40–49,1,7
+SD,ip_ages_heatmap,50–59,50–59,5,7
+SD,ip_ages_heatmap,50–59,60+,1,7
+SD,ip_ages_heatmap,60+,60+,10,10
+SD,ip_ages_heatmap,Under 18,18–29,1,1
+SD,ip_by_age,18–29,Female,32,0
+SD,ip_by_age,18–29,Male,21,0
+SD,ip_by_age,30–39,Female,18,0
+SD,ip_by_age,30–39,Male,12,0
+SD,ip_by_age,40–49,Female,18,0
+SD,ip_by_age,40–49,Male,4,0
+SD,ip_by_age,50–59,Female,7,0
+SD,ip_by_age,50–59,Male,3,0
+SD,ip_by_age,60+,Female,10,0
+SD,ip_by_age,60+,Male,6,0
+SD,ip_by_age,Under 18,Female,1,0
+SD,ip_share,Female,Female,89,209
+SD,ip_share,Male,Male,46,403
+SD,weapons,Blunt object or personal force,"Female victims, male first offender",60,215
+SD,weapons,"Fire, poison, drugs, other","Female victims, male first offender",6,215
+SD,weapons,Firearm,"Female victims, male first offender",96,215
+SD,weapons,Sharp object,"Female victims, male first offender",41,215
+SD,weapons,Unknown,"Female victims, male first offender",12,215
+TN,ip_ages_heatmap,18–29,18–29,286,479
+TN,ip_ages_heatmap,18–29,30–39,141,479
+TN,ip_ages_heatmap,18–29,40–49,37,479
+TN,ip_ages_heatmap,18–29,50–59,5,479
+TN,ip_ages_heatmap,18–29,60+,6,479
+TN,ip_ages_heatmap,18–29,Under 18,4,479
+TN,ip_ages_heatmap,30–39,18–29,50,486
+TN,ip_ages_heatmap,30–39,30–39,253,486
+TN,ip_ages_heatmap,30–39,40–49,133,486
+TN,ip_ages_heatmap,30–39,50–59,42,486
+TN,ip_ages_heatmap,30–39,60+,8,486
+TN,ip_ages_heatmap,40–49,18–29,7,308
+TN,ip_ages_heatmap,40–49,30–39,58,308
+TN,ip_ages_heatmap,40–49,40–49,145,308
+TN,ip_ages_heatmap,40–49,50–59,74,308
+TN,ip_ages_heatmap,40–49,60+,24,308
+TN,ip_ages_heatmap,50–59,18–29,2,140
+TN,ip_ages_heatmap,50–59,30–39,6,140
+TN,ip_ages_heatmap,50–59,40–49,28,140
+TN,ip_ages_heatmap,50–59,50–59,71,140
+TN,ip_ages_heatmap,50–59,60+,33,140
+TN,ip_ages_heatmap,60+,18–29,1,116
+TN,ip_ages_heatmap,60+,30–39,1,116
+TN,ip_ages_heatmap,60+,40–49,6,116
+TN,ip_ages_heatmap,60+,50–59,15,116
+TN,ip_ages_heatmap,60+,60+,93,116
+TN,ip_ages_heatmap,Under 18,18–29,8,10
+TN,ip_ages_heatmap,Under 18,Under 18,2,10
+TN,ip_by_age,18–29,Female,493,0
+TN,ip_by_age,18–29,Male,204,0
+TN,ip_by_age,30–39,Female,501,0
+TN,ip_by_age,30–39,Male,260,0
+TN,ip_by_age,40–49,Female,315,0
+TN,ip_by_age,40–49,Male,225,0
+TN,ip_by_age,50–59,Female,143,0
+TN,ip_by_age,50–59,Male,129,0
+TN,ip_by_age,60+,Female,119,0
+TN,ip_by_age,60+,Male,77,0
+TN,ip_by_age,Under 18,Female,10,0
+TN,ip_by_age,Under 18,Male,5,0
+TN,ip_share,Female,Female,1602,3549
+TN,ip_share,Male,Male,913,11845
+TN,weapons,Blunt object or personal force,"Female victims, male first offender",620,3703
+TN,weapons,"Fire, poison, drugs, other","Female victims, male first offender",86,3703
+TN,weapons,Firearm,"Female victims, male first offender",2247,3703
+TN,weapons,Sharp object,"Female victims, male first offender",516,3703
+TN,weapons,Unknown,"Female victims, male first offender",234,3703
+TX,ip_ages_heatmap,18–29,18–29,1162,1922
+TX,ip_ages_heatmap,18–29,30–39,556,1922
+TX,ip_ages_heatmap,18–29,40–49,144,1922
+TX,ip_ages_heatmap,18–29,50–59,40,1922
+TX,ip_ages_heatmap,18–29,60+,9,1922
+TX,ip_ages_heatmap,18–29,Under 18,11,1922
+TX,ip_ages_heatmap,30–39,18–29,208,1777
+TX,ip_ages_heatmap,30–39,30–39,900,1777
+TX,ip_ages_heatmap,30–39,40–49,524,1777
+TX,ip_ages_heatmap,30–39,50–59,115,1777
+TX,ip_ages_heatmap,30–39,60+,28,1777
+TX,ip_ages_heatmap,30–39,Under 18,2,1777
+TX,ip_ages_heatmap,40–49,18–29,43,1127
+TX,ip_ages_heatmap,40–49,30–39,195,1127
+TX,ip_ages_heatmap,40–49,40–49,561,1127
+TX,ip_ages_heatmap,40–49,50–59,260,1127
+TX,ip_ages_heatmap,40–49,60+,68,1127
+TX,ip_ages_heatmap,50–59,18–29,4,484
+TX,ip_ages_heatmap,50–59,30–39,26,484
+TX,ip_ages_heatmap,50–59,40–49,87,484
+TX,ip_ages_heatmap,50–59,50–59,244,484
+TX,ip_ages_heatmap,50–59,60+,123,484
+TX,ip_ages_heatmap,60+,30–39,4,505
+TX,ip_ages_heatmap,60+,40–49,13,505
+TX,ip_ages_heatmap,60+,50–59,53,505
+TX,ip_ages_heatmap,60+,60+,435,505
+TX,ip_ages_heatmap,Under 18,18–29,60,86
+TX,ip_ages_heatmap,Under 18,30–39,5,86
+TX,ip_ages_heatmap,Under 18,40–49,1,86
+TX,ip_ages_heatmap,Under 18,Under 18,20,86
+TX,ip_by_age,18–29,Female,1964,0
+TX,ip_by_age,18–29,Male,800,0
+TX,ip_by_age,30–39,Female,1804,0
+TX,ip_by_age,30–39,Male,993,0
+TX,ip_by_age,40–49,Female,1145,0
+TX,ip_by_age,40–49,Male,731,0
+TX,ip_by_age,50–59,Female,491,0
+TX,ip_by_age,50–59,Male,462,0
+TX,ip_by_age,60+,Female,511,0
+TX,ip_by_age,60+,Male,277,0
+TX,ip_by_age,Under 18,Female,87,0
+TX,ip_by_age,Under 18,Male,9,0
+TX,ip_share,Female,Female,6044,12831
+TX,ip_share,Male,Male,3295,42623
+TX,weapons,Blunt object or personal force,"Female victims, male first offender",2390,13356
+TX,weapons,"Fire, poison, drugs, other","Female victims, male first offender",151,13356
+TX,weapons,Firearm,"Female victims, male first offender",8096,13356
+TX,weapons,Sharp object,"Female victims, male first offender",2052,13356
+TX,weapons,Unknown,"Female victims, male first offender",667,13356
+US,ip_ages_heatmap,18–29,18–29,10351,17389
+US,ip_ages_heatmap,18–29,30–39,5304,17389
+US,ip_ages_heatmap,18–29,40–49,1227,17389
+US,ip_ages_heatmap,18–29,50–59,308,17389
+US,ip_ages_heatmap,18–29,60+,83,17389
+US,ip_ages_heatmap,18–29,Under 18,116,17389
+US,ip_ages_heatmap,30–39,18–29,1815,16190
+US,ip_ages_heatmap,30–39,30–39,8330,16190
+US,ip_ages_heatmap,30–39,40–49,4628,16190
+US,ip_ages_heatmap,30–39,50–59,1123,16190
+US,ip_ages_heatmap,30–39,60+,289,16190
+US,ip_ages_heatmap,30–39,Under 18,5,16190
+US,ip_ages_heatmap,40–49,18–29,345,10646
+US,ip_ages_heatmap,40–49,30–39,1722,10646
+US,ip_ages_heatmap,40–49,40–49,5250,10646
+US,ip_ages_heatmap,40–49,50–59,2707,10646
+US,ip_ages_heatmap,40–49,60+,620,10646
+US,ip_ages_heatmap,40–49,Under 18,2,10646
+US,ip_ages_heatmap,50–59,18–29,64,5031
+US,ip_ages_heatmap,50–59,30–39,249,5031
+US,ip_ages_heatmap,50–59,40–49,878,5031
+US,ip_ages_heatmap,50–59,50–59,2533,5031
+US,ip_ages_heatmap,50–59,60+,1305,5031
+US,ip_ages_heatmap,50–59,Under 18,2,5031
+US,ip_ages_heatmap,60+,18–29,9,5240
+US,ip_ages_heatmap,60+,30–39,47,5240
+US,ip_ages_heatmap,60+,40–49,156,5240
+US,ip_ages_heatmap,60+,50–59,451,5240
+US,ip_ages_heatmap,60+,60+,4576,5240
+US,ip_ages_heatmap,60+,Under 18,1,5240
+US,ip_ages_heatmap,Under 18,18–29,691,1017
+US,ip_ages_heatmap,Under 18,30–39,59,1017
+US,ip_ages_heatmap,Under 18,40–49,18,1017
+US,ip_ages_heatmap,Under 18,50–59,3,1017
+US,ip_ages_heatmap,Under 18,60+,3,1017
+US,ip_ages_heatmap,Under 18,Under 18,243,1017
+US,ip_by_age,18–29,Female,17836,0
+US,ip_by_age,18–29,Male,6422,0
+US,ip_by_age,30–39,Female,16565,0
+US,ip_by_age,30–39,Male,8291,0
+US,ip_by_age,40–49,Female,10850,0
+US,ip_by_age,40–49,Male,6272,0
+US,ip_by_age,50–59,Female,5115,0
+US,ip_by_age,50–59,Male,3828,0
+US,ip_by_age,60+,Female,5315,0
+US,ip_by_age,60+,Male,2461,0
+US,ip_by_age,Under 18,Female,1037,0
+US,ip_by_age,Under 18,Male,153,0
+US,ip_share,Female,Female,57011,126794
+US,ip_share,Male,Male,27587,374862
+US,weapons,Blunt object or personal force,"Female victims, male first offender",26367,131852
+US,weapons,"Fire, poison, drugs, other","Female victims, male first offender",2979,131852
+US,weapons,Firearm,"Female victims, male first offender",72682,131852
+US,weapons,Sharp object,"Female victims, male first offender",22211,131852
+US,weapons,Unknown,"Female victims, male first offender",7613,131852
+UT,ip_ages_heatmap,18–29,18–29,60,97
+UT,ip_ages_heatmap,18–29,30–39,28,97
+UT,ip_ages_heatmap,18–29,40–49,8,97
+UT,ip_ages_heatmap,18–29,50–59,1,97
+UT,ip_ages_heatmap,30–39,18–29,14,91
+UT,ip_ages_heatmap,30–39,30–39,50,91
+UT,ip_ages_heatmap,30–39,40–49,19,91
+UT,ip_ages_heatmap,30–39,50–59,5,91
+UT,ip_ages_heatmap,30–39,60+,3,91
+UT,ip_ages_heatmap,40–49,18–29,2,57
+UT,ip_ages_heatmap,40–49,30–39,7,57
+UT,ip_ages_heatmap,40–49,40–49,25,57
+UT,ip_ages_heatmap,40–49,50–59,19,57
+UT,ip_ages_heatmap,40–49,60+,4,57
+UT,ip_ages_heatmap,50–59,18–29,1,34
+UT,ip_ages_heatmap,50–59,30–39,2,34
+UT,ip_ages_heatmap,50–59,40–49,5,34
+UT,ip_ages_heatmap,50–59,50–59,17,34
+UT,ip_ages_heatmap,50–59,60+,9,34
+UT,ip_ages_heatmap,60+,40–49,1,39
+UT,ip_ages_heatmap,60+,50–59,3,39
+UT,ip_ages_heatmap,60+,60+,35,39
+UT,ip_ages_heatmap,Under 18,18–29,8,10
+UT,ip_ages_heatmap,Under 18,30–39,1,10
+UT,ip_ages_heatmap,Under 18,Under 18,1,10
+UT,ip_by_age,18–29,Female,98,0
+UT,ip_by_age,18–29,Male,10,0
+UT,ip_by_age,30–39,Female,91,0
+UT,ip_by_age,30–39,Male,23,0
+UT,ip_by_age,40–49,Female,58,0
+UT,ip_by_age,40–49,Male,13,0
+UT,ip_by_age,50–59,Female,35,0
+UT,ip_by_age,50–59,Male,19,0
+UT,ip_by_age,60+,Female,40,0
+UT,ip_by_age,60+,Male,15,0
+UT,ip_by_age,Under 18,Female,10,0
+UT,ip_by_age,Under 18,Male,1,0
+UT,ip_share,Female,Female,334,696
+UT,ip_share,Male,Male,82,1282
+UT,weapons,Blunt object or personal force,"Female victims, male first offender",162,744
+UT,weapons,"Fire, poison, drugs, other","Female victims, male first offender",19,744
+UT,weapons,Firearm,"Female victims, male first offender",392,744
+UT,weapons,Sharp object,"Female victims, male first offender",106,744
+UT,weapons,Unknown,"Female victims, male first offender",65,744
+VA,ip_ages_heatmap,18–29,18–29,367,571
+VA,ip_ages_heatmap,18–29,30–39,155,571
+VA,ip_ages_heatmap,18–29,40–49,31,571
+VA,ip_ages_heatmap,18–29,50–59,11,571
+VA,ip_ages_heatmap,18–29,60+,2,571
+VA,ip_ages_heatmap,18–29,Under 18,5,571
+VA,ip_ages_heatmap,30–39,18–29,52,543
+VA,ip_ages_heatmap,30–39,30–39,277,543
+VA,ip_ages_heatmap,30–39,40–49,169,543
+VA,ip_ages_heatmap,30–39,50–59,38,543
+VA,ip_ages_heatmap,30–39,60+,7,543
+VA,ip_ages_heatmap,40–49,18–29,8,390
+VA,ip_ages_heatmap,40–49,30–39,53,390
+VA,ip_ages_heatmap,40–49,40–49,210,390
+VA,ip_ages_heatmap,40–49,50–59,95,390
+VA,ip_ages_heatmap,40–49,60+,24,390
+VA,ip_ages_heatmap,50–59,18–29,2,168
+VA,ip_ages_heatmap,50–59,30–39,7,168
+VA,ip_ages_heatmap,50–59,40–49,25,168
+VA,ip_ages_heatmap,50–59,50–59,87,168
+VA,ip_ages_heatmap,50–59,60+,47,168
+VA,ip_ages_heatmap,60+,30–39,1,177
+VA,ip_ages_heatmap,60+,40–49,10,177
+VA,ip_ages_heatmap,60+,50–59,18,177
+VA,ip_ages_heatmap,60+,60+,148,177
+VA,ip_ages_heatmap,Under 18,18–29,22,31
+VA,ip_ages_heatmap,Under 18,40–49,1,31
+VA,ip_ages_heatmap,Under 18,Under 18,8,31
+VA,ip_by_age,18–29,Female,582,0
+VA,ip_by_age,18–29,Male,184,0
+VA,ip_by_age,30–39,Female,547,0
+VA,ip_by_age,30–39,Male,254,0
+VA,ip_by_age,40–49,Female,394,0
+VA,ip_by_age,40–49,Male,206,0
+VA,ip_by_age,50–59,Female,170,0
+VA,ip_by_age,50–59,Male,118,0
+VA,ip_by_age,60+,Female,179,0
+VA,ip_by_age,60+,Male,89,0
+VA,ip_by_age,Under 18,Female,31,0
+VA,ip_by_age,Under 18,Male,2,0
+VA,ip_share,Female,Female,1917,3943
+VA,ip_share,Male,Male,854,9706
+VA,weapons,Blunt object or personal force,"Female victims, male first offender",659,4278
+VA,weapons,"Fire, poison, drugs, other","Female victims, male first offender",95,4278
+VA,weapons,Firearm,"Female victims, male first offender",2566,4278
+VA,weapons,Sharp object,"Female victims, male first offender",616,4278
+VA,weapons,Unknown,"Female victims, male first offender",342,4278
+VT,ip_ages_heatmap,18–29,18–29,7,18
+VT,ip_ages_heatmap,18–29,30–39,8,18
+VT,ip_ages_heatmap,18–29,40–49,2,18
+VT,ip_ages_heatmap,18–29,50–59,1,18
+VT,ip_ages_heatmap,30–39,18–29,1,22
+VT,ip_ages_heatmap,30–39,30–39,15,22
+VT,ip_ages_heatmap,30–39,40–49,3,22
+VT,ip_ages_heatmap,30–39,50–59,2,22
+VT,ip_ages_heatmap,30–39,60+,1,22
+VT,ip_ages_heatmap,40–49,18–29,1,17
+VT,ip_ages_heatmap,40–49,30–39,4,17
+VT,ip_ages_heatmap,40–49,40–49,8,17
+VT,ip_ages_heatmap,40–49,50–59,2,17
+VT,ip_ages_heatmap,40–49,60+,2,17
+VT,ip_ages_heatmap,50–59,30–39,1,12
+VT,ip_ages_heatmap,50–59,50–59,8,12
+VT,ip_ages_heatmap,50–59,60+,3,12
+VT,ip_ages_heatmap,60+,50–59,1,14
+VT,ip_ages_heatmap,60+,60+,13,14
+VT,ip_ages_heatmap,Under 18,18–29,1,1
+VT,ip_by_age,18–29,Female,18,0
+VT,ip_by_age,18–29,Male,7,0
+VT,ip_by_age,30–39,Female,22,0
+VT,ip_by_age,30–39,Male,2,0
+VT,ip_by_age,40–49,Female,17,0
+VT,ip_by_age,40–49,Male,9,0
+VT,ip_by_age,50–59,Female,12,0
+VT,ip_by_age,50–59,Male,3,0
+VT,ip_by_age,60+,Female,14,0
+VT,ip_by_age,60+,Male,3,0
+VT,ip_by_age,Under 18,Female,1,0
+VT,ip_share,Female,Female,84,165
+VT,ip_share,Male,Male,24,251
+VT,weapons,Blunt object or personal force,"Female victims, male first offender",48,192
+VT,weapons,"Fire, poison, drugs, other","Female victims, male first offender",3,192
+VT,weapons,Firearm,"Female victims, male first offender",104,192
+VT,weapons,Sharp object,"Female victims, male first offender",24,192
+VT,weapons,Unknown,"Female victims, male first offender",13,192
+WA,ip_ages_heatmap,18–29,18–29,156,276
+WA,ip_ages_heatmap,18–29,30–39,98,276
+WA,ip_ages_heatmap,18–29,40–49,17,276
+WA,ip_ages_heatmap,18–29,50–59,4,276
+WA,ip_ages_heatmap,18–29,Under 18,1,276
+WA,ip_ages_heatmap,30–39,18–29,36,276
+WA,ip_ages_heatmap,30–39,30–39,151,276
+WA,ip_ages_heatmap,30–39,40–49,78,276
+WA,ip_ages_heatmap,30–39,50–59,11,276
+WA,ip_ages_heatmap,40–49,18–29,6,192
+WA,ip_ages_heatmap,40–49,30–39,26,192
+WA,ip_ages_heatmap,40–49,40–49,101,192
+WA,ip_ages_heatmap,40–49,50–59,44,192
+WA,ip_ages_heatmap,40–49,60+,15,192
+WA,ip_ages_heatmap,50–59,18–29,5,79
+WA,ip_ages_heatmap,50–59,30–39,3,79
+WA,ip_ages_heatmap,50–59,40–49,9,79
+WA,ip_ages_heatmap,50–59,50–59,42,79
+WA,ip_ages_heatmap,50–59,60+,20,79
+WA,ip_ages_heatmap,60+,40–49,5,126
+WA,ip_ages_heatmap,60+,50–59,10,126
+WA,ip_ages_heatmap,60+,60+,111,126
+WA,ip_ages_heatmap,Under 18,18–29,12,18
+WA,ip_ages_heatmap,Under 18,30–39,2,18
+WA,ip_ages_heatmap,Under 18,40–49,1,18
+WA,ip_ages_heatmap,Under 18,Under 18,3,18
+WA,ip_by_age,18–29,Female,277,0
+WA,ip_by_age,18–29,Male,54,0
+WA,ip_by_age,30–39,Female,278,0
+WA,ip_by_age,30–39,Male,86,0
+WA,ip_by_age,40–49,Female,195,0
+WA,ip_by_age,40–49,Male,75,0
+WA,ip_by_age,50–59,Female,81,0
+WA,ip_by_age,50–59,Male,44,0
+WA,ip_by_age,60+,Female,126,0
+WA,ip_by_age,60+,Male,48,0
+WA,ip_by_age,Under 18,Female,18,0
+WA,ip_share,Female,Female,979,2217
+WA,ip_share,Male,Male,307,5130
+WA,weapons,Blunt object or personal force,"Female victims, male first offender",522,2287
+WA,weapons,"Fire, poison, drugs, other","Female victims, male first offender",65,2287
+WA,weapons,Firearm,"Female victims, male first offender",1150,2287
+WA,weapons,Sharp object,"Female victims, male first offender",431,2287
+WA,weapons,Unknown,"Female victims, male first offender",119,2287
+WI,ip_ages_heatmap,18–29,18–29,152,243
+WI,ip_ages_heatmap,18–29,30–39,76,243
+WI,ip_ages_heatmap,18–29,40–49,11,243
+WI,ip_ages_heatmap,18–29,50–59,4,243
+WI,ip_ages_heatmap,30–39,18–29,23,198
+WI,ip_ages_heatmap,30–39,30–39,102,198
+WI,ip_ages_heatmap,30–39,40–49,62,198
+WI,ip_ages_heatmap,30–39,50–59,8,198
+WI,ip_ages_heatmap,30–39,60+,3,198
+WI,ip_ages_heatmap,40–49,18–29,2,148
+WI,ip_ages_heatmap,40–49,30–39,28,148
+WI,ip_ages_heatmap,40–49,40–49,71,148
+WI,ip_ages_heatmap,40–49,50–59,40,148
+WI,ip_ages_heatmap,40–49,60+,7,148
+WI,ip_ages_heatmap,50–59,18–29,1,62
+WI,ip_ages_heatmap,50–59,30–39,1,62
+WI,ip_ages_heatmap,50–59,40–49,13,62
+WI,ip_ages_heatmap,50–59,50–59,34,62
+WI,ip_ages_heatmap,50–59,60+,13,62
+WI,ip_ages_heatmap,60+,40–49,1,68
+WI,ip_ages_heatmap,60+,50–59,7,68
+WI,ip_ages_heatmap,60+,60+,60,68
+WI,ip_ages_heatmap,Under 18,18–29,7,17
+WI,ip_ages_heatmap,Under 18,40–49,1,17
+WI,ip_ages_heatmap,Under 18,Under 18,9,17
+WI,ip_by_age,18–29,Female,244,0
+WI,ip_by_age,18–29,Male,79,0
+WI,ip_by_age,30–39,Female,200,0
+WI,ip_by_age,30–39,Male,82,0
+WI,ip_by_age,40–49,Female,149,0
+WI,ip_by_age,40–49,Male,48,0
+WI,ip_by_age,50–59,Female,64,0
+WI,ip_by_age,50–59,Male,44,0
+WI,ip_by_age,60+,Female,68,0
+WI,ip_by_age,60+,Male,26,0
+WI,ip_by_age,Under 18,Female,18,0
+WI,ip_by_age,Under 18,Male,5,0
+WI,ip_share,Female,Female,743,1778
+WI,ip_share,Male,Male,285,4117
+WI,weapons,Blunt object or personal force,"Female victims, male first offender",408,1924
+WI,weapons,"Fire, poison, drugs, other","Female victims, male first offender",55,1924
+WI,weapons,Firearm,"Female victims, male first offender",1029,1924
+WI,weapons,Sharp object,"Female victims, male first offender",347,1924
+WI,weapons,Unknown,"Female victims, male first offender",85,1924
+WV,ip_ages_heatmap,18–29,18–29,68,138
+WV,ip_ages_heatmap,18–29,30–39,55,138
+WV,ip_ages_heatmap,18–29,40–49,13,138
+WV,ip_ages_heatmap,18–29,50–59,2,138
+WV,ip_ages_heatmap,30–39,18–29,7,138
+WV,ip_ages_heatmap,30–39,30–39,63,138
+WV,ip_ages_heatmap,30–39,40–49,47,138
+WV,ip_ages_heatmap,30–39,50–59,18,138
+WV,ip_ages_heatmap,30–39,60+,3,138
+WV,ip_ages_heatmap,40–49,18–29,2,121
+WV,ip_ages_heatmap,40–49,30–39,16,121
+WV,ip_ages_heatmap,40–49,40–49,62,121
+WV,ip_ages_heatmap,40–49,50–59,29,121
+WV,ip_ages_heatmap,40–49,60+,11,121
+WV,ip_ages_heatmap,40–49,Under 18,1,121
+WV,ip_ages_heatmap,50–59,18–29,1,45
+WV,ip_ages_heatmap,50–59,30–39,2,45
+WV,ip_ages_heatmap,50–59,40–49,12,45
+WV,ip_ages_heatmap,50–59,50–59,18,45
+WV,ip_ages_heatmap,50–59,60+,12,45
+WV,ip_ages_heatmap,60+,40–49,1,36
+WV,ip_ages_heatmap,60+,50–59,4,36
+WV,ip_ages_heatmap,60+,60+,31,36
+WV,ip_ages_heatmap,Under 18,18–29,6,8
+WV,ip_ages_heatmap,Under 18,30–39,1,8
+WV,ip_ages_heatmap,Under 18,Under 18,1,8
+WV,ip_by_age,18–29,Female,139,0
+WV,ip_by_age,18–29,Male,36,0
+WV,ip_by_age,30–39,Female,139,0
+WV,ip_by_age,30–39,Male,79,0
+WV,ip_by_age,40–49,Female,121,0
+WV,ip_by_age,40–49,Male,61,0
+WV,ip_by_age,50–59,Female,45,0
+WV,ip_by_age,50–59,Male,42,0
+WV,ip_by_age,60+,Female,36,0
+WV,ip_by_age,60+,Male,27,0
+WV,ip_by_age,Under 18,Female,8,0
+WV,ip_by_age,Under 18,Male,1,0
+WV,ip_share,Female,Female,489,958
+WV,ip_share,Male,Male,247,2452
+WV,weapons,Blunt object or personal force,"Female victims, male first offender",157,1001
+WV,weapons,"Fire, poison, drugs, other","Female victims, male first offender",43,1001
+WV,weapons,Firearm,"Female victims, male first offender",621,1001
+WV,weapons,Sharp object,"Female victims, male first offender",115,1001
+WV,weapons,Unknown,"Female victims, male first offender",65,1001
+WY,ip_ages_heatmap,18–29,18–29,19,38
+WY,ip_ages_heatmap,18–29,30–39,13,38
+WY,ip_ages_heatmap,18–29,40–49,4,38
+WY,ip_ages_heatmap,18–29,50–59,2,38
+WY,ip_ages_heatmap,30–39,18–29,2,32
+WY,ip_ages_heatmap,30–39,30–39,20,32
+WY,ip_ages_heatmap,30–39,40–49,8,32
+WY,ip_ages_heatmap,30–39,50–59,2,32
+WY,ip_ages_heatmap,40–49,18–29,1,24
+WY,ip_ages_heatmap,40–49,30–39,5,24
+WY,ip_ages_heatmap,40–49,40–49,15,24
+WY,ip_ages_heatmap,40–49,50–59,3,24
+WY,ip_ages_heatmap,50–59,40–49,1,10
+WY,ip_ages_heatmap,50–59,50–59,3,10
+WY,ip_ages_heatmap,50–59,60+,6,10
+WY,ip_ages_heatmap,60+,60+,13,13
+WY,ip_by_age,18–29,Female,38,0
+WY,ip_by_age,18–29,Male,6,0
+WY,ip_by_age,30–39,Female,32,0
+WY,ip_by_age,30–39,Male,9,0
+WY,ip_by_age,40–49,Female,24,0
+WY,ip_by_age,40–49,Male,13,0
+WY,ip_by_age,50–59,Female,10,0
+WY,ip_by_age,50–59,Male,5,0
+WY,ip_by_age,60+,Female,13,0
+WY,ip_by_age,60+,Male,6,0
+WY,ip_share,Female,Female,117,232
+WY,ip_share,Male,Male,40,467
+WY,weapons,Blunt object or personal force,"Female victims, male first offender",63,233
+WY,weapons,"Fire, poison, drugs, other","Female victims, male first offender",4,233
+WY,weapons,Firearm,"Female victims, male first offender",132,233
+WY,weapons,Sharp object,"Female victims, male first offender",24,233
+WY,weapons,Unknown,"Female victims, male first offender",10,233
