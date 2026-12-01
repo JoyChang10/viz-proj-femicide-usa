@@ -1,12 +1,32 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 
 export function StatisticInfo({ label, text }: { label: string; text: string }) {
   const id = useId()
   const root = useRef<HTMLSpanElement>(null)
+  const popover = useRef<HTMLSpanElement>(null)
   const [preview, setPreview] = useState(false)
   const [pinned, setPinned] = useState(false)
+  const [above, setAbove] = useState(false)
   const open = preview || pinned
   const dismiss = () => { setPreview(false); setPinned(false) }
+
+  useLayoutEffect(() => {
+    if (!open) return
+    const position = () => {
+      const summary = root.current?.closest('.area-statistics')?.getBoundingClientRect()
+      const height = popover.current?.offsetHeight
+      if (!summary || !height) return
+      const spaceBelow = document.documentElement.clientHeight - summary.bottom
+      setAbove(spaceBelow < height && summary.top > spaceBelow)
+    }
+    position()
+    window.addEventListener('resize', position)
+    window.addEventListener('scroll', position)
+    return () => {
+      window.removeEventListener('resize', position)
+      window.removeEventListener('scroll', position)
+    }
+  }, [open, text])
 
   useEffect(() => {
     if (!open) return
@@ -28,6 +48,6 @@ export function StatisticInfo({ label, text }: { label: string; text: string }) 
         setPreview(false)
         setPinned(!pinned)
       }}>i</button>
-    <span className="statistic-popover" id={id} role="tooltip" hidden={!open}>{text}</span>
+    <span ref={popover} className="statistic-popover" id={id} role="tooltip" data-above={above} hidden={!open}>{text}</span>
   </span>
 }
