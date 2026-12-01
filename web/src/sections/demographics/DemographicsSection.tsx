@@ -1,5 +1,6 @@
 import { AnalysisPlaceholder } from '../../shared/components/AnalysisPlaceholder'
 import DemographicsPage from './DemographicsPage'
+import OffenderSexCoverage from './OffenderSexCoverage'
 
 export const DEMOGRAPHICS_TITLE = 'Victim Demographics'
 
@@ -32,6 +33,7 @@ export function DemographicsSection({
   const area = state ? (FIPS_TO_ABBR[state] ?? state) : 'US'
   return <section className="demographics-section" aria-labelledby="demographics-title">
     <h2 id="demographics-title">{DEMOGRAPHICS_TITLE}</h2>
+    <OffenderSexCoverage />
     <DemographicsPage selectedState={area} />
   </section>
 }

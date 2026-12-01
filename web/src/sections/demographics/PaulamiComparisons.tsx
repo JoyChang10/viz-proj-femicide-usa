@@ -168,6 +168,6 @@ export default function PaulamiComparisons({ selectedState }: Props) {
       <AgePairHeatmap rows={byAnalysis('ip_ages_heatmap')} />
       <WeaponChart rows={byAnalysis('weapons')} />
     </div>}
-    <p className="pdc-source-note">**Data source:** FBI Supplementary Homicide Reports (SHR), 1976–2024, processed from our unified victim-level dataset. These visualizations use chart-specific criteria, so totals may differ from the main demographics charts. Offender-specific analyses use the first-listed offender, and records with unknown victim–offender relationships are excluded from intimate-partner percentages. Reporting completeness varies by state and year.</p>
+    <p className="pdc-source-note">Data source: FBI Supplementary Homicide Reports (SHR), 1976–2024, processed from our unified victim-level dataset. These visualizations use chart-specific criteria, so totals may differ from the main demographics charts. Offender-specific analyses use the first-listed offender, and records with unknown victim–offender relationships are excluded from intimate-partner percentages. Reporting completeness varies by state and year.</p>
   </section>
 }
