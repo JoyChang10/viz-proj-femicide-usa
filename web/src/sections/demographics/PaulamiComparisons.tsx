@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { tealTint } from '../../shared/theme'
 import './paulami-comparisons.css'
 
 type Analysis = 'ip_share' | 'ip_by_age' | 'ip_ages_heatmap' | 'weapons'
@@ -99,7 +100,7 @@ function AgePairHeatmap({ rows }: { rows: ComparisonRow[] }) {
             const strength = total ? Math.max(5, Math.round(value / largest * 68)) : 0
             return <div role="cell" className="pdc-matrix-cell" key={offAge}
               title={`${victimAge} female victims; ${offAge} male offenders: ${total ? `${value.toFixed(1)}%` : 'N/A'} (${pretty(n)} of ${pretty(total)} with known ages)`}
-              style={{ backgroundColor: `color-mix(in srgb, var(--teal, #248780) ${strength}%, var(--paper, #fffefb))` }}>
+              style={{ backgroundColor: total ? tealTint(strength) : 'var(--no-data)' }}>
               {total ? `${value.toFixed(1)}%` : '—'}
             </div>
           })}

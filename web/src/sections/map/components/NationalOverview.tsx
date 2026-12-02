@@ -101,7 +101,6 @@ export function NationalOverview({ areas, onSelect, onZoomSelect }: {
     if (!data) return error ? 'State rates unavailable' : 'Loading state rates'
     return rate === null ? `No rate data · ${data.year}` : `${formatRate(rate)} ${RATE_UNIT} · ${data.year}`
   }
-  const stops = Array.from({ length: 5 }, (_, i) => scale.color(scale.min + (scale.max - scale.min) * i / 4))
   return <>
     <div ref={container} className="city-map national-overview" role="region" aria-label="United States overview with Alaska and Hawaii insets">
       <svg viewBox={`0 0 ${size.width} ${size.height}`} aria-label="Select a U.S. state" onMouseLeave={() => setHover(undefined)}
@@ -110,7 +109,7 @@ export function NationalOverview({ areas, onSelect, onZoomSelect }: {
         {states.map(area => <path key={area.properties.fips} d={path(area) ?? ''}
           data-area-fips={area.properties.fips} data-level="state" data-rate={data ? data.rates[area.properties.fips] ?? 'missing' : undefined}
           data-inset={['02', '15'].includes(area.properties.fips) ? area.properties.state_abb : undefined}
-          fill={scale.color(data?.rates[area.properties.fips] ?? null)} stroke="#586867" strokeWidth={0.8}
+          fill={scale.color(data?.rates[area.properties.fips] ?? null)} stroke="var(--map-boundary)" strokeWidth={0.8}
           vectorEffect="non-scaling-stroke" role="button" tabIndex={0}
           aria-label={`${area.properties.name} · ${rateLabel(area)}`}
           onClick={event => {
@@ -145,7 +144,7 @@ export function NationalOverview({ areas, onSelect, onZoomSelect }: {
       <span>Female homicide victims per 100,000 women</span>
       {data ? <>
         {scale.max > 0 && <>
-          <div className="color-ramp" style={{ background: `linear-gradient(to right, ${stops.join(', ')})` }} />
+          <div className="color-ramp" style={{ background: scale.ramp }} />
           <div className="legend-values"><span>{formatRate(scale.min)}</span><span>{formatRate(scale.max)}</span></div>
         </>}
         <div className="legend-keys">

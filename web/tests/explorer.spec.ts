@@ -323,16 +323,17 @@ test('county statistics and source popovers work with touch on narrow screens', 
     await selectCounty(page, '53007')
     const report = page.getByRole('button', { name: 'About reported victims' })
     const profiles = page.getByRole('button', { name: 'About available victim profiles' })
+    const popover = page.locator('.area-statistics').getByRole('tooltip')
     const first = (await page.getByTestId('shr-count').boundingBox())!
     const second = (await page.getByTestId('profile-count').boundingBox())!
     expect(first.y).toBe(second.y)
     expect(second.x).toBeGreaterThan(first.x)
     await report.tap()
-    await expect(page.getByRole('tooltip')).toContainText('FBI Supplementary Homicide Reports (1976–2024)')
+    await expect(popover).toContainText('FBI Supplementary Homicide Reports (1976–2024)')
     await profiles.tap()
-    await expect(page.getByRole('tooltip')).toContainText('Women Count USA')
+    await expect(popover).toContainText('Women Count USA')
     await profiles.tap()
-    await expect(page.getByRole('tooltip')).toBeHidden()
+    await expect(popover).toBeHidden()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await page.getByRole('combobox', { name: 'Find victim profiles by city' }).fill('Wenatche')
     await page.getByRole('option', { name: 'Wenatchee, WA' }).tap()
@@ -340,7 +341,6 @@ test('county statistics and source popovers work with touch on narrow screens', 
     await page.setViewportSize({ width: 390, height: 665 })
     await profiles.evaluate(button => window.scrollBy(0, button.getBoundingClientRect().bottom - innerHeight + 6))
     await profiles.tap()
-    const popover = page.getByRole('tooltip')
     await expect(popover).toHaveAttribute('data-above', 'true')
     await expect(popover).toBeInViewport({ ratio: 0.99 })
   } finally { await page.close() }

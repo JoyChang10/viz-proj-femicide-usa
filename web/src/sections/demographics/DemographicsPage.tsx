@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { tealTint } from '../../shared/theme'
 import './demographics.css'
 import PaulamiComparisons from './PaulamiComparisons'
 
@@ -129,10 +130,10 @@ type CategoryField = 'ageGroup' | 'raceGroup' | 'relationshipGroup'
 type Source = 'selected' | 'comparison'
 type BarSelection = { label: string; source: Source } | null
 
-const BLUE = 'var(--teal, #248780)'
-const YELLOW = 'var(--gold, #d6ab00)'
-const BLUE_ACTIVE = 'color-mix(in srgb, var(--teal, #248780) 65%, var(--near-black, #212a27))'
-const YELLOW_ACTIVE = 'color-mix(in srgb, var(--gold, #d6ab00) 70%, var(--near-black, #212a27))'
+const SELECTED_COLOR = 'var(--teal)'
+const COMPARISON_COLOR = 'var(--gold)'
+const SELECTED_HOVER_COLOR = 'var(--teal-active)'
+const COMPARISON_HOVER_COLOR = 'var(--gold-active)'
 
 const ageGroups = [
   'Under 1', '1–14', '15–24', '25–34', '35–44',
@@ -253,7 +254,7 @@ function CategoryBar({
         height: comparing ? '12px' : '24px',
         padding: 0,
         margin: 0,
-        backgroundColor: 'var(--teal-wash, #f1f3f2)',
+        backgroundColor: 'var(--teal-wash)',
         border: 'none',
         borderRadius: 0,
         cursor: 'pointer',
@@ -264,8 +265,8 @@ function CategoryBar({
         width: `${percent}%`,
         height: '100%',
         backgroundColor: source === 'selected'
-          ? (isSelected ? BLUE_ACTIVE : BLUE)
-          : (isSelected ? YELLOW_ACTIVE : YELLOW)
+          ? (isSelected ? SELECTED_HOVER_COLOR : SELECTED_COLOR)
+          : (isSelected ? COMPARISON_HOVER_COLOR : COMPARISON_COLOR)
       }} />
     </button>
   )
@@ -343,8 +344,8 @@ function DistributionChart({
                 overflowWrap: 'anywhere',
                 lineHeight: 1.15,
                 color: row.label === 'Unknown' || row.label === 'Unavailable'
-                  ? 'var(--muted-ink, #515b57)'
-                  : 'var(--near-black, #222222)'
+                  ? 'var(--muted-ink)'
+                  : 'var(--near-black)'
               }}>
                 {row.label}
               </span>
@@ -582,6 +583,7 @@ function AgeRaceHeatmap({
   const colorMax = stableRates.length
     ? Math.max(1, stableRates[Math.floor(stableRates.length * 0.9)])
     : 1
+  const rateColorAt = (ratio: number) => tealTint(Math.round(15 + ratio * 75))
 
   const raceShortLabels: Record<string, string> = {
     'White': 'White',
@@ -593,10 +595,10 @@ function AgeRaceHeatmap({
   return (
     <section className="dc-panel dc-heatmap-panel">
       <h3>Age × Race Heatmap — {selectedName}</h3>
-      <p style={{ color: 'var(--muted-ink, #515b57)', fontSize: '13px' }}>
+      <p style={{ color: 'var(--muted-ink)', fontSize: '13px' }}>
         SHR 1990–2024 · Recorded victims per 100,000 women per year
       </p>
-      <p style={{ color: 'var(--muted-ink, #515b57)', fontSize: '13px' }}>
+      <p style={{ color: 'var(--muted-ink)', fontSize: '13px' }}>
         Rates use the selected demographic filters. Darker teal indicates a higher recorded rate. Age groups run down
         the rows and race groups across the columns. Hover, tap, or focus
         on a cell for its rate, victim count, and population person-years.
@@ -638,9 +640,7 @@ function AgeRaceHeatmap({
                 const valid = row?.rate !== null && row?.rate !== undefined
                 const lowCount = valid && row.victimRecords < 10
                 const ratio = valid ? Math.min(1, row.rate! / colorMax) : 0
-                const bg = valid
-                  ? `color-mix(in srgb, var(--teal, #248780) ${Math.round(15 + ratio * 75)}%, var(--paper, #fffefb))`
-                  : 'var(--rule, #dedfdb)'
+                const bg = valid ? rateColorAt(ratio) : 'var(--no-data)'
                 const count = row?.victimRecords ?? 0
                 const description =
                   `${race}, ${age}: ${count.toLocaleString()} recorded victims; ` +
@@ -667,7 +667,7 @@ function AgeRaceHeatmap({
                     style={{
                       position: 'relative',
                       backgroundColor: bg,
-                      color: valid && ratio >= 0.65 ? 'var(--paper, #fffefb)' : 'var(--near-black, #222222)',
+                      color: 'var(--near-black)',
                       textAlign: 'center', fontSize: '12px',
                       padding: '8px 1px',
                       borderRadius: '3px',
@@ -682,7 +682,7 @@ function AgeRaceHeatmap({
                       <span aria-hidden="true" style={{
                         position: 'absolute', top: '4px', right: '4px',
                         width: '6px', height: '6px', borderRadius: '50%',
-                        backgroundColor: ratio >= 0.65 ? '#E7ECEF' : '#5D6871'
+                        backgroundColor: 'var(--near-black)'
                       }} />
                     )}
 
@@ -694,9 +694,9 @@ function AgeRaceHeatmap({
                         zIndex: 20,
                         width: '216px', maxWidth: '74vw',
                         padding: '9px 11px', boxSizing: 'border-box',
-                        border: '1px solid #CDD5DC', borderRadius: '6px',
-                        backgroundColor: 'var(--paper, #fffefb)', color: 'var(--near-black, #222222)',
-                        boxShadow: '0 3px 10px rgba(0,0,0,0.15)',
+                        border: '1px solid var(--rule)', borderRadius: '6px',
+                        backgroundColor: 'var(--paper)', color: 'var(--near-black)',
+                        boxShadow: '0 3px 10px var(--shadow)',
                         textAlign: 'left', fontSize: '12px',
                         lineHeight: 1.45, whiteSpace: 'normal',
                         pointerEvents: 'none'
@@ -716,7 +716,7 @@ function AgeRaceHeatmap({
                           <strong>{(row?.femalePersonYears ?? 0).toLocaleString()}</strong>
                         </div>
                         {lowCount && (
-                          <div style={{ color: '#7B4C13', marginTop: '4px' }}>
+                          <div style={{ color: 'var(--gold-ink)', marginTop: '4px' }}>
                             Small count — interpret cautiously
                           </div>
                         )}
@@ -733,16 +733,16 @@ function AgeRaceHeatmap({
       <div style={{
         display: 'flex', alignItems: 'center', gap: '10px',
         flexWrap: 'wrap', marginTop: '12px',
-        fontSize: '12px', color: 'var(--muted-ink, #515b57)'
+        fontSize: '12px', color: 'var(--muted-ink)'
       }}>
         <span>Lower</span>
         <div aria-hidden="true" style={{
           height: '12px', width: '140px',
-          background: `linear-gradient(to right, var(--teal-wash, #eaf3f8), ${BLUE})`
+          background: `linear-gradient(to right in srgb, ${rateColorAt(0)}, ${rateColorAt(1)})`
         }} />
         <span>Higher (color saturates at {colorMax.toFixed(2)})</span>
       </div>
-      <p style={{ color: 'var(--muted-ink, #515b57)', fontSize: '12px', marginTop: '15px' }}>
+      <p style={{ color: 'var(--muted-ink)', fontSize: '12px', marginTop: '15px' }}>
         Rates respond to the selected filters. A small corner dot marks a rate based
         on fewer than 10 recorded victims; interpret it cautiously. An em dash means no rate could be
         calculated. AI/AN = American Indian
@@ -1116,8 +1116,8 @@ export default function DemographicsPage({
 
   return (
     <div className="demographics-content" style={{
-      backgroundColor: 'var(--paper, #fffefb)',
-      color: 'var(--near-black, #222222)',
+      backgroundColor: 'var(--paper)',
+      color: 'var(--near-black)',
       padding: '0',
       fontFamily: 'inherit'
     }}>
@@ -1151,11 +1151,11 @@ export default function DemographicsPage({
         {!loading && !error && compareTo !== 'none' && (
           <div className="dc-legend">
             <span><span aria-hidden="true" style={{
-              display: 'inline-block', background: BLUE, width: '12px',
+              display: 'inline-block', background: SELECTED_COLOR, width: '12px',
               height: '12px', marginRight: '7px'
             }} />{selectedLabel}</span>
             <span><span aria-hidden="true" style={{
-              display: 'inline-block', background: YELLOW, width: '12px',
+              display: 'inline-block', background: COMPARISON_COLOR, width: '12px',
               height: '12px', marginRight: '7px'
             }} />{comparisonName}</span>
           </div>

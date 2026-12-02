@@ -1,11 +1,4 @@
 :root {
-  --paper: #fffefb;
-  --teal-ink: color-mix(in srgb, var(--teal) 48%, var(--near-black));
-  --teal-border: color-mix(in srgb, var(--teal) 69%, var(--near-black));
-  --teal-wash: color-mix(in srgb, var(--teal) 13%, var(--white));
-  --teal-marker: color-mix(in srgb, var(--teal) 45%, var(--white));
-  --rule: #dedfdb;
-  --muted-ink: #515b57;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--near-black);
   background: var(--paper);
@@ -15,11 +8,11 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 button, select, input { font: inherit; }
-button { cursor: pointer; color: inherit; background: transparent; border: 1px solid #c7cecc; border-radius: 3px; padding: 8px 14px; }
-button:hover { background: #fff4ca; }
+button { cursor: pointer; color: inherit; background: transparent; border: 1px solid var(--control-border); border-radius: 3px; padding: 8px 14px; }
+button:hover { background: var(--gold-wash); }
 button:disabled { opacity: .5; cursor: default; }
 :focus-visible { outline: 2px solid var(--near-black); outline-offset: 3px; }
-a { color: var(--near-black); text-decoration-color: #917204; overflow-wrap: anywhere; text-underline-offset: 3px; }
+a { color: var(--near-black); text-decoration-color: var(--link); overflow-wrap: anywhere; text-underline-offset: 3px; }
 a:hover { text-decoration-color: var(--near-black); }
 h1, h2, h3, p { margin: 0; }
 h1 { font-size: 28px; font-weight: 650; letter-spacing: -.8px; line-height: 1.2; }
@@ -30,19 +23,19 @@ h3 { font-size: 15px; font-weight: 650; margin: 28px 0 10px; }
 .site-header h1 { font-size: clamp(24px, 2.5vw, 32px); letter-spacing: -.035em; line-height: 1.12; }
 .site-intro { max-width: 120ch; margin-top: 5px; color: var(--muted-ink); font-size: 14px; text-wrap: pretty; }
 main { padding: 0; }
-.demographics-section { border-top: 1px solid #dedfdb; margin-top: 20px; padding: 16px 0 24px; }
+.demographics-section { border-top: 1px solid var(--rule); margin-top: 20px; padding: 16px 0 24px; }
 .app.analysis-placeholder { border-top: 4px solid var(--gold); padding-top: 28px; }
 .analysis-placeholder h1 { margin-bottom: 16px; }
-select { width: 100%; min-width: 0; border: 1px solid #c7cecc; border-radius: 3px; background: #fffefb; padding: 10px 8px; font-size: 14px; color: inherit; }
+select { width: 100%; min-width: 0; border: 1px solid var(--control-border); border-radius: 3px; background: var(--paper); padding: 10px 8px; font-size: 14px; color: inherit; }
 summary { cursor: pointer; padding: 3px 0; }
-footer { margin-top: 18px; padding: 13px 0 18px; border-top: 1px solid #dedfdb; color: #484c49; font-size: 11px; }
+footer { margin-top: 18px; padding: 13px 0 18px; border-top: 1px solid var(--rule); color: var(--muted-ink); font-size: 11px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-.muted { font-size: 13px; color: #5e6563; line-height: 1.6; }
+.muted { font-size: 13px; color: var(--muted-ink); line-height: 1.6; }
 
 .interface-tooltip { position: relative; }
 .interface-tooltip .tooltip-text {
   visibility: hidden; position: absolute; z-index: 5; left: 0; bottom: 100%; width: 100%;
-  padding: 8px 10px; border-radius: 3px; background: var(--near-black); color: #fffefb;
+  padding: 8px 10px; border-radius: 3px; background: var(--near-black); color: var(--paper);
   text-align: left; font-size: 12px; font-weight: 400; line-height: 1.5;
 }
 .interface-tooltip[data-dismissed="false"]:is(:hover, :focus-within) .tooltip-text { visibility: visible; }

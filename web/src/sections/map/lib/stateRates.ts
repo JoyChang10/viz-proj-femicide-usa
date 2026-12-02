@@ -4,8 +4,8 @@ export interface StateRates {
 }
 
 export const RATE_UNIT = 'female homicide victims per 100,000 women'
-export const MISSING_RATE_COLOR = '#dedfdb'
-export const ZERO_RATE_COLOR = '#ffffff'
+export const MISSING_RATE_COLOR = 'var(--no-data)'
+export const ZERO_RATE_COLOR = 'var(--rate-zero)'
 export const formatRate = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format
 
 export async function loadStateRates(signal: AbortSignal): Promise<StateRates> {
@@ -22,7 +22,10 @@ export function createRateScale(rates: (number | null)[]) {
     if (rate === null) return MISSING_RATE_COLOR
     if (rate === 0) return ZERO_RATE_COLOR
     const t = max === min ? 0.5 : (rate - min) / (max - min)
-    return `hsl(187, 72%, ${94 - 69 * t}%)`
+    return t < 0.5
+      ? `color-mix(in srgb, var(--rate-low), var(--teal) ${200 * t}%)`
+      : `color-mix(in srgb, var(--teal), var(--rate-high) ${200 * t - 100}%)`
   }
-  return { min, max, color }
+  const ramp = `linear-gradient(to right in srgb, ${color(min)}, ${color((min + max) / 2)}, ${color(max)})`
+  return { min, max, color, ramp }
 }

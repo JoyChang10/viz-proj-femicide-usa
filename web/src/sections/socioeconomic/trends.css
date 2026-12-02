@@ -1,4 +1,3 @@
-.socioeconomic { --trend-state: var(--teal-ink); --trend-us: #616660; --trend-worse: #f4ceca; --trend-better: #c7e4d6; --trend-gap: #eeeee9; }
 .socioeconomic > .trend-context { margin: 0; color: var(--muted-ink); font-size: 13px; font-weight: 650; }
 .trend-note, .trend-method { color: var(--muted-ink); font-size: 12px; line-height: 1.55; }
 .trend-note, .trend-method p { margin-top: 8px; }
@@ -9,12 +8,12 @@
 .trend-legend .trend-us-swatch { height: 0; border-top: 2px dashed var(--trend-us); }
 .trend-chart { margin: 0; padding: 10px 0 4px; border-bottom: 1px solid var(--rule); }
 .trend-chart h3 { margin: 0; font-size: 14px; line-height: 1.3; }
-.trend-unit { font-size: 11px; font-weight: 500; color: #5e6563; }
+.trend-unit { font-size: 11px; font-weight: 500; color: var(--muted-ink); }
 .trend-summary, .trend-readout { font-size: 12px; font-variant-numeric: tabular-nums; }
 .trend-summary { margin-top: 4px; }
 .trend-chart svg { display: block; width: 100%; margin-top: 5px; touch-action: pan-y; }
 .trend-grid line { stroke: var(--rule); }
-.trend-grid text, .trend-tick { fill: #484c49; font: 11px system-ui, sans-serif; }
+.trend-grid text, .trend-tick { fill: var(--muted-ink); font: 11px system-ui, sans-serif; }
 .trend-gap { fill: var(--trend-gap); background: var(--trend-gap); }
 .trend-worse-area { fill: var(--trend-worse); background: var(--trend-worse); }
 .trend-better-area { fill: var(--trend-better); background: var(--trend-better); }
@@ -23,6 +22,6 @@
 .trend-state-line { stroke: var(--trend-state); stroke-width: 2; }
 .trend-us-line { stroke: var(--trend-us); stroke-width: 1.5; stroke-dasharray: 4 3; }
 .trend-guide { stroke: var(--near-black); stroke-width: 1; stroke-dasharray: 2 3; }
-.trend-readout { min-height: 2.5em; color: #484c49; }
-.trend-worse { color: #9f352b; }
-.trend-better { color: #166444; }
+.trend-readout { min-height: 2.5em; color: var(--muted-ink); }
+.trend-worse { color: var(--trend-worse-ink); }
+.trend-better { color: var(--trend-better-ink); }

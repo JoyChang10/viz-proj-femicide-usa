@@ -2,17 +2,17 @@
 .dc-offender-coverage {
   margin: 12px 0 18px;
   padding: 15px 17px;
-  border: 1px solid var(--rule, #dedfdb);
+  border: 1px solid var(--rule);
   border-radius: 6px;
-  background: var(--paper, #fffefb);
-  color: var(--near-black, #222);
+  background: var(--paper);
+  color: var(--near-black);
 }
 .dc-offender-coverage h3 { margin: 0 0 6px; font-size: 16px; line-height: 1.3; }
 .dc-coverage-subtitle, .dc-coverage-caveat {
   margin: 0;
   font-size: 12px;
   line-height: 1.5;
-  color: var(--muted-ink, #515b57);
+  color: var(--muted-ink);
 }
 .dc-coverage-bar {
   display: flex;
@@ -21,20 +21,20 @@
   margin: 12px 0 13px;
   overflow: hidden;
   border-radius: 4px;
-  background: var(--rule, #dedfdb);
+  background: var(--rule);
 }
 .dc-coverage-segment { display: block; height: 100%; }
-.dc-coverage-male { background: var(--teal, #248780); }
-.dc-coverage-unknown { background: #b28c4b; }
-.dc-coverage-female { background: #8b9590; }
+.dc-coverage-male { background: var(--category-male); }
+.dc-coverage-unknown { background: var(--category-unrecorded); }
+.dc-coverage-female { background: var(--category-female); }
 .dc-coverage-legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .dc-coverage-item { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
 .dc-coverage-swatch { display: block; flex: 0 0 10px; height: 10px; margin-top: 3px; border-radius: 2px; }
 .dc-coverage-label { margin: 0 0 4px; font-size: 12px; font-weight: 650; line-height: 1.3; }
 .dc-coverage-count { margin: 0; font-size: 15px; line-height: 1.25; font-variant-numeric: tabular-nums; }
-.dc-coverage-count span { font-size: 12px; color: var(--muted-ink, #515b57); }
-.dc-coverage-status { margin: 3px 0 0; font-size: 11px; line-height: 1.35; color: var(--muted-ink, #515b57); }
-.dc-coverage-caveat { border-top: 1px solid var(--rule, #dedfdb); margin-top: 12px; padding-top: 10px; }
+.dc-coverage-count span { font-size: 12px; color: var(--muted-ink); }
+.dc-coverage-status { margin: 3px 0 0; font-size: 11px; line-height: 1.35; color: var(--muted-ink); }
+.dc-coverage-caveat { border-top: 1px solid var(--rule); margin-top: 12px; padding-top: 10px; }
 @media (max-width: 700px) {
   .dc-offender-coverage { padding: 12px; }
   .dc-coverage-legend { grid-template-columns: minmax(0, 1fr); gap: 9px; }

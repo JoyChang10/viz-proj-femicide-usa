@@ -42,10 +42,18 @@ npm run prepare:palette
 npm run build
 ```
 
-Commit both `theme.py` and the generated `src/shared/palette.css`. Use `var(--gold)`,
-`var(--teal)`, `var(--near-black)`, and `var(--white)` in website styles.
-Palette generation requires Python. The site build uses the committed CSS and
-only needs Node.js. Map encodings are styled in `src/sections/map/map.css`.
+Commit both `theme.py` and the generated `src/shared/palette.css`. Use the generated
+tokens for UI surfaces, chart series, missing data, and interaction states.
+The national map and legend share a ramp from `--rate-low` through brand
+`--teal` to `--rate-high`. Demographic heatmaps use the shared `tealTint` helper with
+their existing scales. Demographic sex comparisons use teal for male, gold
+for female, and neutral gray for unrecorded offender sex.
+
+Trend comparisons retain red and green for worse and better outcomes. The
+theme defines their text and fill tokens separately from brand colors.
+External basemap tiles, attribution artwork, and source photographs keep
+their original colors. Palette generation requires Python, and the website
+build uses the committed CSS with Node.js.
 
 ## Map and case navigation
 

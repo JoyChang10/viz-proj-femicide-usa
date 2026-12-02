@@ -38,6 +38,12 @@ test('national rate shading and labels match the published 2024 dataset by FIPS'
     expect(rate).toBe(String(expected))
     expect(fill).toBe(scale.color(expected))
   }
+  const ramp = await legend.locator('.color-ramp').evaluate(element => getComputedStyle(element).backgroundImage)
+  expect(ramp).toContain('in srgb')
+  for (const endpoint of [scale.min, scale.max]) {
+    const fill = await overview.locator(`[data-rate="${endpoint}"]`).evaluate(element => getComputedStyle(element).fill)
+    expect(ramp).toContain(fill)
+  }
   await overview.locator('[data-area-fips="48"]').focus()
   await expect(page.getByRole('tooltip')).toHaveText('Texas · 2.56 female homicide victims per 100,000 women · 2024')
 })
@@ -57,6 +63,8 @@ test('the national view retries rate requests and distinguishes zero from missin
   await expect(texas).toHaveAttribute('aria-label', /0 female homicide victims/)
   await expect(washington).toHaveAttribute('fill', MISSING_RATE_COLOR)
   await expect(washington).toHaveAttribute('aria-label', /No rate data/)
+  expect(await texas.evaluate(path => getComputedStyle(path).fill))
+    .not.toBe(await washington.evaluate(path => getComputedStyle(path).fill))
 })
 
 test('national overview fits the 50 states and DC, stays fixed, and has interactive Alaska/Hawaii insets', async ({ page }) => {
@@ -136,7 +144,7 @@ test('state navigation is bounded and zoom controls return to the overview', asy
 
 test('insets remain visible on small screens and cyan scale stays continuous', async ({ page }) => {
   const scale = createRateScale(Object.values(stateRates.rates))
-  expect(scale.color(scale.min)).toMatch(/^hsl\(187,/)
+  expect(scale.color(scale.min)).toBe('color-mix(in srgb, var(--rate-low), var(--teal) 0%)')
   expect(scale.color(scale.max)).not.toBe(scale.color(scale.min))
   const alaska = geo.states.features.find(f => f.properties.fips === '02')!
   const original = JSON.stringify(alaska)
