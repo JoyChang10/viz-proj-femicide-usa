@@ -17,7 +17,7 @@
 .pdc-bar { height: 100%; min-width: 0; }
 .pdc-bar-female, .pdc-key-female { background: var(--category-female); }
 .pdc-bar-male, .pdc-key-male { background: var(--category-male); }
-.pdc-bar-weapon { background: var(--teal); }
+.pdc-bar-weapon { background: var(--category-female); }
 .pdc-sex-key { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted-ink); margin-bottom: 12px; }
 .pdc-key-female, .pdc-key-male { display: inline-block; width: 10px; height: 10px; margin-left: 7px; }
 .pdc-age-list { display: grid; gap: 8px; }

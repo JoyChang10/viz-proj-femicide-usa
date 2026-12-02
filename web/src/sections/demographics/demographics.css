@@ -40,9 +40,13 @@
   list-style: none;
 }
 .demographics-content .dc-filter summary::-webkit-details-marker { display: none; }
+.demographics-content .dc-filter:is([open], [data-filtered="true"]) { border-color: var(--selected-gold); }
+.demographics-content .dc-filter:is([open], [data-filtered="true"]) summary { background: var(--warning-surface); }
+.demographics-content .dc-filter:is([open], [data-filtered="true"]) .dc-filter-title { color: var(--gold-ink); }
 /* Use the same chevron for the multiselects and comparison dropdown. */
 .demographics-content {
-  --dc-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23515b57' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --dc-caret: linear-gradient(45deg, transparent 42%, var(--muted-ink) 42% 66%, transparent 66%),
+    linear-gradient(-45deg, transparent 42%, var(--muted-ink) 42% 66%, transparent 66%);
 }
 .demographics-content .dc-filter summary::after {
   content: '';
@@ -51,8 +55,8 @@
   flex: 0 0 14px;
   background-image: var(--dc-caret);
   background-repeat: no-repeat;
-  background-position: center;
-  background-size: 14px 14px;
+  background-position: left 2px center, right 2px center;
+  background-size: 5px 5px;
 }
 .demographics-content .dc-filter[open] summary::after { transform: rotate(180deg); }
 .demographics-content .dc-filter-title { font-size: 13px; font-weight: 650; }
@@ -107,7 +111,7 @@
   width: 15px;
   height: 15px;
   flex: 0 0 auto;
-  accent-color: var(--teal);
+  accent-color: var(--gold);
 }
 .demographics-content .dc-filter-only {
   padding: 3px 6px;
@@ -126,8 +130,8 @@
   appearance: none;
   background-image: var(--dc-caret);
   background-repeat: no-repeat;
-  background-position: right 10px center;
-  background-size: 14px 14px;
+  background-position: right 15px center, right 10px center;
+  background-size: 5px 5px;
   padding-right: 33px;
 }
 .demographics-content .dc-legend {

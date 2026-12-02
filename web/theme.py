@@ -99,7 +99,7 @@ def css_variables() -> str:
         "category-female": "var(--gold)",
         "category-male": "var(--teal)",
         "category-unrecorded": "var(--muted-ink)",
-        "trend-state": "var(--teal-ink)",
+        "trend-state": "var(--selected-gold)",
         "trend-us": "var(--muted-ink)",
         "trend-gap": "var(--surface)",
         "trend-worse-ink": "#9f352b",

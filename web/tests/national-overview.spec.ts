@@ -67,6 +67,25 @@ test('the national view retries rate requests and distinguishes zero from missin
     .not.toBe(await washington.evaluate(path => getComputedStyle(path).fill))
 })
 
+test('the compact national legend stays outside the state map on desktop and mobile', async ({ page }) => {
+  await page.goto('/')
+  const legend = page.getByLabel('State rate legend')
+  const map = page.locator('.national-overview')
+  const washington = map.locator('[data-area-fips="53"]')
+  await expect(legend).toContainText('2024')
+  for (const [width, height] of [[1440, 960], [1280, 720], [390, 844], [320, 650]]) {
+    await page.setViewportSize({ width, height })
+    const [svgBox, legendBox, stateBox] = await Promise.all([
+      map.locator('svg').boundingBox(), legend.boundingBox(), washington.boundingBox(),
+    ])
+    expect(legendBox!.width).toBeLessThanOrEqual(206)
+    expect(legendBox!.y).toBeGreaterThanOrEqual(svgBox!.y + svgBox!.height - 1)
+    expect(stateBox!.y + stateBox!.height).toBeLessThan(legendBox!.y)
+  }
+  await washington.click()
+  await expect(page.locator('#area-title')).toHaveText('Washington')
+})
+
 test('national overview fits the 50 states and DC, stays fixed, and has interactive Alaska/Hawaii insets', async ({ page }) => {
   await page.goto('/')
   const overview = page.locator('.national-overview')

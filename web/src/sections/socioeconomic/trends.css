@@ -1,4 +1,4 @@
-.socioeconomic > .trend-context { margin: 0; color: var(--muted-ink); font-size: 13px; font-weight: 650; }
+.socioeconomic > .trend-context { margin: 0; color: var(--gold-ink); font-size: 13px; font-weight: 650; }
 .trend-note, .trend-method { color: var(--muted-ink); font-size: 12px; line-height: 1.55; }
 .trend-note, .trend-method p { margin-top: 8px; }
 .trend-legend { display: flex; flex-wrap: wrap; gap: 3px 11px; padding: 0; margin: 6px 0 2px; list-style: none; font-size: 11px; }

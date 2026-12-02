@@ -155,13 +155,17 @@
   .map-controls { grid-template-columns: minmax(0, 1fr); }
   .reset-button { justify-self: start; }
 }
-.choropleth-legend { width: 238px; max-width: calc(100% - 20px); font-size: 11px; }
+.choropleth-legend {
+  align-self: flex-end; flex-shrink: 0; width: 206px; max-width: calc(100% - 16px);
+  margin: 0 8px 8px; padding: 5px 8px; border: 1px solid var(--rule); border-radius: 5px;
+  background: var(--paper); color: var(--near-black); font-size: 11px; line-height: 1.2;
+}
 .choropleth-legend > strong, .choropleth-legend > span { display: block; }
-.choropleth-legend > strong { margin-bottom: 3px; }
+.choropleth-legend > strong { margin-bottom: 2px; }
 .choropleth-legend > span { color: var(--muted-ink); }
-.color-ramp { height: 6px; margin-top: 5px; border-radius: 2px; }
+.color-ramp { height: 5px; margin-top: 4px; border-radius: 2px; }
 .legend-values { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
-.legend-keys { display: flex; gap: 12px; margin-top: 4px; }
+.legend-keys { display: flex; gap: 10px; margin-top: 3px; }
 .legend-keys i { display: inline-block; width: 9px; height: 9px; border: 1px solid var(--map-boundary); margin-right: 4px; }
 .geo-navigation { flex-shrink: 0; padding: 0 2px 2px; display: flex; flex-wrap: wrap; gap: 5px 7px; font-size: clamp(14px, 1.2vw, 16px); }
 .geo-navigation button { min-height: 32px; max-width: 100%; border: 0; border-radius: 5px; padding: 3px 9px; color: var(--teal-ink);

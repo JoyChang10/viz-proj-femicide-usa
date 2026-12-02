@@ -781,7 +781,7 @@ function FacetFilter({
   }
 
   return (
-    <details className="dc-filter">
+    <details className="dc-filter" data-filtered={selected.length !== groups.length}>
       <summary><span className="dc-filter-title">{title}</span><span className="dc-filter-summary">{summary}</span></summary>
       <div className="dc-filter-options">
         <button type="button" className="dc-filter-all" onClick={() => onChange([...groups])}>Select all</button>
