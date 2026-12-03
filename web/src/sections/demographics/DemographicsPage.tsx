@@ -251,7 +251,7 @@ function CategoryBar({
       style={{
         display: 'block',
         width: '100%',
-        height: comparing ? '12px' : '24px',
+        height: comparing ? '10px' : '20px',
         padding: 0,
         margin: 0,
         backgroundColor: 'var(--teal-wash)',
@@ -283,7 +283,8 @@ function DistributionChart({
   comparisonRows,
   selection,
   onToggle,
-  note
+  note,
+  labelKind
 }: {
   title: string
   periodLabel: string
@@ -295,6 +296,7 @@ function DistributionChart({
   selection: BarSelection
   onToggle: (label: string, source: Source) => void
   note?: string
+  labelKind: 'age' | 'race' | 'relationship'
 }) {
   // Show only chosen categories, but keep all categories in the denominator and scale.
   // This prevents selecting one race from misleadingly making its share 100%.
@@ -320,8 +322,6 @@ function DistributionChart({
     <section className="dc-panel dc-distribution-panel">
       <h3>{title}</h3>
       <p className="dc-subtitle">SHR {periodLabel} · Percent of victims matching the other filters</p>
-      <p className="dc-help">Select a bar to see its recorded victim count.</p>
-
       <div className="dc-bar-list">
         {displayedRows.map(row => {
           const other = comparisonByLabel.get(row.label)
@@ -329,29 +329,23 @@ function DistributionChart({
             selection?.label === row.label && selection.source === source
 
           return (
-            <div
-              key={row.label}
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'minmax(76px, 41%) minmax(0, 1fr) 61px',
-                gap: '7px',
-                alignItems: 'center',
-                marginBottom: '7px'
-              }}
-            >
-              <span style={{
+            <div key={row.label} className={`dc-bar-row dc-bar-row-${labelKind}`}>
+              <span className="dc-bar-label" style={{
                 fontSize: '12px',
-                overflowWrap: 'anywhere',
-                lineHeight: 1.15,
+                lineHeight: 1.2,
                 color: row.label === 'Unknown' || row.label === 'Unavailable'
                   ? 'var(--muted-ink)'
                   : 'var(--near-black)'
               }}>
-                {row.label}
+                {labelKind === 'race' && row.label === 'American Indian / Alaska Native'
+                  ? <>American Indian /<br />Alaska Native</>
+                  : labelKind === 'race' && row.label === 'Native Hawaiian / Pacific Islander'
+                    ? <>Native Hawaiian /<br />Pacific Islander</>
+                    : row.label}
               </span>
 
-              {/* The 24px slot contains one bar or two 12px comparison bars. */}
-              <div style={{ height: '24px', display: 'flex', flexDirection: 'column' }}>
+              {/* The 20px slot contains one bar or two 10px comparison bars. */}
+              <div style={{ height: '20px', display: 'flex', flexDirection: 'column' }}>
                 <CategoryBar
                   label={row.label}
                   row={row}
@@ -380,11 +374,11 @@ function DistributionChart({
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'center',
-                height: '24px',
+                height: '20px',
                 fontSize: comparing ? '10px' : '11px',
                 fontWeight: 600,
                 textAlign: 'right',
-                lineHeight: comparing ? '12px' : '24px',
+                lineHeight: comparing ? '10px' : '20px',
                 fontVariantNumeric: 'tabular-nums'
               }}>
                 <span>{row.percent.toFixed(2)}%</span>
@@ -403,9 +397,10 @@ function DistributionChart({
       )}
 
       {note && (
-        <p className="dc-small-note">
-          {note}
-        </p>
+        <details className="dc-panel-details">
+          <summary>About the relationship categories</summary>
+          <p>{note}</p>
+        </details>
       )}
     </section>
   )
@@ -470,7 +465,7 @@ function RateDotPlot({
   }
 
   return (
-    <section className="dc-panel dc-rate-panel">
+    <section className={`dc-panel dc-rate-panel dc-rate-panel-${dimension}`}>
       <h3>{title}</h3>
       <p className="dc-subtitle">
         {periodLabel} · Recorded female homicide victims per 100,000 women per year
@@ -534,12 +529,13 @@ function RateDotPlot({
         })}
       </div>
 
-      <p className="dc-small-note">
-        Rates = recorded victims ÷ summed annual female populations × 100,000.
-        * indicates fewer than 10 victim records. Categories with no matching
-        population denominator cannot be assigned a rate. These are crude,
-        not age-standardized, rates; incomplete SHR reporting may cause underestimation.
-      </p>
+      <p className="dc-rate-key">Rates per 100,000 women per year · * fewer than 10 victim records</p>
+      <details className="dc-panel-details">
+        <summary>How these rates are calculated</summary>
+        <p>Rates = recorded victims ÷ summed annual female population person-years × 100,000.
+          Categories with no matching population denominator cannot be assigned a rate.
+          These are crude, not age-standardized, rates; incomplete SHR reporting may cause underestimation.</p>
+      </details>
     </section>
   )
 }
@@ -598,28 +594,24 @@ function AgeRaceHeatmap({
       <p style={{ color: 'var(--muted-ink)', fontSize: '13px' }}>
         SHR 1990–2024 · Recorded victims per 100,000 women per year
       </p>
-      <p style={{ color: 'var(--muted-ink)', fontSize: '13px' }}>
-        Rates use the selected demographic filters. Darker teal indicates a higher recorded rate. Age groups run down
-        the rows and race groups across the columns. Hover, tap, or focus
-        on a cell for its rate, victim count, and population person-years.
-      </p>
+      <p className="dc-chart-cue">Darker teal means a higher rate · Select a cell for details.</p>
 
       {(visibleAges.length === 0 || visibleRaces.length === 0) && (
         <p className="dc-no-results">No age and race categories with population estimates are selected.</p>
       )}
       <table style={{
         borderCollapse: 'separate', borderSpacing: '3px',
-        width: '100%', tableLayout: 'fixed', marginTop: '16px'
+        width: '100%', tableLayout: 'fixed', marginTop: '9px'
       }}>
         <thead>
           <tr>
             <th scope="col" style={{
               textAlign: 'left', width: '75px',
-              fontSize: '12px', padding: '7px 3px'
+              fontSize: '12px', padding: '5px 3px'
             }}>Age</th>
             {visibleRaces.map(race => (
               <th key={race} scope="col" title={race} style={{
-                fontSize: '12px', padding: '7px 2px',
+                fontSize: '12px', padding: '5px 2px',
                 overflowWrap: 'anywhere'
               }}>
                 {raceShortLabels[race]}
@@ -669,7 +661,7 @@ function AgeRaceHeatmap({
                       backgroundColor: bg,
                       color: 'var(--near-black)',
                       textAlign: 'center', fontSize: '12px',
-                      padding: '8px 1px',
+                      padding: '6px 1px',
                       borderRadius: '3px',
                       cursor: 'help',
                       fontVariantNumeric: 'tabular-nums'
@@ -742,15 +734,14 @@ function AgeRaceHeatmap({
         }} />
         <span>Higher (color saturates at {colorMax.toFixed(2)})</span>
       </div>
-      <p style={{ color: 'var(--muted-ink)', fontSize: '12px', marginTop: '15px' }}>
-        Rates respond to the selected filters. A small corner dot marks a rate based
-        on fewer than 10 recorded victims; interpret it cautiously. An em dash means no rate could be
-        calculated. AI/AN = American Indian
-        / Alaska Native; Asian/PI = Asian / Pacific Islander. The color
-        scale saturates at the 90th percentile of rates from cells with at
-        least 10 victims; numerical values are not capped. Rates are not
-        adjusted for SHR reporting gaps.
-      </p>
+      <p className="dc-rate-key">Small corner dot = fewer than 10 records · — = rate unavailable.</p>
+      <details className="dc-panel-details">
+        <summary>Heatmap scale and limitations</summary>
+        <p>Rates respond to the selected filters. AI/AN means American Indian / Alaska Native;
+          Asian/PI means Asian / Pacific Islander. The color scale saturates at the 90th percentile
+          of rates from cells with at least 10 victims; numerical values are not capped.
+          These rates are not adjusted for SHR reporting gaps.</p>
+      </details>
     </section>
   )
 }
@@ -1126,27 +1117,26 @@ export default function DemographicsPage({
           <p>Showing: <strong>{selectedLabel}</strong></p>
           <button type="button" onClick={resetFilters} disabled={!activeFilters}>Reset demographic filters</button>
         </div>
-        <div className="dc-filter-grid" aria-label="Demographic filters">
+        <div className="dc-filter-grid" aria-label="Demographic filters and comparison">
+          <div className="dc-compare-filter">
+            <label htmlFor="demographic-comparison" className="dc-compare-label">Compare with</label>
+            <select
+              id="demographic-comparison"
+              value={compareTo}
+              onChange={event => setCompareTo(event.target.value)}
+              className="dc-compare-select"
+            >
+              <option value="none">No comparison</option>
+              {!isNational && <option value="us">U.S. pooled (50 states + D.C.)</option>}
+              {comparisonOptions.map(option => (
+                <option key={option.value} value={option.value}>{option.label}</option>
+              ))}
+            </select>
+          </div>
           <FacetFilter title="Age" groups={ageGroups} selected={ageFilter} onChange={setAgeFilter} />
           <FacetFilter title="Race" groups={raceGroups} selected={raceFilter} onChange={setRaceFilter} />
           <FacetFilter title="Relationship" groups={relationshipGroups} selected={relationshipFilter} onChange={setRelationshipFilter} />
         </div>
-        <p className="dc-help">Choose categories to display in each chart. The bars keep their percentage context instead of jumping to 100%. Other selected filters change the population of victims being compared. Dot plots and the matching total apply all filters.</p>
-        <label htmlFor="demographic-comparison" className="dc-compare-label">Compare with</label>
-        <select
-          id="demographic-comparison"
-          value={compareTo}
-          onChange={event => setCompareTo(event.target.value)}
-          className="dc-compare-select"
-        >
-          <option value="none">No comparison</option>
-          {!isNational && <option value="us">U.S. pooled (50 states + D.C.)</option>}
-          {comparisonOptions.map(option => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
 
         {!loading && !error && compareTo !== 'none' && (
           <div className="dc-legend">
@@ -1160,6 +1150,13 @@ export default function DemographicsPage({
             }} />{comparisonName}</span>
           </div>
         )}
+        <details className="dc-info-disclosure dc-filter-help">
+          <summary>How the filters and comparisons work</summary>
+          <p>Choose which age, race, and relationship categories to display. A bar keeps its
+            percentage of the wider group rather than becoming 100% when you select it.
+            The other filters change the victims included in each calculation;
+            the matching total and rate charts apply all three filters.</p>
+        </details>
       </div>
 
       {loading && <p>Loading demographic data...</p>}
@@ -1181,24 +1178,33 @@ export default function DemographicsPage({
             <p className="dc-no-results">No matching records for this geography and filter combination. Try selecting more groups or reset the filters.</p>
           ) : (
             <>
-              <p className="dc-unfiltered-note">
-                <strong>Reading these pairs:</strong> Bar-chart percentages use <strong>{periodLabel} </strong> 
-                and show only the categories chosen in each filter. Percentages are calculated before applying
-                that chart's own category filter, but after applying the other filters, so displayed bars may add to
-                less than 100%. The matching total and population-adjusted rates apply all three filters. Age rates use <strong>{ageRatePeriod}</strong>
-                {raceNarrowed ? ' because a race filter requires 1990+ population data' : ''};
-                race rates and the age × race heatmap use <strong>1990–2024</strong>.
-                Rate denominators are matching female population person-years, not the filtered victim total.
-                {partialAsianSelection && <><br/>SEER combines Asian and Pacific Islander populations, so rates requiring only one of these groups are marked unavailable.</>}
-                {ageFilter.length !== ageGroups.length && ageFilter.includes('Unknown') &&
-                  <> Unknown ages cannot contribute to rates with selected age bands.</>}
-                {raceNarrowed && raceFilter.includes('Unknown') &&
-                  <> Unknown races cannot contribute to race-filtered population rates.</>}
+              <p className="dc-method-summary">
+                <strong>Time periods:</strong> distribution bars {periodLabel}; age rates {ageRatePeriod};
+                race rates and heatmap 1990–2024. Select any bar for its victim count.
               </p>
+              <details className="dc-info-disclosure dc-method-details">
+                <summary>How to interpret the charts and rates</summary>
+                <p>Bar-chart percentages use {periodLabel} and show only the categories chosen in each filter.
+                  Percentages are calculated before applying that chart's own category filter but after the other
+                  filters, so visible bars may sum to less than 100%. The matching total and recorded rates
+                  apply all three filters.</p>
+                <p>Age rates use {ageRatePeriod}{raceNarrowed
+                  ? ' because race-specific population denominators begin in 1990' : ''}.
+                  Race rates and the age × race heatmap use 1990–2024. Rates divide recorded victims
+                  by matching female population person-years, not by the filtered victim total.</p>
+                {partialAsianSelection && <p>SEER combines Asian and Pacific Islander populations;
+                  rates requiring just one of those groups are marked unavailable.</p>}
+                {ageFilter.length !== ageGroups.length && ageFilter.includes('Unknown') &&
+                  <p>Unknown ages cannot contribute to rates for selected age bands.</p>}
+                {raceNarrowed && raceFilter.includes('Unknown') &&
+                  <p>Unknown races cannot contribute to race-filtered population rates.</p>}
+              </details>
               <div className="dc-analyses-grid">
-                <div className="dc-topic-row">
+                <div className="dc-main-chart-stack">
+                  <div className="dc-topic-row">
               <DistributionChart
                 title="Victim age"
+                labelKind="age"
                 periodLabel={periodLabel}
                 selectedState={selectedLabel}
                 selectedRows={ageData}
@@ -1234,6 +1240,7 @@ export default function DemographicsPage({
                 <div className="dc-topic-row">
               <DistributionChart
                 title="Victim race"
+                labelKind="race"
                 periodLabel={periodLabel}
                 selectedState={selectedLabel}
                 selectedRows={raceData}
@@ -1266,9 +1273,10 @@ export default function DemographicsPage({
 
                 )}
                 </div>
-                <div className="dc-topic-row">
+                  <div className="dc-topic-row dc-topic-row-relationship">
               <DistributionChart
                 title="Victim–offender relationship"
+                labelKind="relationship"
                 periodLabel={periodLabel}
                 selectedState={selectedLabel}
                 selectedRows={relationshipData}
@@ -1286,6 +1294,9 @@ export default function DemographicsPage({
                   'different broad known relationship groups were recorded.'
                 }
               />
+                  </div>
+                </div>
+                <div className="dc-heatmap-column">
                   {ratesLoading || ratesError ? (
                     <section className="dc-panel dc-heatmap-panel">
                       <h3>Age × Race Heatmap</h3>
@@ -1309,7 +1320,9 @@ export default function DemographicsPage({
 
       <PaulamiComparisons selectedState={selectedState} />
 
-      <p className="dc-footnote">
+      <details className="dc-info-disclosure dc-final-methods">
+        <summary>Additional data definitions and limitations</summary>
+        <p>
         Bar charts display only chosen categories. Their percentages use all categories of the chart's
         own dimension in the denominator, but respect the other two filters and the time period.
         Thus choosing one race preserves its share of the wider context; the age and relationship
@@ -1320,7 +1333,8 @@ export default function DemographicsPage({
         state), rather than averaging state percentages. Bar percentages are not population-adjusted
         homicide rates. SHR reporting completeness varies by state and year; included cases
         are a proxy for femicide, not verified gender-motivated killings.
-      </p>
+        </p>
+      </details>
     </div>
   )
 }
