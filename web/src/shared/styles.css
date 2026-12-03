@@ -49,5 +49,3 @@ footer { margin-top: 18px; padding: 13px 0 18px; border-top: 1px solid var(--rul
   .site-intro { font-size: 13px; }
   h1 { font-size: 26px; }
 }
-.site-collage { display: block; width: 100%; height: auto; max-height: 260px; object-fit: cover; margin-bottom: 10px; }
-.site-collage-credit { font-size: 11px; color: var(--muted-ink); margin: -6px 0 10px; }

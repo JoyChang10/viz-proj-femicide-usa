@@ -3,7 +3,8 @@ import { DemographicsSection } from './sections/demographics/DemographicsSection
 import { MapSection } from './sections/map/MapSection'
 import { SocioeconomicSection } from './sections/socioeconomic/SocioeconomicSection'
 import { FBI_COUNT_SOURCE } from './shared/geography'
-import { JaneDoeSection } from './sections/janedoe/JaneDoeSection'
+import JaneDoeSection from './sections/jane-doe/JaneDoeSection'
+import PhotoBannerSection from './sections/photo-banner/PhotoBannerSection'
 
 function updateStateUrl(fips?: string) {
   const url = new URL(window.location.href)
@@ -32,9 +33,7 @@ export default function App() {
       renderTrends={state => <SocioeconomicSection state={state} />}
       renderLayout={content => <>
         <header className="site-header">
-          <img className="site-collage" src="/images/collage.webp"
-            alt="A collage of photos of women and girls killed by men in the United States, documented by Women Count USA" />
-          <p className="site-collage-credit">Photos courtesy of <a href="https://womencountusa.org/" target="_blank" rel="noreferrer">Women Count USA</a>, used with permission.</p>
+          <PhotoBannerSection />
           <h1>Femicide in the U.S.</h1>
           <p className="site-intro">Exploring femicide in the United States through national homicide records and individually documented cases spanning the 1950s to 2026.</p>
         </header>
