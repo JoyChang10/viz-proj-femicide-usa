@@ -1,8 +1,8 @@
 /* Scoped to the integrated demographics section; inherits Joy's theme tokens. */
 .demographics-content .dc-toolbar {
-  max-width: 1280px;
-  margin: 12px 0 10px;
-  padding: 12px;
+  max-width: 1600px;
+  margin: 10px 0 8px;
+  padding: 10px 12px;
   border: 1px solid var(--rule);
   background: var(--paper);
   border-radius: 5px;
@@ -19,7 +19,7 @@
 .demographics-content .dc-toolbar-top button { padding: 5px 9px; font-size: 12px; }
 .demographics-content .dc-filter-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 9px;
 }
 .demographics-content .dc-filter {
@@ -145,30 +145,41 @@
 .demographics-content .dc-total-count { font-size: 13px; margin: 7px 0; }
 .demographics-content .dc-panel {
   min-width: 0;
-  padding: 13px 14px;
+  padding: 10px 12px;
   border: 1px solid var(--rule);
   border-radius: 5px;
   background: var(--paper);
 }
-.demographics-content .dc-panel h3 { margin: 0 0 7px; font-size: 15px; line-height: 1.25; }
+.demographics-content .dc-panel h3 { margin: 0 0 5px; font-size: 15px; line-height: 1.25; }
 .demographics-content .dc-subtitle { font-size: 11px; color: var(--muted-ink); }
-.demographics-content .dc-bar-list { margin-top: 11px; }
-.demographics-content .dc-selected-count { font-size: 12px; margin: 10px 0 0; }
-.demographics-content .dc-small-note { font-size: 11px; line-height: 1.4; color: var(--muted-ink); margin: 13px 0 0; }
-/* Age bars beside age rates; race bars beside race rates; relationship beside heatmap. */
-.demographics-content .dc-analyses-grid { display: grid; gap: 12px; max-width: 1450px; }
+.demographics-content .dc-bar-list { margin-top: 7px; }
+.demographics-content .dc-selected-count { font-size: 12px; margin: 7px 0 0; }
+.demographics-content .dc-small-note { font-size: 11px; line-height: 1.4; color: var(--muted-ink); margin: 9px 0 0; }
+/* Desktop: two paired-chart columns on the left and a dedicated heatmap on the right. */
+.demographics-content .dc-analyses-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(330px, 1fr);
+  align-items: start;
+  gap: 10px;
+  max-width: 1600px;
+}
+.demographics-content .dc-main-chart-stack { display: grid; gap: 10px; min-width: 0; }
 .demographics-content .dc-topic-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  gap: 12px;
+  gap: 10px;
+  min-width: 0;
 }
-.demographics-content .dc-rate-heading { margin: 19px 0 6px; font-size: 17px; }
+.demographics-content .dc-topic-row-relationship { grid-template-columns: minmax(0, 1fr); }
+.demographics-content .dc-heatmap-column { min-width: 0; }
+.demographics-content .dc-heatmap-column .dc-panel { width: 100%; }
+.demographics-content .dc-rate-heading { margin: 14px 0 5px; font-size: 17px; }
 .demographics-content .dc-unfiltered-note {
   max-width: 1000px;
   border-left: 3px solid var(--teal-border);
   padding-left: 10px;
-  margin: 3px 0 12px;
+  margin: 3px 0 9px;
   font-size: 12px;
   color: var(--muted-ink);
 }
@@ -216,21 +227,273 @@
 .demographics-content .dc-dot-no-rate { position: absolute; left: 50%; top: 3px; font-size: 11px; color: var(--muted-ink); }
 .demographics-content .dc-footnote {
   max-width: 1000px;
-  margin: 16px 0 0;
+  margin: 11px 0 0;
   color: var(--muted-ink);
   font-size: 12px;
   line-height: 1.45;
 }
 .demographics-content .dc-no-results { font-size: 13px; margin: 14px 0; }
+/* Keep the right-hand heatmap visible on typical desktop/laptop widths.
+   Only stack the heatmap under the bars when there truly isn't enough room. */
+@media (max-width: 980px) {
+  .demographics-content .dc-analyses-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 1120px;
+  }
+}
+/* Narrower left-hand panels need a proportional race-label column.
+   The previous fixed 195px label left almost no room for the bar. */
+@media (min-width: 981px) and (max-width: 1470px) {
+  .demographics-content .dc-bar-row-race {
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr) 56px;
+  }
+}
 @media (max-width: 980px) {
   .demographics-content .dc-topic-row { grid-template-columns: minmax(0, 1fr); }
+  .demographics-content .dc-filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
-  .demographics-content .dc-filter-grid { grid-template-columns: minmax(0, 1fr); }
   .demographics-content .dc-toolbar { padding: 10px; }
   .demographics-content .dc-panel { padding: 11px; }
   .demographics-content .dc-filter-options {
     position: relative; left: 0; right: auto; width: 100%; max-height: 280px;
     box-shadow: none; border: 0; border-top: 1px solid var(--rule); border-radius: 0;
+  }
+}
+
+/* Compact/readable layout v2: meaningful bar-label widths and progressive disclosure. */
+.demographics-content .dc-bar-row {
+  display: grid;
+  grid-template-columns: minmax(0, 98px) minmax(0, 1fr) 61px;
+  gap: 7px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.demographics-content .dc-bar-row-race {
+  grid-template-columns: minmax(0, 195px) minmax(0, 1fr) 61px;
+}
+.demographics-content .dc-bar-row-relationship {
+  grid-template-columns: minmax(0, 145px) minmax(0, 1fr) 61px;
+}
+.demographics-content .dc-chart-cue,
+.demographics-content .dc-rate-key,
+.demographics-content .dc-method-summary {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted-ink);
+  margin: 6px 0 8px;
+}
+.demographics-content .dc-method-summary { margin-top: 7px; }
+.demographics-content .dc-info-disclosure,
+.demographics-content .dc-panel-details {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted-ink);
+}
+.demographics-content .dc-info-disclosure summary,
+.demographics-content .dc-panel-details summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--teal-ink);
+  padding: 5px 0;
+}
+.demographics-content .dc-info-disclosure[open],
+.demographics-content .dc-panel-details[open] { margin-bottom: 8px; }
+.demographics-content .dc-info-disclosure p,
+.demographics-content .dc-panel-details p { margin: 5px 0 8px; max-width: 90ch; }
+.demographics-content .dc-filter-help { margin-top: 5px; }
+.demographics-content .dc-panel-details { margin-top: 7px; }
+.demographics-content .dc-final-methods { margin-top: 13px; }
+@media (max-width: 620px) {
+  .demographics-content .dc-bar-row-race { grid-template-columns: minmax(0, 40%) minmax(0, 1fr) 54px; }
+  .demographics-content .dc-bar-row-relationship { grid-template-columns: minmax(0, 35%) minmax(0, 1fr) 54px; }
+  .demographics-content .dc-bar-row-age { grid-template-columns: minmax(0, 76px) minmax(0, 1fr) 54px; }
+}
+
+/* Three-column layout v3: single toolbar row, readable explanations. */
+.demographics-content .dc-compare-filter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 37px;
+  min-width: 0;
+  padding: 0 8px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--paper);
+}
+.demographics-content .dc-compare-filter:focus-within { outline: 2px solid var(--teal); outline-offset: 2px; }
+.demographics-content .dc-compare-filter .dc-compare-label {
+  display: inline;
+  flex: 0 0 auto;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.demographics-content .dc-compare-filter .dc-compare-select {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  border: 0;
+  outline: 0;
+  padding: 7px 25px 7px 4px;
+  font-size: 13px;
+  text-align: right;
+  text-align-last: right;
+  background-color: transparent;
+  background-position: right 8px center, right 3px center;
+}
+/* Expand help text to the available panel width; it used to stop at 90ch. */
+.demographics-content .dc-info-disclosure,
+.demographics-content .dc-panel-details { min-width: 0; width: 100%; }
+.demographics-content .dc-info-disclosure p,
+.demographics-content .dc-panel-details p {
+  max-width: none;
+  width: auto;
+  overflow-wrap: break-word;
+  line-height: 1.5;
+}
+@media (max-width: 590px) {
+  .demographics-content .dc-filter-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* V5: one coherent grid: age | age rates | heatmap, then
+   race | race rates | victim-offender relationship.  This uses
+   existing React panels unchanged (display:contents unwraps the
+   structural divs for CSS grid placement). */
+.demographics-content .dc-analyses-grid {
+  display: grid;
+  grid-template-areas:
+    "age-bars age-rates heatmap"
+    "race-bars race-rates relationship";
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  align-items: stretch;
+  column-gap: 10px;
+  row-gap: 10px;
+  max-width: 1600px;
+}
+.demographics-content .dc-main-chart-stack,
+.demographics-content .dc-main-chart-stack > .dc-topic-row {
+  display: contents;
+}
+.demographics-content .dc-main-chart-stack > .dc-topic-row:nth-child(1) > .dc-distribution-panel {
+  grid-area: age-bars;
+  align-self: start;
+}
+.demographics-content .dc-main-chart-stack > .dc-topic-row:nth-child(1) > .dc-rate-panel {
+  grid-area: age-rates;
+  align-self: stretch;
+}
+.demographics-content .dc-main-chart-stack > .dc-topic-row:nth-child(2) > .dc-distribution-panel {
+  grid-area: race-bars;
+  align-self: start;
+}
+.demographics-content .dc-main-chart-stack > .dc-topic-row:nth-child(2) > .dc-rate-panel {
+  grid-area: race-rates;
+  align-self: start;
+}
+.demographics-content .dc-main-chart-stack > .dc-topic-row:nth-child(3) > .dc-distribution-panel {
+  grid-area: relationship;
+  align-self: start;
+}
+.demographics-content .dc-heatmap-column {
+  grid-area: heatmap;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+.demographics-content .dc-heatmap-column > .dc-panel {
+  flex: 1 1 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+/* The heatmap and the age-rate plot fill the same top-row height.
+   Comparison dots may increase that row's height dynamically. */
+.demographics-content .dc-bar-row-race {
+  grid-template-columns: minmax(0, 148px) minmax(0, 1fr) 57px;
+}
+.demographics-content .dc-bar-label {
+  white-space: normal;
+  overflow-wrap: normal;
+  min-width: 0;
+}
+/* The heatmap must remain legible at laptop widths.  On medium screens,
+   use two paired-chart columns, then the heatmap beside relationships. */
+@media (max-width: 1230px) {
+  .demographics-content .dc-analyses-grid {
+    grid-template-areas:
+      "age-bars age-rates"
+      "race-bars race-rates"
+      "relationship heatmap";
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .demographics-content .dc-bar-row-race {
+    grid-template-columns: minmax(0, 175px) minmax(0, 1fr) 57px;
+  }
+}
+/* Smaller screens: one readable column; no tiny cells or clipped labels. */
+@media (max-width: 760px) {
+  .demographics-content .dc-analyses-grid {
+    grid-template-areas:
+      "age-bars"
+      "age-rates"
+      "race-bars"
+      "race-rates"
+      "relationship"
+      "heatmap";
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .demographics-content .dc-heatmap-column { display: block; }
+  .demographics-content .dc-bar-row-race {
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr) 54px;
+  }
+}
+
+
+/* V6: narrow label gutters so bars and rate dots sit closer to their labels.
+   Preserve extra room for long race names and the existing state comparisons. */
+.demographics-content .dc-bar-row-age {
+  grid-template-columns: minmax(0, 74px) minmax(0, 1fr) 57px;
+}
+.demographics-content .dc-bar-row-race {
+  grid-template-columns: minmax(0, 132px) minmax(0, 1fr) 57px;
+}
+.demographics-content .dc-bar-row-relationship {
+  grid-template-columns: minmax(0, 124px) minmax(0, 1fr) 57px;
+}
+.demographics-content .dc-rate-panel-age .dc-dot-axis,
+.demographics-content .dc-rate-panel-age .dc-dot-row {
+  grid-template-columns: minmax(0, 75px) minmax(0, 1fr);
+  gap: 7px;
+}
+.demographics-content .dc-rate-panel-race .dc-dot-axis,
+.demographics-content .dc-rate-panel-race .dc-dot-row {
+  grid-template-columns: minmax(0, 144px) minmax(0, 1fr);
+  gap: 7px;
+}
+/* For the two-column fallback, give race labels more room. */
+@media (min-width: 761px) and (max-width: 1230px) {
+  .demographics-content .dc-bar-row-race {
+    grid-template-columns: minmax(0, 165px) minmax(0, 1fr) 57px;
+  }
+  .demographics-content .dc-rate-panel-race .dc-dot-axis,
+  .demographics-content .dc-rate-panel-race .dc-dot-row {
+    grid-template-columns: minmax(0, 155px) minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .demographics-content .dc-bar-row-race {
+    grid-template-columns: minmax(0, 41%) minmax(0, 1fr) 54px;
+  }
+  .demographics-content .dc-bar-row-relationship {
+    grid-template-columns: minmax(0, 36%) minmax(0, 1fr) 54px;
+  }
+  .demographics-content .dc-rate-panel-race .dc-dot-axis,
+  .demographics-content .dc-rate-panel-race .dc-dot-row {
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
   }
 }
