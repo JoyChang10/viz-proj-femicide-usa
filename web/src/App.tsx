@@ -3,7 +3,6 @@ import { DemographicsSection } from './sections/demographics/DemographicsSection
 import { MapSection } from './sections/map/MapSection'
 import { SocioeconomicSection } from './sections/socioeconomic/SocioeconomicSection'
 import { FBI_COUNT_SOURCE } from './shared/geography'
-import JaneDoeSection from './sections/jane-doe/JaneDoeSection'
 import PhotoBannerSection from './sections/photo-banner/PhotoBannerSection'
 import OffenderSexCoverage from './sections/demographics/OffenderSexCoverage'
 
@@ -49,9 +48,7 @@ export default function App() {
   <OffenderSexCoverage />
           <DemographicsSection state={state} onStateChange={selectDemographicsState} embedded />
 
-  <div className="jane-doe-footer">
-    <JaneDoeSection />
-  </div>
+  
 </main>
       </>}
     />

@@ -4,6 +4,7 @@ import './demographics-navigation.css'
 import ChartInfo from './ChartInfo'
 import PaulamiComparisons from './PaulamiComparisons'
 import NationalTrendSection from '../national-trend/NationalTrendSection'
+import JaneDoeSection from '../jane-doe/JaneDoeSection'
 
 type DemographicRow = {
   state: string
@@ -39,14 +40,15 @@ type RateRecord = {
 
 type RateDimension = 'age' | 'race'
 
-type DemographicsTab = 'race' | 'age' | 'ageRace' | 'relationships' | 'methods' | 'nationalTrend'
+type DemographicsTab = 'race' | 'age' | 'ageRace' | 'relationships' | 'methods' | 'nationalTrend' | 'janeDoe'
 const TABS: { id: DemographicsTab; label: string }[] = [
   { id: 'race', label: 'Victim Race' },
   { id: 'age', label: 'Victim Age' },
   { id: 'ageRace', label: 'Compare Age & Race' },
   { id: 'relationships', label: 'Victim–Offender Relationships' },
   { id: 'methods', label: 'Methods of Killing' },
-  { id: 'nationalTrend', label: 'National Trends' }
+  { id: 'nationalTrend', label: 'National Trends' },
+  { id: 'janeDoe', label: 'The Women We Can’t Count' }
 ]
 
 // Short, independent narratives: visitors can follow the suggested order or open any tab.
@@ -107,7 +109,15 @@ const TOPIC_STORIES: Record<DemographicsTab, TopicStory> = {
     intro: 'Looking at annual homicide rates gives us a longer historical view. This chart tracks recorded female victims with at least one male offender per 100,000 women, across the United States from 1976 through 2024. It shows a national series, not the currently selected state.',
     notice: 'Look for changes in the rate over several years, rather than focusing on individual peaks. The event markers provide historical context, but do not establish what caused those changes.',
     explore: 'Hover over a year to compare its count and rate, then expand the event descriptions. How do patterns differ before and after the marked years?',
-    transition: 'Even a long national series depends on recorded cases. The separate “The Women We Can’t Count” section asks what happens when victims are unidentified or missing from the records.',
+    transition: 'Even a long national series depends on what was recorded. What happens when a woman cannot be identified?',
+    next: 'janeDoe'
+  },
+  janeDoe: {
+    headline: 'Who might be missing from the counts?',
+    intro: 'When a woman cannot be identified, connecting her death to other records is difficult. These two sources provide different views of unidentified women, rather than an estimate of unrecorded femicides.',
+    notice: 'The NamUs figures include unidentified women regardless of cause of death, while the Women Count USA figures refer to documented Jane Does killed by men. These are not matched case-by-case records.',
+    explore: 'Hover over each decade and compare the figures. What additional information would be needed to determine which deaths involved homicide, or to link individual cases across sources?',
+    transition: 'Numbers can reveal patterns, but they cannot represent every life or resolve gaps in reporting and identification. You can return to any earlier exploration.',
     next: null
   }
 }
@@ -1204,6 +1214,7 @@ export default function DemographicsPage({
     }
   }, [selectedState, compareTo])
 
+  const isDemographicTopic = activeTab !== 'nationalTrend' && activeTab !== 'janeDoe'
   const story = TOPIC_STORIES[activeTab]
   const nextTopic = story.next ? TABS.find(tab => tab.id === story.next) : null
   const sectionNumber = TABS.findIndex(tab => tab.id === activeTab) + 1
@@ -1265,11 +1276,12 @@ export default function DemographicsPage({
       </nav>
 
       <header className="dc-story-intro">
-        <span className="dc-story-step">EXPLORATION {String(sectionNumber).padStart(2, '0')} OF 06</span>
+        <span className="dc-story-step">EXPLORATION {String(sectionNumber).padStart(2, '0')} OF 07</span>
         <h3 ref={topicHeadingRef} tabIndex={-1}>{story.headline}</h3>
         <p>{story.intro}</p>
       </header>
 
+      {isDemographicTopic && (
       <div className="dc-toolbar dc-toolbar-filters">
         <div className="dc-toolbar-top">
           <p>Showing: <strong>{selectedLabel}</strong></p>
@@ -1286,10 +1298,12 @@ export default function DemographicsPage({
           <p>The intimate-partner and weapons charts currently use pre-aggregated records with their own selection criteria. They follow the selected state, but the age/race/relationship filters and comparison dropdown do not recalculate them. They should be interpreted as distinct summaries rather than directly comparable filtered totals.</p>
         </details>
       </div>
+      )}
 
       {loading && <p role="status">Loading demographic data…</p>}
       {error && <p role="alert">{error}</p>}
       {!loading && !error && <>
+        {isDemographicTopic && <>
         <p className="dc-total-count">
           <strong>{totalVictims.toLocaleString()}</strong> matching female victim records in {selectedLabel} ({periodLabel})
           {activeFilters && <> · {stateData.reduce((sum, row) => sum + row.count, 0).toLocaleString()} before filtering</>}
@@ -1298,6 +1312,7 @@ export default function DemographicsPage({
           <strong>{comparisonVictims.toLocaleString()}</strong> matching female victim records in {comparisonName} ({periodLabel})
         </p>}
         {totalVictims === 0 && <p className="dc-no-results">No matching records for this geography and filter combination. Try resetting the filters.</p>}
+        </>}
         <section className="dc-active-topic" aria-label={TABS.find(tab => tab.id === activeTab)?.label}>
           {activeTab === 'race' && <>
             <div className="dc-topic-row">
@@ -1362,6 +1377,14 @@ export default function DemographicsPage({
                 <strong>National view:</strong> U.S. pooled (50 states + D.C.). This timeline does not change when you select a state, comparison area, or demographic filters.
               </p>
               <NationalTrendSection />
+            </div>
+          )}
+          {activeTab === 'janeDoe' && (
+            <div className="dc-national-trend-panel">
+              <p className="dc-national-trend-scope" role="note">
+                <strong>National comparison:</strong> These NamUs and Women Count USA figures are not filtered by selected state, comparison area, age, race, or relationship. The sources cover different groups and must not be subtracted to estimate missing femicides.
+              </p>
+              <JaneDoeSection />
             </div>
           )}
 

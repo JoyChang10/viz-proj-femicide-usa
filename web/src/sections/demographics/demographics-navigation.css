@@ -162,3 +162,12 @@
   background: var(--paper, #fffefb); color: var(--muted-ink, #555);
   font-size: 13px; line-height: 1.5;
 }
+/* Allow Exploration 07's explanatory text to use the full content width. */
+.demographics-section .dc-national-trend-panel {
+  max-width: none;
+}
+
+.demographics-section .dc-national-trend-panel .jd-text {
+  width: 100%;
+  max-width: none;
+}
