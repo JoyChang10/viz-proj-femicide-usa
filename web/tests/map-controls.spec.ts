@@ -5,7 +5,7 @@ test('main controls search existing profile cities and navigate states', async (
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Femicide in the U.S.')
   await expect(page.locator('.site-intro')).toHaveText('Exploring femicide in the United States through national homicide records and individually documented cases spanning the 1950s to 2026.')
-  await expect(page.getByTestId('shr-count')).toHaveText('131,668')
+  await expect(page.getByTestId('shr-count')).toHaveText('134,556')
   const state = page.getByLabel('Explore a state or territory')
   const city = page.getByLabel('Find victim profiles by city', { exact: true })
   const toolbar = page.getByRole('group', { name: 'Map exploration controls' })
@@ -45,7 +45,7 @@ test('main controls search existing profile cities and navigate states', async (
   await expect(page.locator('#area-title')).toHaveText('Washington')
   await expect(city).toHaveValue('')
   await expect(page.locator('.method-note input,.method-note select')).toHaveCount(0)
-  await expect(page.locator('.site-header')).not.toContainText('131,668')
+  await expect(page.locator('.site-header')).not.toContainText('134,556')
 })
 
 test('city suggestions prioritize county and state results while preserving nationwide search', async ({ page }) => {

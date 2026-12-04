@@ -13,7 +13,7 @@ async function expectStateFits(page: Page) {
     const o = (await outline.boundingBox())!
     const l = (await legend.boundingBox())!
     return o.x >= m.x + 12 && o.y >= m.y + 12 && o.x + o.width <= m.x + m.width - 12
-      && o.y + o.height <= m.y + m.height - 12 && l.y >= m.y && l.y < m.y + 20 && l.x >= m.x && l.x < m.x + 20
+      && o.y + o.height <= m.y + m.height - 12 && l.y >= m.y + m.height && l.x >= m.x && l.x < m.x + 20
   }).toBe(true)
 }
 
@@ -33,7 +33,7 @@ test('state and national counts have a compact label and accessible definition',
   await expect(sources).toContainText('some cases may appear in both')
   await info.hover()
   await expect(definition).toContainText('FBI Supplementary Homicide Reports')
-  await expect(definition).toContainText('female homicide victims with a recorded male offender')
+  await expect(definition).toContainText('female homicide victims with at least one recorded male offender')
   await expect(definition).toContainText('Counts do not account for population size or establish gender motivation.')
   await page.getByLabel('Explore a state or territory').selectOption('48')
   await page.keyboard.press('Tab')

@@ -26,6 +26,32 @@
 .profile-symbol::after { border-width: 4px 2px 0; border-top-color: var(--symbol-fill); }
 .county-count-marker, .case-cluster-marker, .single-city-marker { cursor: pointer; }
 .county-count-marker { position: absolute; }
+.county-count-marker--split { border-radius: 50%; }
+.county-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; width: 100%; height: 100%; }
+.county-half {
+  display: grid; place-items: center; min-width: 0; color: var(--near-black);
+  font: 750 10px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums;
+  border: 1px solid var(--half-border); background: var(--half-fill); white-space: nowrap;
+}
+.county-half--reported {
+  --half-fill: var(--teal); --half-border: var(--county-stroke);
+  border-radius: 100% 0 0 100% / 50% 0 0 50%;
+}
+.county-half--reported.missing-symbol { --half-fill: var(--no-data); border-style: dashed; }
+.county-half--profiles {
+  --half-fill: var(--gold); --half-border: var(--gold-ink);
+  border-radius: 0 100% 100% 0 / 0 50% 50% 0;
+}
+.county-count-marker--split:is(:hover, :active) .county-half--reported:not(.missing-symbol) { --half-fill: var(--teal-marker); }
+.county-count-marker--split:is(:hover, :active) .county-half--profiles { --half-fill: var(--gold-marker-hover); }
+.county-tooltip-note { margin-top: 4px; color: var(--teal-ink); font-weight: 650; }
+.county-legend {
+  flex: none; padding: 5px 10px; border-top: 1px solid var(--rule); background: var(--paper);
+  color: var(--muted-ink); font-size: 11px; line-height: 1.3;
+}
+.county-legend .marker-key { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0; margin: 0; list-style: none; }
+.county-legend-half { width: 8px; height: 14px; flex: none; }
+.county-legend p { margin-top: 4px; }
 .county-count-marker:not(.missing-symbol):hover { --symbol-fill: var(--teal-marker); }
 .case-cluster-marker, .single-city-marker { display: grid; place-items: center; background: transparent; border: 0; }
 .city-map :is(.county-count-marker,.case-cluster-marker,.single-city-marker):focus-visible { outline: 2px solid var(--teal-ink); outline-offset: 3px; }
