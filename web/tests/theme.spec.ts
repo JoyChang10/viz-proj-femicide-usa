@@ -51,7 +51,7 @@ test('theme changes reach map, UI, trends and demographics while preserving char
   await alternate.evaluate(style => { style.parentNode?.removeChild(style) })
   expect(await nationalPaint()).toEqual(original)
 
-  await page.getByLabel('Explore a state or territory').selectOption('48')
+  await page.getByLabel('Explore a state').selectOption('48')
   await expect(page.locator('.trend-state-line').first()).toBeVisible()
   await expect(page.locator('.county-count-marker[data-county-fips="48201"]')).toBeVisible()
   const chartPaint = () => Promise.all([
@@ -59,7 +59,7 @@ test('theme changes reach map, UI, trends and demographics while preserving char
     sample('.trend-us-line', 'stroke'),
     sample('.trend-worse-area', 'background-color'),
     sample('.trend-better-area', 'background-color'),
-    sample('.county-count-marker[data-county-fips="48201"]', 'background-color'),
+    sample('.county-count-marker[data-county-fips="48201"] .county-half--reported', 'background-color'),
   ])
   const trendColors = await chartPaint()
   expect(new Set(trendColors.slice(0, 4)).size).toBe(4)

@@ -37,7 +37,11 @@ SOURCES = {
 }
 
 def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    digest = hashlib.sha256()
+    with path.open('rb') as source:
+        for block in iter(lambda: source.read(1024 * 1024), b''):
+            digest.update(block)
+    return digest.hexdigest()
 
 def write_json(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)

@@ -24,6 +24,7 @@ export function CityMap({ cities, visibleCities, onSelect, selectedCity, resetVe
   const detailed = !!county || !!selectedCity
   const showCountyKey = !!state
   const showProfileKey = detailed && visibleCities.length > 0
+  const showSplitKey = stateOverview && areas.features.some(area => (countyProfiles.get(area.properties.fips)?.count ?? 0) > 0)
   const showMissingKey = showCountyKey && areas.features.some(area => area.properties.count === null)
   const focusArea = state ?? nationalStates.features.find(f => f.properties.state_abb === selectedCity?.label.slice(-2))
   const displayCities = useMemo(() => focusArea?.properties.state_abb === 'AK'
@@ -53,7 +54,14 @@ export function CityMap({ cities, visibleCities, onSelect, selectedCity, resetVe
         stateOverview={stateOverview} areas={displayAreas} cities={displayCities} transition={transition}
         onNational={onNational} onBackToState={onBackToState} onCloseCity={onCloseCity} onCounty={onSelectArea} onCity={onSelect} />
     </MapContainer>}
-    {!overview && (showCountyKey || showProfileKey) && <ul className="floating-map-legend marker-key" aria-label="Map legend">
+    {stateOverview ? <div className="county-legend" role="group" aria-label="Map legend">
+      <ul className="marker-key">
+        <li><span className="geo-symbol county-symbol" aria-hidden="true" />FBI reported victims</li>
+        {showSplitKey && <li><span className="geo-symbol profile-count-symbol" aria-hidden="true" />Available Women Count USA victim profiles</li>}
+        {showMissingKey && <li><span className="geo-symbol county-symbol missing-symbol" aria-hidden="true">—</span>No data</li>}
+      </ul>
+      {showSplitKey && <p>Independently collected datasets may overlap. Neither is a verified subset of the other.</p>}
+    </div> : !overview && (showCountyKey || showProfileKey) && <ul className="floating-map-legend marker-key" aria-label="Map legend">
       {showCountyKey && <li><span className="geo-symbol county-symbol" aria-hidden="true" />Reported victims</li>}
       {showProfileKey && <li><span className="geo-symbol profile-symbol" aria-hidden="true" />Available victim profiles</li>}
       {showMissingKey && <li><span className="geo-symbol county-symbol missing-symbol" aria-hidden="true">—</span>No data</li>}

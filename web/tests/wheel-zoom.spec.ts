@@ -28,7 +28,7 @@ async function viewAt(page: Page, x: number, y: number) {
 
 test('small trackpad-style deltas change zoom gradually and keep the cursor location anchored', async ({ page }) => {
   await page.goto('/')
-  await page.getByLabel('Explore a state or territory').selectOption('48')
+  await page.getByLabel('Explore a state').selectOption('48')
   await selectCounty(page, '48201')
   const box = (await page.locator('.city-map').boundingBox())!
   const x = box.x + box.width * 0.35
@@ -55,7 +55,7 @@ test('small trackpad-style deltas change zoom gradually and keep the cursor loca
 
 test('coarse mouse-wheel pixel and line inputs remain usable; buttons and reset still work', async ({ page }) => {
   await page.goto('/')
-  await page.getByLabel('Explore a state or territory').selectOption('48')
+  await page.getByLabel('Explore a state').selectOption('48')
   await selectCounty(page, '48201')
   const map = page.locator('.city-map')
   const box = (await map.boundingBox())!

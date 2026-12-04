@@ -1,53 +1,45 @@
 # SHR geography preparation
 
-Input: `E:/Downloads/femicide_county_named.csv` (73,590 county-year rows,
-1976–2024, 3,078 county codes). This is the supplied named file; the request
-called it `femicide_by_county_named.csv`. Its keys and all victim-count and
-agency metrics agree with the earlier `femicide_county_year.csv`. Both inputs
-remain unchanged. No raw SHR incidents are processed or classifications
-recalculated.
+The geographic count layer uses the local `shr_demographics_master_v1.csv`
+victim export. The independent national rate choropleth uses its existing
+rate file. The source CSV belongs in the gitignored `cache/` directory.
 
 ## Outputs
 
-- `processed/county_year.csv`: all input rows and metrics, readable county
-  labels, original name field, Census name, boundary vintage, and match status.
-- `processed/state_year.csv`: state-year sums of the six victim metrics.
-- `processed/county_totals.csv` and `processed/state_totals.csv`: all-year sums.
-- `processed/validation_report.json`: schema, input/boundary hashes, metric
-  reconciliation, historical FIPS exceptions, and association limitations.
-- `processed/unmatched_fips.csv`: unmatched county codes (header only when none).
-- `processed/city_county_unassigned.csv`: unresolved representative-city links.
-- `../../web/public/data/shr/index.json`: national metadata, state GeoJSON,
-  primary-metric state totals, and validated city-to-county associations.
-- `../../web/public/data/shr/counties/<state_fips>.geojson`: county display
-  boundaries and primary-metric totals, loaded one state at a time.
+- `processed/county_year.csv` and `processed/state_year.csv` contain observed
+  county-years and state-years. The corresponding total files sum across years.
+  `total_victims` counts homicide source rows used to identify
+  observed coverage. `female_victims_male_offender` is the published count.
+- `processed/unmatched_fips.csv` reports state, year, reason, any supplied
+  county code, and aggregate observed and qualifying counts for records without
+  a mapped county. State files also include `qualifying_without_mapped_county`.
+- `processed/count_comparison.csv` compares the previous and updated national,
+  state, and county totals. A blank denotes no coverage or no comparable change.
+- `processed/validation_report.json` records provenance, deduplication, and
+  reconciliation. `processed/city_county_unassigned.csv` retains the city audit.
+- `../../web/public/data/shr/index.json` and `counties/*.geojson` publish the
+  index, count metadata, and geography. Only count attributes are refreshed.
 
-All FIPS identifiers are strings, including GeoJSON feature IDs. Import CSV
-FIPS columns explicitly as text; a spreadsheet application's automatic number
-conversion can remove leading zeros. No `=TEXT(...)` formulas or numeric FIPS
-substitutions are embedded in these machine-readable files.
+All FIPS identifiers are strings. Import those CSV columns as text to preserve
+leading zeros. A missing geographic total is `null` in the map assets. Zero
+means homicide records were observed with no qualifying victims in that scope.
 
 ## Geography and matching
 
-The dataset's county codes match **2010 Census county geography**, including
-Connecticut's eight former counties, Shannon County (`46113`), Bedford city
-(`51515`), and Valdez-Cordova (`02261`). Use one consistent 2010 county layer
-rather than overlaying retired polygons on their current successors. Guam
-(`66010`) is supplemented from the 2024 official file because it is absent
-from the national 2010 county cartographic file. State boundaries use 2024.
+The counting script reuses the published state and county geometry and city
+associations produced by the legacy geography preparation script. The county
+layer uses 2010 Census boundaries, supplemented with the 2024 Guam boundary.
+States use 2024 boundaries. This keeps historical county codes such as the
+former Connecticut counties, Shannon County, Bedford city, and Valdez-Cordova.
 
-All 3,078 codes match. Eleven do not match the 2024 county file; they are
-explicitly listed in the validation report and retained with their original
-counts. Historical codes used in later source years are flagged, not changed.
-There is no geographic allocation, current-county crosswalk, or assumption that
-2010 boundaries were exact for every source year.
-
-Readable labels use the named source's `county_name`. The 25 blank names are
-filled from the exact-FIPS Census lookup. Numeric names are never interpreted.
-Zero-padded FIPS, state abbreviation/FIPS agreement, duplicate county-year keys,
-nonnegative integer counts, and polygon validity are checked before export.
-Source hashes verify that inputs are unchanged. NAD83 coordinates are
-transformed to WGS84 for GeoJSON with explicit longitude/latitude axis order.
+County matches require the supplied county FIPS and matching state prefix.
+State assignment uses a supplied state FIPS, USPS abbreviation or recognized
+state name, with agreement among available recognized identifiers. The master
+uses “virgin islands” for the U.S. Virgin Islands. Counts with a mapped state
+and no matched county remain in state totals. Territories and unresolved
+states are excluded from the totals and retained in the source and validation
+report. Territory geometry remains available for individual profile navigation. No county is inferred
+from an agency code or assigned to a current successor.
 
 Official cached boundary sources (5m display, 500k association validation):
 
@@ -64,18 +56,25 @@ survey-grade boundaries.
 
 ## Metrics and coverage
 
-Primary metric: `female_victims_male_offender`, labeled **reported female
-homicide victims with a recorded male offender**. The national all-year sum
-is **131,668**. This is not a count of confirmed gender-motivated femicides.
-Unique county-year keys prevent double-counting. All six existing victim
-metrics reconcile between input, county totals, state totals, and national
-totals. No classifications are recomputed.
+The reference is [the published demographic aggregate](../../web/public/data/demographics_state_year_counts_1976_2024.csv).
+The pipeline sums its demographic groups by state and year and stops before
+export if any state-year differs. It reproduces all 2,435 qualifying state-years,
+with matching totals for all 50 states and Washington, D.C.
 
-`agencies_reporting` is preserved at county-year level but not summed into
-unique state or all-year agency counts. Missing county-years are not created
-or imputed as zeros. A missing geographic total is `null`; an observed zero is
-numeric `0`. These are counts of reported data, not population-adjusted risk,
-complete national prevalence, or a comparable reporting panel across years.
+The master stores victim records with offenders bundled in the same row. A
+record qualifies if the victim is recorded as female and the incident has
+at least one recorded male offender. Both spellings of murder and nonnegligent
+manslaughter are accepted. For alignment with the demographic aggregate, each
+qualifying source row contributes one, including repeated incident/victim keys.
+There are 30 qualifying rows beyond the first across 27 repeated keys. No
+additional deduplication or revision selection is applied to either scope.
+The prior map release selected one revision per key and had wider geography.
+
+The new total is **134,509** for 1976–2024, with **134,310** records mapped
+across **3,077** counties and **199** included only at state level. Of the
+857,305 source rows, 567 are outside the geographic scope, including 85
+otherwise qualifying records (10 Guam, 11 U.S. Virgin Islands, and 64 with
+no resolved state). The validation report records these exclusions.
 
 ## Women Count USA association
 
@@ -98,14 +97,15 @@ Do not treat profile totals as an SHR subset or compute coverage percentages.
 
 ## Reproduce
 
-From the repository root, with Python 3.10+ (3.13 used here):
+From the repository root, with Python 3.10+:
 
 ```powershell
 python -m pip install --target .tools/geo -r scripts/requirements-geography.txt
-python scripts/prepare_shr_geography.py --source E:/Downloads/femicide_county_named.csv
+python scripts/prepare_shr_geography_master.py --source data/shr_geography/cache/shr_demographics_master_v1.csv --baseline-ref b811982
 python -m unittest discover -s scripts -p test_*.py
 ```
 
-The source CSV and existing `web/data/gazetteer/US.zip` remain local. This
-preparation is not run in Cloudflare builds. The website uses only the prepared
-static files. No BigQuery access or credentials are required.
+The baseline reference is the previous published map count release. The raw
+CSV stays local, and preparation is not run during Cloudflare builds. The
+legacy `scripts/prepare_shr_geography.py` documents and can recreate that older
+county-year workflow when run with its source and boundary caches.

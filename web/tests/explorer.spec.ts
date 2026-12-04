@@ -40,10 +40,11 @@ test('county bubbles and the national count retain SHR totals', async ({ page })
   const harris = texas.features.find(f => f.properties.fips === '48201')!
   const linked = data.cities.filter(c => geo.cityCounty[c.id] === '48201')
   const profileTotal = linked.reduce((sum, city) => sum + city.caseCount, 0).toLocaleString('en-US')
-  await expect(page.locator('.marker-key')).toContainText('Reported victims')
+  await expect(page.locator('.marker-key')).toContainText('FBI reported victims')
   await expect(page.locator('.choropleth-legend')).toHaveCount(0)
   const marker = page.locator('.county-count-marker[data-county-fips="48201"]')
-  await expect(marker).toHaveText(harris.properties.count!.toLocaleString('en-US'))
+  await expect(marker.locator('.county-half--reported')).toHaveText(harris.properties.count!.toLocaleString('en-US'))
+  await expect(marker.locator('.county-half--profiles')).toHaveText('278')
   const bubbles = await page.locator('.county-count-marker').evaluateAll(nodes =>
     nodes.map(node => {
       const { x, y, width, height } = node.getBoundingClientRect()
@@ -124,6 +125,65 @@ test('county tooltips and the selected summary distinguish FBI counts from profi
   await expect(page.getByTestId('victim-profile')).toBeVisible()
 })
 
+test('split county markers show both counts while keeping a single geographic action', async ({ page }) => {
+  await page.goto('/?state=53')
+  const marker = page.locator('.county-count-marker[data-county-fips="53033"]')
+  const reported = marker.locator('.county-half--reported')
+  const profiles = marker.locator('.county-half--profiles')
+  const king = (JSON.parse(readFileSync('public/data/shr/counties/53.geojson', 'utf8')) as Areas)
+    .features.find(area => area.id === '53033')!
+  const profileTotal = data.cities.filter(city => geo.cityCounty[city.id] === '53033')
+    .reduce((sum, city) => sum + city.caseCount, 0)
+  await expect(reported).toHaveText(king.properties.count!.toLocaleString('en-US'))
+  await expect(profiles).toHaveText(profileTotal.toLocaleString('en-US'))
+  const [left, right] = await Promise.all([reported.boundingBox(), profiles.boundingBox()])
+  expect([left!.width, left!.height]).toEqual([right!.width, right!.height])
+  expect(right!.x - (left!.x + left!.width)).toBe(0)
+  expect((await marker.boundingBox())!.width).toBe(32)
+  const tooltip = page.locator('.leaflet-tooltip')
+  for (const half of [reported, profiles]) {
+    await half.hover()
+    await expect(tooltip).toContainText('King County')
+    await expect(tooltip).toContainText('Click to explore this county.')
+    await expect(tooltip.locator('.profile-count-symbol')).toHaveCount(1)
+    const tip = (await tooltip.boundingBox())!
+    const bubble = (await marker.boundingBox())!
+    expect(tip.y + tip.height).toBeLessThan(bubble.y)
+  }
+  const legend = page.getByRole('group', { name: 'Map legend' })
+  await expect(legend).toContainText('Available Women Count USA victim profiles')
+  await expect(legend).toContainText('Neither is a verified subset of the other.')
+  const bounds = (await page.locator('.city-map').boundingBox())!
+  expect((await legend.boundingBox())!.y).toBeGreaterThanOrEqual(bounds.y + bounds.height - 1)
+  const plain = page.locator('.county-count-marker.county-symbol:not(.missing-symbol)').first()
+  await expect(plain).toBeVisible()
+  const plainFips = await plain.getAttribute('data-county-fips')
+  expect(Object.values(geo.cityCounty)).not.toContain(plainFips)
+  await expect(plain.locator('.county-half')).toHaveCount(0)
+  await profiles.click()
+  await expect(page.locator('#area-title')).toHaveText('King County')
+  await expect(page.locator('.county-count-marker--split')).toHaveCount(0)
+  await expect(page.locator('.single-city-marker,.case-cluster-marker').first()).toBeVisible()
+})
+
+test('county tooltips move below top-edge markers and stay inside the map', async ({ page }) => {
+  await page.goto('/?state=48')
+  const map = page.locator('.city-map')
+  const markers = map.locator('.county-count-marker')
+  await expect(markers.first()).toBeVisible()
+  const topFips = await markers.evaluateAll(elements =>
+    elements.reduce((top, element) => element.getBoundingClientRect().top < top.getBoundingClientRect().top
+      ? element : top).getAttribute('data-county-fips'))
+  const marker = map.locator(`[data-county-fips="${topFips}"]`)
+  await marker.hover()
+  const tooltip = map.locator('.county-marker-tooltip')
+  await expect(tooltip).toBeVisible()
+  const [tip, bubble, bounds] = await Promise.all([tooltip.boundingBox(), marker.boundingBox(), map.boundingBox()])
+  expect(tip!.y).toBeGreaterThan(bubble!.y + bubble!.height)
+  expect(tip!.x).toBeGreaterThanOrEqual(bounds!.x)
+  expect(tip!.x + tip!.width).toBeLessThanOrEqual(bounds!.x + bounds!.width)
+})
+
 test('panning and zooming preserve the selected summary until a nearby county is chosen', async ({ page }) => {
   await page.goto('/?state=48')
   await selectCounty(page, '48201')
@@ -133,7 +193,7 @@ test('panning and zooming preserve the selected summary until a nearby county is
   const count = page.getByTestId('shr-count')
   const profiles = page.getByTestId('profile-count')
   await expect(county).toHaveText('Harris County')
-  await expect(count).toHaveText('2,946')
+  await expect(count).toHaveText('2,990')
   await expect(profiles).toHaveText('278')
   const pane = map.locator('.leaflet-map-pane')
   const initialPosition = await pane.getAttribute('style')
@@ -144,15 +204,15 @@ test('panning and zooming preserve the selected summary until a nearby county is
   await expect(pane).not.toHaveAttribute('style', initialPosition ?? '')
   await page.getByRole('button', { name: 'Zoom in', exact: true }).click()
   await expect(county).toHaveText('Harris County')
-  await expect(count).toHaveText('2,946')
+  await expect(count).toHaveText('2,990')
   await expect(profiles).toHaveText('278')
   await page.getByRole('button', { name: 'Zoom out', exact: true }).click()
   await expect(county).toHaveText('Harris County')
-  await expect(count).toHaveText('2,946')
+  await expect(count).toHaveText('2,990')
   await expect(profiles).toHaveText('278')
   await page.locator('.county-count-marker[data-county-fips="48157"]').click()
   await expect(county).toHaveText('Fort Bend County')
-  await expect(count).toHaveText('154')
+  await expect(count).toHaveText('156')
   await expect(profiles).toHaveText('17')
   await expect(page.locator('path[data-area-fips="48157"]')).toHaveAttribute('stroke', 'var(--selected-gold)')
   const displayedPinIds = await page.locator('.single-city-marker [data-city-id]').evaluateAll(nodes =>
@@ -177,7 +237,7 @@ test('city search restores the linked county after delayed boundaries without mo
   const before = await marker.boundingBox()
   release()
   await expect(page.locator('#area-title')).toHaveText('Harris County')
-  await expect(page.getByTestId('shr-count')).toHaveText('2,946')
+  await expect(page.getByTestId('shr-count')).toHaveText('2,990')
   await expect(page.getByTestId('profile-count')).toHaveText('278')
   await expect.poll(() => marker.boundingBox()).toEqual(before)
   await expect(page.locator('.victim-dot')).toHaveCount(houston.caseCount)
@@ -194,7 +254,7 @@ test('missing and zero county counts remain distinct without quantitative fills'
   expect(missing).toBeDefined();expect(zero).toBeDefined()
   for(const [area,count,label] of [[missing!,'missing','No reported data'],[zero!,'0','0']] as const){
     await page.goto('/')
-    await page.getByLabel('Explore a state or territory').selectOption(area.state)
+    await page.getByLabel('Explore a state').selectOption(area.state)
     await selectCounty(page, area.fips)
     const boundary = page.locator(`[data-area-fips="${area.fips}"]`)
     await expect(boundary).toHaveAttribute('fill','var(--gold)')
@@ -216,16 +276,16 @@ test('county loading errors retry and late responses cannot replace another stat
   let fail=true
   await page.route('**/shr/counties/48.geojson',r=>fail?r.fulfill({status:503}):r.continue())
   await page.goto('/')
-  await page.getByLabel('Explore a state or territory').selectOption('48')
+  await page.getByLabel('Explore a state').selectOption('48')
   await expect(page.getByRole('alert')).toContainText('503')
   fail=false
   await page.getByRole('button',{name:'Retry counties'}).click()
   await expect(page.locator('path[data-level=county]').first()).toBeVisible()
   await page.getByRole('button',{name:'Reset Map'}).click()
   await page.route('**/shr/counties/06.geojson',async r=>{await new Promise(resolve=>setTimeout(resolve,700));await r.continue().catch(()=>{})})
-  await page.getByLabel('Explore a state or territory').selectOption('06')
+  await page.getByLabel('Explore a state').selectOption('06')
   await page.getByRole('button',{name:'All States',exact:true}).click()
-  await page.getByLabel('Explore a state or territory').selectOption('53')
+  await page.getByLabel('Explore a state').selectOption('53')
   await expect(page.locator('#area-title')).toHaveText('Washington')
   await expect(page.locator('path[data-level=county]').first()).toHaveAttribute('data-area-fips',/^53/)
 })
@@ -255,10 +315,10 @@ test('missing age and year-only dates retain their source meaning', async ({ pag
   await expect(profile.locator('dt',{hasText:/^year of death$/}).locator('..').locator('dd')).toHaveText(record.date!.slice(0,4))
 })
 
-test('Alaska, Hawaii, historical Connecticut and Guam geography remain reachable', async ({ page }) => {
-  for (const [fips,name] of [['02','Alaska'],['15','Hawaii'],['09','Connecticut'],['66','Guam']]) {
+test('Alaska, Hawaii and historical Connecticut geography remain reachable', async ({ page }) => {
+  for (const [fips,name] of [['02','Alaska'],['15','Hawaii'],['09','Connecticut']]) {
     await page.goto('/')
-    await page.getByLabel('Explore a state or territory').selectOption(fips)
+    await page.getByLabel('Explore a state').selectOption(fips)
     await expect(page.locator('#area-title')).toHaveText(name)
     await expect(page.locator('path[data-level=county]').first()).toBeVisible()
     if(fips==='09') await expect(page.locator('[data-area-fips="09001"]')).toBeVisible()
@@ -282,7 +342,7 @@ test('county city clusters sum only available profiles and the layout remains re
   await page.goto('/')
   await expect(page.locator('path[data-level=state]').first()).toBeVisible()
   await page.screenshot({path:'test-results/shr-national.png'})
-  await page.getByLabel('Explore a state or territory').selectOption('48')
+  await page.getByLabel('Explore a state').selectOption('48')
   await selectCounty(page, '48201')
   const expected=data.cities.filter(c=>geo.cityCounty[c.id]==='48201')
   await expect(page.locator('.single-city-marker,.case-cluster-marker').first()).toBeVisible()
