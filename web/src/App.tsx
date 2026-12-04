@@ -34,7 +34,6 @@ export default function App() {
       renderLayout={content => <>
         <header className="site-header">
           <PhotoBannerSection />
-          <h1>Femicide in the U.S.</h1>
           <p className="site-intro">Exploring femicide in the United States through national homicide records and individually documented cases spanning the 1950s to 2026.</p>
         </header>
         <main>{content}<DemographicsSection state={state} embedded /><JaneDoeSection /></main>
