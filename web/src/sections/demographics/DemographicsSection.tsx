@@ -1,6 +1,5 @@
 import { AnalysisPlaceholder } from '../../shared/components/AnalysisPlaceholder'
 import DemographicsPage from './DemographicsPage'
-import OffenderSexCoverage from './OffenderSexCoverage'
 
 export const DEMOGRAPHICS_TITLE = 'Victim Demographics'
 
@@ -23,17 +22,19 @@ const FIPS_TO_ABBR: Record<string, string> = {
 
 export function DemographicsSection({
   state = null,
-  embedded = false
+  embedded = false,
+  onStateChange
 }: {
   state?: string | null
   embedded?: boolean
+  onStateChange?: (stateFips?: string) => void
 }) {
   if (!embedded) return <AnalysisPlaceholder title={DEMOGRAPHICS_TITLE} state={state} />
 
   const area = state ? (FIPS_TO_ABBR[state] ?? state) : 'US'
+  const abbrToFips = Object.fromEntries(Object.entries(FIPS_TO_ABBR).map(([fips, abbr]) => [abbr, fips]))
   return <section className="demographics-section" aria-labelledby="demographics-title">
     <h2 id="demographics-title">{DEMOGRAPHICS_TITLE}</h2>
-    <OffenderSexCoverage />
-    <DemographicsPage selectedState={area} />
+    <DemographicsPage selectedState={area} onSelectedStateChange={abbr => onStateChange?.(abbr === 'US' ? undefined : abbrToFips[abbr])} />
   </section>
 }

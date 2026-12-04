@@ -1,0 +1,70 @@
+/* Place Paulami's trend next to Leah's Jane Does section. */
+.end-visualizations {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+  border-top: 1px solid var(--rule);
+  margin-top: 20px;
+  padding: 20px 0 24px;
+}
+.end-visualizations > section { min-width: 0; }
+.end-visualizations > .jane-doe-section {
+  margin-top: 0;
+  border-top: 0;
+  padding: 0;
+}
+.end-visualizations .jd-chart { max-width: none; }
+
+.nt-text { font-size: 14px; line-height: 1.55; margin: 6px 0 12px; }
+.nt-legend { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px 14px; font-size: 11.5px; line-height: 1.3; margin: 12px 0 10px; }
+.nt-legend > span, .nt-event-heading { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.nt-legend-line { width: 22px; flex: 0 0 22px; height: 0; border-top: 2px solid #161616; position: relative; }
+.nt-legend-line::after { content: ''; position: absolute; width: 7px; height: 7px; border-radius: 100%; background: #e7b70d; border: 1px solid #161616; left: 8px; top: -5px; }
+.nt-legend-marker { box-sizing: border-box; display: inline-block; width: 22px; flex: 0 0 22px; height: 12px; border-top: 2px dashed #2e7d86; align-self: center; }
+.nt-marker-vawa { border-color: #369ca4; }
+.nt-marker-lautenberg { border-color: #17656e; border-top-style: dashed; }
+.nt-marker-ban { border-color: #292929; }
+.nt-marker-aca { border-color: #6ab6c6; }
+.nt-marker-dobbs { border-color: #7d7d7d; }
+.nt-marker-recession { border: 1px solid #e1b638; background: rgba(231,183,13,.23); }
+.nt-marker-covid { border: 1px solid #a5957b; background: rgba(155,131,89,.25); }
+.nt-plot-wrap { width: 100%; }
+.nt-plot { display: block; width: 100%; height: auto; overflow: visible; }
+.nt-grid { stroke: var(--rule); stroke-width: 1; }
+.nt-axis { stroke: var(--muted-ink); stroke-width: 1; }
+.nt-y-tick { font-size: 14px; text-anchor: end; fill: var(--muted-ink); }
+.nt-x-tick { font-size: 14px; text-anchor: middle; fill: var(--muted-ink); }
+.nt-y-axis-title, .nt-x-axis-title { font-size: 15px; fill: var(--text); text-anchor: middle; }
+.nt-band-recession { fill: #e7b70d; opacity: .20; }
+.nt-band-covid { fill: #9b8359; opacity: .22; }
+.nt-event-line { stroke-width: 1.5; stroke-dasharray: 5 5; opacity: .8; }
+.nt-line-vawa { stroke: #369ca4; }
+.nt-line-lautenberg { stroke: #17656e; }
+.nt-line-ban { stroke: #292929; }
+.nt-line-aca { stroke: #6ab6c6; }
+.nt-line-dobbs { stroke: #7d7d7d; }
+.nt-trend-line { fill: none; stroke: #161616; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.nt-hit-area { fill: transparent; cursor: pointer; }
+.nt-hit-area:focus-visible { fill: rgba(46,125,134,.12); stroke: #2e7d86; stroke-width: 2; outline: none; }
+.nt-point { fill: #e7b70d; stroke: #161616; stroke-width: 1.4; pointer-events: none; }
+.nt-point-selected { stroke-width: 2; }
+.nt-reading { margin: 4px 0 8px; font-size: 13px; line-height: 1.4; }
+.nt-reading-count { color: var(--muted-ink); }
+.nt-event-details { font-size: 12px; margin: 9px 0; color: var(--muted-ink); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 9px 0; }
+.nt-event-details summary { cursor: pointer; color: var(--text); font-weight: 600; }
+.nt-event-details summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.nt-event-explanations { list-style: none; padding: 0; margin: 12px 0 6px; display: grid; gap: 12px; }
+.nt-event-explanations li { display: grid; gap: 3px; line-height: 1.45; }
+.nt-event-heading { color: var(--text); }
+.nt-event-explanations a { color: var(--teal); text-decoration: underline; }
+.nt-disclaimer { line-height: 1.5; font-style: italic; margin: 10px 0 3px; }
+.nt-note { margin-top: 10px; max-width: 100ch; font-size: 11px; line-height: 1.5; color: var(--muted-ink); }
+.nt-error { color: #b0473a; font-size: 13px; }
+.nt-loading { color: var(--muted-ink); font-size: 13px; }
+
+@media (max-width: 980px) {
+  .end-visualizations { grid-template-columns: minmax(0, 1fr); }
+  .end-visualizations > .jane-doe-section { border-top: 1px solid var(--rule); padding-top: 20px; }
+}
+@media (max-width: 530px) { .nt-legend { grid-template-columns: minmax(0,1fr); } }
