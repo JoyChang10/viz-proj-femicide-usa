@@ -12,7 +12,7 @@ export function GeographicStatistics({ name, reported, years, profiles }: {
   years: string
   profiles?: { count: number; cities: number }
 }) {
-  const reportedDefinition = `${FBI_COUNT_SOURCE} (${years}). Counts include reported female homicide victims with a recorded male offender. Reporting coverage varies by place and year. Counts do not account for population size or establish gender motivation.`
+  const reportedDefinition = `${FBI_COUNT_SOURCE} (${years}). Counts include unique reported female homicide victims with at least one recorded male offender. Reporting coverage varies by place and year. Counts do not account for population size or establish gender motivation.`
   const missing = reported === null
   const reportedValue = <span className="area-count" data-missing={missing} data-testid="shr-count">
     {missing ? 'No reported data' : number(reported)}

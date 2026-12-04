@@ -33,7 +33,7 @@ test('state and national counts have a compact label and accessible definition',
   await expect(sources).toContainText('some cases may appear in both')
   await info.hover()
   await expect(definition).toContainText('FBI Supplementary Homicide Reports')
-  await expect(definition).toContainText('female homicide victims with a recorded male offender')
+  await expect(definition).toContainText('female homicide victims with at least one recorded male offender')
   await expect(definition).toContainText('Counts do not account for population size or establish gender motivation.')
   await page.getByLabel('Explore a state or territory').selectOption('48')
   await page.keyboard.press('Tab')
