@@ -18,12 +18,13 @@ const EMPTY_CITIES: City[] = []
 
 interface MapSectionProps {
   stateFips?: string | null
+  externalStateChangeVersion?: number
   onStateChange?: (stateFips?: string) => void
   renderTrends?: (state: { fips: string; name: string }) => ReactNode
   renderLayout?: (content: ReactNode) => ReactNode
 }
 
-export function MapSection({ stateFips, onStateChange, renderTrends, renderLayout }: MapSectionProps) {
+export function MapSection({ stateFips, onStateChange, externalStateChangeVersion, renderTrends, renderLayout }: MapSectionProps) {
   const [data, setData] = useState<DataIndex>()
   const [geo, setGeo] = useState<GeographyData>()
   const state = geo?.states.features.find(area => area.properties.fips === stateFips)
@@ -88,6 +89,17 @@ export function MapSection({ stateFips, onStateChange, renderTrends, renderLayou
     setRecord(undefined); setCity(undefined); setCases([]); setSelectedCaseId(undefined)
     setCaseError(null); setLoadingCases(false); savedScroll.current = 0; returnFocus.current = null
   }, [])
+  // If the user selects a new state from demographics, also clear any stale
+  // county/city drilldown. Selections made directly on the map remain unchanged.
+  const lastExternalVersion = useRef(externalStateChangeVersion)
+  useEffect(() => {
+  if (lastExternalVersion.current === externalStateChangeVersion) return
+  lastExternalVersion.current = externalStateChangeVersion
+  closeCity()
+  setCountyFips(undefined)
+  setCounties(undefined)
+  setPanel('trends')
+}, [externalStateChangeVersion, closeCity])
   const selectCity = useCallback((next: City) => {
     if (next.id === city?.id) return
     setPanel('profiles')

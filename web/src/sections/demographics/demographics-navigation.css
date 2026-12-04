@@ -1,0 +1,164 @@
+/* Progressive disclosure and navigation; scoped to Victim Demographics. */
+.demographics-section .dc-sticky-bar {
+  position: sticky;
+  top: 0;
+  z-index: 55;
+  border: 1px solid var(--rule, #dedfdb);
+  background: var(--paper, #fffefb);
+  box-shadow: 0 2px 7px var(--shadow, rgba(0,0,0,.10));
+  padding: 9px 12px;
+  margin: 10px 0 12px;
+  border-radius: 5px;
+}
+.demographics-section .dc-sticky-fields {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: end;
+}
+.demographics-section .dc-sticky-fields label { font-size: 12px; font-weight: 650; min-width: 160px; flex: 1 1 190px; }
+.demographics-section .dc-sticky-fields select {
+  display: block; box-sizing: border-box; width: 100%; margin-top: 4px;
+  border: 1px solid var(--rule, #dedfdb); border-radius: 4px;
+  background: var(--paper, #fffefb); color: var(--near-black, #24312d);
+  font: inherit; font-size: 13px; min-height: 37px; padding: 5px 9px;
+}
+.demographics-section .dc-sticky-fields select:focus-visible,
+.demographics-section .dc-topic-tab:focus-visible,
+.demographics-section .dc-expansion-toggle:focus-visible,
+.demographics-section .dc-chart-info summary:focus-visible {
+  outline: 2px solid var(--teal, #287f7f); outline-offset: 3px;
+}
+.demographics-section .dc-filter-status { font-size: 12px; color: var(--muted-ink, #555); padding-bottom: 9px; }
+.demographics-section .dc-section-guide { font-size: 14px; margin: 10px 0 12px; color: var(--muted-ink, #555); line-height: 1.5; }
+.demographics-section .dc-topic-tabs { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 12px; }
+.demographics-section .dc-topic-tab {
+  background: var(--paper, #fffefb); color: var(--near-black, #24312d);
+  border: 1px solid var(--rule, #dedfdb); border-radius: 5px;
+  padding: 9px 12px; font: inherit; font-size: 13px; cursor: pointer;
+}
+.demographics-section .dc-topic-tab[aria-current="true"] {
+  color: var(--paper, #fffefb); background: var(--teal, #287f7f);
+  border-color: var(--teal, #287f7f); font-weight: 650;
+}
+.demographics-section .dc-toolbar-filters { margin-bottom: 15px; }
+.demographics-section .dc-tab-cue { font-size: 13px; line-height: 1.5; margin: 6px 0 12px; color: var(--muted-ink, #555); }
+.demographics-section .dc-active-topic { min-width: 0; }
+.demographics-section .dc-single-heatmap { max-width: 820px; }
+.demographics-section .dc-relationship-main { max-width: 720px; }
+.demographics-section .dc-expansion { border: 1px solid var(--rule, #dedfdb); border-radius: 5px; padding: 0 12px 12px; margin-top: 15px; }
+.demographics-section .dc-expansion-toggle {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  width: 100%; padding: 12px 0; text-align: left; background: transparent;
+  border: 0; color: var(--near-black, #24312d); font: inherit; font-weight: 650; cursor: pointer;
+}
+.demographics-section .dc-chart-heading { display: flex; align-items: baseline; gap: 8px; position: relative; }
+.demographics-section .dc-chart-heading > h3,
+.demographics-section .dc-chart-heading > h4 { flex: 0 1 auto; }
+.demographics-section .dc-chart-info { position: relative; flex: 0 0 auto; align-self: baseline; }
+.demographics-section .dc-chart-info summary {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 19px; height: 19px; border: 1px solid var(--teal, #287f7f);
+  border-radius: 50%; color: var(--teal, #287f7f); background: var(--paper, #fffefb);
+  font-size: 12px; font-weight: 750; font-family: Georgia,serif; font-style: italic;
+  cursor: pointer; list-style: none;
+}
+.demographics-section .dc-chart-info summary::-webkit-details-marker { display: none; }
+.demographics-section .dc-chart-info-popover {
+  position: absolute; top: 28px; left: -8px; z-index: 80;
+  width: min(290px, 75vw); background: var(--paper, #fffefb);
+  color: var(--near-black, #24312d); border: 1px solid var(--rule, #dedfdb);
+  box-shadow: 0 3px 12px var(--shadow, rgba(0,0,0,.14)); border-radius: 5px;
+  padding: 11px 13px; font-weight: normal; font-size: 12px; line-height: 1.5;
+}
+@media (max-width: 760px) {
+  .demographics-section .dc-sticky-fields { gap: 7px; }
+  .demographics-section .dc-sticky-fields label { flex-basis: 130px; }
+  .demographics-section .dc-topic-tab { flex: 1 1 42%; font-size: 12px; padding: 8px; }
+  .demographics-section .dc-sticky-bar { padding: 7px 9px; }
+}
+
+
+/* Short guided-story layer; kept separate from chart layout and calculations. */
+.demographics-section .dc-topic-tabs { scroll-margin-top: 98px; }
+.demographics-section .dc-story-intro {
+  border-top: 1px solid var(--rule, #dedfdb);
+  padding: 15px 0 10px; margin: 2px 0 12px;
+}
+.demographics-section .dc-story-step {
+  color: var(--teal, #287f7f); font-size: 11px;
+  font-weight: 750; letter-spacing: .08em;
+}
+.demographics-section .dc-story-intro h3 {
+  font-size: clamp(19px, 2.3vw, 25px); font-weight: 650;
+  line-height: 1.24; margin: 7px 0 9px;
+  color: var(--near-black, #24312d);
+}
+.demographics-section .dc-story-intro p {
+  font-size: 14px;
+  line-height: 1.57;
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  color: var(--near-black, #24312d);
+}
+.demographics-section .dc-story-period-note {
+  border-left: 3px solid var(--gold, #e9b41e);
+  background: var(--paper, #fffefb); padding: 8px 12px;
+  color: var(--muted-ink, #555); font-size: 12px;
+  line-height: 1.5; margin: 14px 0;
+}
+.demographics-section .dc-story-observation {
+  border-top: 1px solid var(--rule, #dedfdb);
+  padding: 15px 0 11px; margin-top: 17px;
+}
+.demographics-section .dc-story-observation h4 {
+  font-size: 14px; margin: 0 0 6px;
+  color: var(--near-black, #24312d);
+}
+.demographics-section .dc-story-observation p {
+  margin: 0 0 7px;
+  width: 100%;
+  max-width: 100%;
+  font-size: 13px;
+  line-height: 1.57;
+}
+.demographics-section .dc-story-explore { color: var(--muted-ink, #555); }
+.demographics-section .dc-story-transition {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; flex-wrap: wrap;
+  border-top: 1px solid var(--rule, #dedfdb);
+  margin: 6px 0 10px; padding: 16px 0 4px;
+}
+.demographics-section .dc-story-transition p {
+  flex: 1 1 270px; max-width: 72ch;
+  font-size: 13px; line-height: 1.55; margin: 0;
+}
+.demographics-section .dc-story-next {
+  flex: 0 0 auto; border-radius: 5px;
+  padding: 10px 14px; cursor: pointer;
+  background: var(--teal, #287f7f); color: var(--paper, #fffefb);
+  border: 1px solid var(--teal, #287f7f);
+  font: inherit; font-size: 13px; font-weight: 650;
+}
+.demographics-section .dc-story-next:hover { filter: brightness(.9); }
+.demographics-section .dc-story-next:focus-visible {
+  outline: 2px solid var(--near-black, #24312d); outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .demographics-section .dc-topic-tabs { scroll-margin-top: 125px; }
+  .demographics-section .dc-story-transition { display: block; }
+  .demographics-section .dc-story-next { margin-top: 12px; width: 100%; }
+}
+
+/* The sixth exploration is national, independently of the selected state. */
+.demographics-section .dc-national-trend-panel { width: 100%; max-width: 1050px; min-width: 0; }
+.demographics-section .dc-national-trend-panel .national-trend-section { min-width: 0; }
+.demographics-section .dc-national-trend-panel .nt-plot-wrap { max-width: 900px; }
+.demographics-section .dc-national-trend-panel .nt-text { max-width: 100%; }
+.demographics-section .dc-national-trend-scope {
+  margin: 0 0 12px; padding: 9px 12px;
+  border-left: 3px solid var(--teal, #287f7f);
+  background: var(--paper, #fffefb); color: var(--muted-ink, #555);
+  font-size: 13px; line-height: 1.5;
+}
