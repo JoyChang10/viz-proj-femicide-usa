@@ -13,7 +13,7 @@ async function expectStateFits(page: Page) {
     const o = (await outline.boundingBox())!
     const l = (await legend.boundingBox())!
     return o.x >= m.x + 12 && o.y >= m.y + 12 && o.x + o.width <= m.x + m.width - 12
-      && o.y + o.height <= m.y + m.height - 12 && l.y >= m.y && l.y < m.y + 20 && l.x >= m.x && l.x < m.x + 20
+      && o.y + o.height <= m.y + m.height - 12 && l.y >= m.y + m.height && l.x >= m.x && l.x < m.x + 20
   }).toBe(true)
 }
 

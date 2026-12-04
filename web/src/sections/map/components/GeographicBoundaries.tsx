@@ -6,8 +6,10 @@ import { number } from '../../../shared/format'
 
 const BUBBLE_DIAMETER = 32
 const BUBBLE_GAP = 3
+const SPLIT_GAP = 2
+const HALF_TEXT_LENGTH = 4
 
-function tooltip(lines: string[]) {
+function tooltip(lines: string[], exploreProfiles: boolean) {
   const element = document.createElement('div')
   for (const [index, line] of lines.entries()) {
     const row = document.createElement(index === 0 && lines.length > 1 ? 'strong' : 'div')
@@ -23,7 +25,39 @@ function tooltip(lines: string[]) {
     row.append(line)
     element.append(row)
   }
+  if (exploreProfiles) {
+    const note = document.createElement('div')
+    note.className = 'county-tooltip-note'
+    note.textContent = 'Select to explore individual profiles.'
+    element.append(note)
+  }
   return element
+}
+
+function bubbleSize(count: number | null, profiles: number): [number, number] {
+  if (!profiles) return [BUBBLE_DIAMETER, BUBBLE_DIAMETER]
+  const digits = Math.max(number(count ?? 0).length, number(profiles).length)
+  const diameter = digits > HALF_TEXT_LENGTH ? 60 + Math.max(0, digits - 5) * 6 : 54
+  return [diameter + SPLIT_GAP, diameter]
+}
+
+function markerIcon(count: number | null, profiles: number, iconSize: [number, number]) {
+  const reported = count === null ? '—' : number(count)
+  const text = document.createElement('span')
+  text.textContent = reported
+  if (!profiles) {
+    return L.divIcon({ className: `county-count-marker geo-symbol county-symbol${count === null ? ' missing-symbol' : ''}`,
+      html: text, iconSize })
+  }
+  const pair = document.createElement('span')
+  pair.className = 'county-pair'
+  pair.setAttribute('aria-hidden', 'true')
+  text.className = `county-half county-half--reported${count === null ? ' missing-symbol' : ''}`
+  const profileText = document.createElement('span')
+  profileText.className = 'county-half county-half--profiles'
+  profileText.textContent = number(profiles)
+  pair.append(text, profileText)
+  return L.divIcon({ className: 'county-count-marker county-count-marker--split', html: pair, iconSize })
 }
 
 export function GeographicBoundaries({ areas, level, stateOverview, selectedCounty, countyProfiles, onSelect }: {
@@ -60,7 +94,7 @@ export function GeographicBoundaries({ areas, level, stateOverview, selectedCoun
         const activate = () => onSelect(area)
         const boundary = areaLayer as L.Polygon
         anchors.push({ area, boundary, lines, label })
-        boundary.bindTooltip(tooltip(lines), { sticky: true }).on({
+        boundary.bindTooltip(tooltip(lines, stateOverview && profiles > 0), { sticky: true }).on({
           click: activate,
           mouseover: () => { if (fips !== selectedCounty) boundary.setStyle({ color: 'var(--selected-gold)', weight: 2 }) },
           mouseout: () => layer.resetStyle(boundary),
@@ -103,34 +137,36 @@ export function GeographicBoundaries({ areas, level, stateOverview, selectedCoun
     const bubbles = L.layerGroup().addTo(map)
     const markers = new Map<string, L.Marker>()
     const candidates = anchors.filter(({ area }) => area.properties.fips !== selectedCounty)
-      .sort((a, b) => (b.area.properties.count ?? -1) - (a.area.properties.count ?? -1)
+      .map(anchor => ({ ...anchor, profiles: stateOverview ? countyProfiles.get(anchor.area.properties.fips)?.count ?? 0 : 0 }))
+      .sort((a, b) => Number(b.profiles > 0) - Number(a.profiles > 0)
+      || (b.area.properties.count ?? -1) - (a.area.properties.count ?? -1)
       || a.area.properties.fips.localeCompare(b.area.properties.fips))
-      .map(({ area, boundary, lines, label }) => ({ area, lines, label, center: boundary.getCenter() }))
-    const radius = BUBBLE_DIAMETER / 2
+      .map(({ area, boundary, lines, label, profiles }) => {
+        const iconSize = bubbleSize(area.properties.count, profiles)
+        const radius = iconSize[0] / 2
+        return { area, lines, label, profiles, iconSize, radius, center: boundary.getCenter() }
+      })
     let frame: number | undefined
 
     const update = () => {
       const size = map.getSize()
-      const occupied: L.Point[] = []
+      const occupied: { point: L.Point; radius: number }[] = []
       const visible = new Set<string>()
-      for (const { area, center, lines, label } of candidates) {
+      for (const { area, center, lines, label, profiles, iconSize, radius } of candidates) {
         const point = map.latLngToContainerPoint(center)
         if (point.x < radius || point.y < radius || point.x > size.x - radius || point.y > size.y - radius) continue
-        if (occupied.some(other => point.distanceTo(other) < BUBBLE_DIAMETER + BUBBLE_GAP)) continue
-        occupied.push(point)
+        if (occupied.some(other => point.distanceTo(other.point) < radius + other.radius + BUBBLE_GAP)) continue
+        occupied.push({ point, radius })
         const { fips, count } = area.properties
         visible.add(fips)
         if (markers.has(fips)) continue
 
-        const text = document.createElement('span')
-        text.textContent = count === null ? '—' : number(count)
         const marker = L.marker(center, {
-          icon: L.divIcon({ className: `county-count-marker geo-symbol county-symbol${count === null ? ' missing-symbol' : ''}`,
-            html: text, iconSize: [BUBBLE_DIAMETER, BUBBLE_DIAMETER] }),
+          icon: markerIcon(count, profiles, iconSize),
           pane: 'county-counts',
           autoPanOnFocus: false,
           riseOnHover: true,
-        }).bindTooltip(tooltip(lines)).on('click', () => onSelect(area)).addTo(bubbles)
+        }).bindTooltip(tooltip(lines, profiles > 0)).on('click', () => onSelect(area)).addTo(bubbles)
         const element = marker.getElement()
         if (element) {
           element.dataset.countyFips = fips
