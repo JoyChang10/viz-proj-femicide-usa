@@ -138,12 +138,17 @@ test('split county markers show both counts while keeping a single geographic ac
   await expect(profiles).toHaveText(profileTotal.toLocaleString('en-US'))
   const [left, right] = await Promise.all([reported.boundingBox(), profiles.boundingBox()])
   expect([left!.width, left!.height]).toEqual([right!.width, right!.height])
-  expect(right!.x - (left!.x + left!.width)).toBe(2)
+  expect(right!.x - (left!.x + left!.width)).toBe(0)
+  expect((await marker.boundingBox())!.width).toBe(32)
   const tooltip = page.locator('.leaflet-tooltip')
   for (const half of [reported, profiles]) {
     await half.hover()
     await expect(tooltip).toContainText('King County')
-    await expect(tooltip).toContainText('Select to explore individual profiles.')
+    await expect(tooltip).toContainText('Click to explore this county.')
+    await expect(tooltip.locator('.profile-count-symbol')).toHaveCount(1)
+    const tip = (await tooltip.boundingBox())!
+    const bubble = (await marker.boundingBox())!
+    expect(tip.y + tip.height).toBeLessThan(bubble.y)
   }
   const legend = page.getByRole('group', { name: 'Map legend' })
   await expect(legend).toContainText('Available Women Count USA victim profiles')
@@ -159,6 +164,24 @@ test('split county markers show both counts while keeping a single geographic ac
   await expect(page.locator('#area-title')).toHaveText('King County')
   await expect(page.locator('.county-count-marker--split')).toHaveCount(0)
   await expect(page.locator('.single-city-marker,.case-cluster-marker').first()).toBeVisible()
+})
+
+test('county tooltips move below top-edge markers and stay inside the map', async ({ page }) => {
+  await page.goto('/?state=48')
+  const map = page.locator('.city-map')
+  const markers = map.locator('.county-count-marker')
+  await expect(markers.first()).toBeVisible()
+  const topFips = await markers.evaluateAll(elements =>
+    elements.reduce((top, element) => element.getBoundingClientRect().top < top.getBoundingClientRect().top
+      ? element : top).getAttribute('data-county-fips'))
+  const marker = map.locator(`[data-county-fips="${topFips}"]`)
+  await marker.hover()
+  const tooltip = map.locator('.county-marker-tooltip')
+  await expect(tooltip).toBeVisible()
+  const [tip, bubble, bounds] = await Promise.all([tooltip.boundingBox(), marker.boundingBox(), map.boundingBox()])
+  expect(tip!.y).toBeGreaterThan(bubble!.y + bubble!.height)
+  expect(tip!.x).toBeGreaterThanOrEqual(bounds!.x)
+  expect(tip!.x + tip!.width).toBeLessThanOrEqual(bounds!.x + bounds!.width)
 })
 
 test('panning and zooming preserve the selected summary until a nearby county is chosen', async ({ page }) => {

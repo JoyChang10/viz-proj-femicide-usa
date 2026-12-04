@@ -6,8 +6,8 @@ import { number } from '../../../shared/format'
 
 const BUBBLE_DIAMETER = 32
 const BUBBLE_GAP = 3
-const SPLIT_GAP = 2
-const HALF_TEXT_LENGTH = 4
+const TOOLTIP_GAP = 7
+const TOOLTIP_INSET = 4
 
 function tooltip(lines: string[], exploreProfiles: boolean) {
   const element = document.createElement('div')
@@ -16,7 +16,7 @@ function tooltip(lines: string[], exploreProfiles: boolean) {
     if (index > 0) {
       row.className = 'county-tooltip-row'
       const symbol = document.createElement('span')
-      symbol.className = index === 2 ? 'geo-symbol profile-symbol'
+      symbol.className = index === 2 ? 'geo-symbol profile-count-symbol'
         : `geo-symbol county-symbol${line === 'No reported data' ? ' missing-symbol' : ''}`
       symbol.setAttribute('aria-hidden', 'true')
       if (line === 'No reported data') symbol.textContent = '—'
@@ -28,7 +28,7 @@ function tooltip(lines: string[], exploreProfiles: boolean) {
   if (exploreProfiles) {
     const note = document.createElement('div')
     note.className = 'county-tooltip-note'
-    note.textContent = 'Select to explore individual profiles.'
+    note.textContent = 'Click to explore this county.'
     element.append(note)
   }
   return element
@@ -37,8 +37,34 @@ function tooltip(lines: string[], exploreProfiles: boolean) {
 function bubbleSize(count: number | null, profiles: number): [number, number] {
   if (!profiles) return [BUBBLE_DIAMETER, BUBBLE_DIAMETER]
   const digits = Math.max(number(count ?? 0).length, number(profiles).length)
-  const diameter = digits > HALF_TEXT_LENGTH ? 60 + Math.max(0, digits - 5) * 6 : 54
-  return [diameter + SPLIT_GAP, diameter]
+  const diameter = BUBBLE_DIAMETER + Math.max(0, digits - 3) * 6
+  return [diameter, diameter]
+}
+
+function placeCountyTooltip(map: L.Map, tip: L.Tooltip, location: L.LatLng, [width, height]: [number, number]) {
+  const element = tip.getElement()
+  if (!element) return
+  const { x, y } = map.latLngToContainerPoint(location)
+  const size = map.getSize()
+  const halfWidth = element.offsetWidth / 2
+  const halfHeight = element.offsetHeight / 2
+  const left = halfWidth + TOOLTIP_INSET
+  const top = halfHeight + TOOLTIP_INSET
+  const above = y - height / 2 - TOOLTIP_GAP - halfHeight
+  const below = y + height / 2 + TOOLTIP_GAP + halfHeight
+  const centerX = Math.min(Math.max(x, left), size.x - left)
+  if (above >= top || below <= size.y - top) {
+    tip.setLatLng(map.containerPointToLatLng([centerX, above >= top ? above : below]))
+    return
+  }
+  const west = x - width / 2 - TOOLTIP_GAP - halfWidth
+  const east = x + width / 2 + TOOLTIP_GAP + halfWidth
+  const side = west >= left ? west : east <= size.x - left ? east : undefined
+  if (side !== undefined) {
+    tip.setLatLng(map.containerPointToLatLng([side, Math.min(Math.max(y, top), size.y - top)]))
+    return
+  }
+  tip.setLatLng(map.containerPointToLatLng([centerX, y >= size.y / 2 ? above : below]))
 }
 
 function markerIcon(count: number | null, profiles: number, iconSize: [number, number]) {
@@ -166,7 +192,14 @@ export function GeographicBoundaries({ areas, level, stateOverview, selectedCoun
           pane: 'county-counts',
           autoPanOnFocus: false,
           riseOnHover: true,
-        }).bindTooltip(tooltip(lines, profiles > 0)).on('click', () => onSelect(area)).addTo(bubbles)
+        }).bindTooltip(tooltip(lines, profiles > 0), {
+          direction: 'center', offset: [0, 0], className: 'county-marker-tooltip',
+        }).on('click', () => onSelect(area)).on('tooltipopen', ({ tooltip: tip }: L.TooltipEvent) => {
+          const place = () => placeCountyTooltip(map, tip, center, iconSize)
+          place()
+          map.on('move zoom resize', place)
+          marker.once('tooltipclose', () => map.off('move zoom resize', place))
+        }).addTo(bubbles)
         const element = marker.getElement()
         if (element) {
           element.dataset.countyFips = fips

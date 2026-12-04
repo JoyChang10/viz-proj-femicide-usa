@@ -57,7 +57,7 @@ export function CityMap({ cities, visibleCities, onSelect, selectedCity, resetVe
     {stateOverview ? <div className="county-legend" role="group" aria-label="Map legend">
       <ul className="marker-key">
         <li><span className="geo-symbol county-symbol" aria-hidden="true" />FBI reported victims</li>
-        {showSplitKey && <li><span className="county-half county-half--profiles county-legend-half" aria-hidden="true" />Available Women Count USA victim profiles</li>}
+        {showSplitKey && <li><span className="geo-symbol profile-count-symbol" aria-hidden="true" />Available Women Count USA victim profiles</li>}
         {showMissingKey && <li><span className="geo-symbol county-symbol missing-symbol" aria-hidden="true">—</span>No data</li>}
       </ul>
       {showSplitKey && <p>Independently collected datasets may overlap. Neither is a verified subset of the other.</p>}
