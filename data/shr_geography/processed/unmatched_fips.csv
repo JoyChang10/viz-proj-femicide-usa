@@ -1,12 +1,4 @@
 state_fips,state_abb,year,reason,reported_county_code,total_victims,female_victims_male_offender
-,,2017,missing_or_unknown_state,,6,2
-,,2018,missing_or_unknown_state,,9,5
-,,2019,missing_or_unknown_state,,12,1
-,,2020,missing_or_unknown_state,,29,7
-,,2021,missing_or_unknown_state,,52,11
-,,2022,missing_or_unknown_state,,76,23
-,,2023,missing_or_unknown_state,,39,8
-,,2024,missing_or_unknown_state,,46,7
 01,AL,2020,missing_county,,3,0
 01,AL,2021,missing_county,,13,2
 01,AL,2022,missing_county,,15,1
@@ -145,13 +137,3 @@ state_fips,state_abb,year,reason,reported_county_code,total_victims,female_victi
 55,WI,2022,missing_county,,2,0
 55,WI,2023,missing_county,,2,2
 55,WI,2024,missing_county,,3,2
-66,GU,2021,missing_county,,5,0
-66,GU,2022,missing_county,,4,0
-66,GU,2023,missing_county,,2,1
-78,VI,2010,missing_county,,52,7
-78,VI,2011,missing_county,,39,0
-78,VI,2012,missing_county,,52,0
-78,VI,2013,missing_county,,17,0
-78,VI,2014,missing_county,,25,2
-78,VI,2015,missing_county,,35,2
-78,VI,2016,missing_county,,43,0

@@ -157,22 +157,23 @@ export function MapSection({ stateFips, onStateChange, renderTrends, renderLayou
   const showTrends = !!state && panel === 'trends' && !!renderTrends
   const statsArea = county ?? state
   const reportedCount = statsArea ? statsArea.properties.count : geo?.metadata.count ?? null
+  const selectableStates = geo?.states.features.filter(area => Number(area.properties.fips) <= 56)
   const content = !data || !geo ? <div className="loading-state" role={error ? 'alert' : 'status'}>
       {error ? <><h2>Data could not be loaded</h2><p>{error}</p><button onClick={() => setIndexAttempt(v => v + 1)}>Retry loading</button></> : 'Loading geographic data…'}
     </div> : <>
       <div className="map-controls" role="group" aria-label="Map exploration controls">
         <Tooltip text="Explore socioeconomic trends and individual victim profiles." className="map-control state-picker">
           {descriptionId => <>
-            <label className="sr-only" htmlFor="state-select">Explore a state or territory</label>
+            <label className="sr-only" htmlFor="state-select">Explore a state</label>
             <svg className="toolbar-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.25" />
             </svg>
-            <select id="state-select" value={state?.properties.fips ?? ''} aria-describedby={descriptionId} onChange={event => {
-              const next = geo.states.features.find(f => f.properties.fips === event.target.value)
+            <select id="state-select" value={state && selectableStates?.includes(state) ? state.properties.fips : ''} aria-describedby={descriptionId} onChange={event => {
+              const next = selectableStates?.find(f => f.properties.fips === event.target.value)
               if (next) selectState(next)
             }}>
-              <option value="" disabled>Explore a state or territory</option>
-              {[...geo.states.features].sort((a, b) => a.properties.name.localeCompare(b.properties.name)).map(f => <option key={f.properties.fips} value={f.properties.fips}>{f.properties.name}</option>)}
+              <option value="" disabled>Explore a state</option>
+              {selectableStates?.sort((a, b) => a.properties.name.localeCompare(b.properties.name)).map(f => <option key={f.properties.fips} value={f.properties.fips}>{f.properties.name}</option>)}
             </select>
           </>}
         </Tooltip>
@@ -249,7 +250,7 @@ export function MapSection({ stateFips, onStateChange, renderTrends, renderLayou
               : 'Use city search to find other available victim profiles.'}</p>
         <details><summary>Sources, geography, and limitations</summary>
           {!state && !city && <p><strong>State rates</strong> use reported female homicide victims divided by the same year’s female population, multiplied by 100,000. The map shows the latest year in the supplied state-rate dataset. The rate includes female victims regardless of recorded offender sex and does not establish gender motivation.</p>}
-          <p><strong>{FBI_COUNT_SOURCE} ({years})</strong> count each reported female victim of murder or nonnegligent manslaughter once if at least one recorded offender was male. State totals include victims whose county could not be mapped. The national total also includes victims without a known state. Geographic reporting coverage varies, and missing county-years remain unfilled.</p>
+          <p><strong>{FBI_COUNT_SOURCE} ({years})</strong> provide reported female homicide victim records with at least one recorded male offender. Like the demographics section, these counts include qualifying source rows in the 50 U.S. states and Washington, D.C. State totals include records whose county could not be mapped. Reporting coverage varies, and unreported county-years remain unfilled.</p>
           <p><strong>Women Count USA (1950s–2026)</strong> provides the selected documented cases available through city search and profile markers. The datasets have not been matched or deduplicated across sources, and some cases may appear in both. Each dataset has its own coverage and definitions.</p>
           <p>County boundaries: 2010 Census geography, with a 2024 Guam supplement. Historical FIPS codes are retained; these are not year-specific boundaries. No historical counts were reassigned to current counties.</p>
           <p>Individual profiles are assigned to counties using representative city locations. Cities can span county borders, and these assignments do not verify the county of an incident. {number(data.metadata.unmappedCases)} original records have no resolved city location, and {number(geo.metadata.unassignedCities)} mapped cities could not be reliably associated with this county geography.</p>

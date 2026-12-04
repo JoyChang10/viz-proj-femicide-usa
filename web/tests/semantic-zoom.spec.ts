@@ -42,7 +42,7 @@ test('focused wheel zoom drills from the nation to a state, county, and single c
   await page.goto('/')
   const texas = page.locator('.national-overview [data-area-fips="48"]')
   await expect(texas).toHaveAttribute('data-rate', '2.56')
-  const state = page.getByLabel('Explore a state or territory')
+  const state = page.getByLabel('Explore a state')
   const point = await interior(texas)
   await page.mouse.move(point.x, point.y)
   await page.mouse.wheel(0, -135)

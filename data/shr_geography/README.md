@@ -8,7 +8,7 @@ rate file. The source CSV belongs in the gitignored `cache/` directory.
 
 - `processed/county_year.csv` and `processed/state_year.csv` contain observed
   county-years and state-years. The corresponding total files sum across years.
-  `total_victims` records the deduplicated homicide observations used to identify
+  `total_victims` counts homicide source rows used to identify
   observed coverage. `female_victims_male_offender` is the published count.
 - `processed/unmatched_fips.csv` reports state, year, reason, any supplied
   county code, and aggregate observed and qualifying counts for records without
@@ -36,8 +36,9 @@ County matches require the supplied county FIPS and matching state prefix.
 State assignment uses a supplied state FIPS, USPS abbreviation or recognized
 state name, with agreement among available recognized identifiers. The master
 uses “virgin islands” for the U.S. Virgin Islands. Counts with a mapped state
-and no matched county remain in state totals. Counts with no resolved state
-remain in the national total and the unassigned audit. No county is inferred
+and no matched county remain in state totals. Territories and unresolved
+states are excluded from the totals and retained in the source and validation
+report. Territory geometry remains available for individual profile navigation. No county is inferred
 from an agency code or assigned to a current successor.
 
 Official cached boundary sources (5m display, 500k association validation):
@@ -55,35 +56,25 @@ survey-grade boundaries.
 
 ## Metrics and coverage
 
-The master stores one victim per incident/victim ordinal, with offenders bundled
-in that row. Both spellings of murder and nonnegligent manslaughter are accepted.
-A victim qualifies when recorded as female and the incident records at least
-one male offender. The script checks the sex and offender flags against the
-victim sex and male-offender count columns. Repeated incident-key/victim-number
-rows are consolidated using the newest reported update date. Equal-date rows
-with conflicting eligibility are left unresolved and contribute only to
-observed coverage.
+The reference is [the published demographic aggregate](../../web/public/data/demographics_state_year_counts_1976_2024.csv).
+The pipeline sums its demographic groups by state and year and stops before
+export if any state-year differs. It reproduces all 2,435 qualifying state-years,
+with matching totals for all 50 states and Washington, D.C.
 
-The previous export had 73,590 aggregated county-year rows representing
-855,832 victim observations. Its published 131,668 count is reproduced by using
-the first listed offender on every county-coded row of the new file. Including
-any male offender yields 134,319 county-coded qualifying rows before
-deduplication. The master has 857,305 victim rows and 857,104 distinct victim
-keys. There are 201 repeated-key rows across 188 keys. Sixteen keys have
-conflicting eligibility, and three remain unresolved after considering dates.
-Of the county totals, 773 increased, 2,299 held steady, and six decreased.
-For each decrease, the any-male-offender count before deduplication was at
-least as high as the old total. Removing repeated keys and resolving revisions
-accounts for the decreases.
+The master stores victim records with offenders bundled in the same row. A
+record qualifies if the victim is recorded as female and the incident has
+at least one recorded male offender. Both spellings of murder and nonnegligent
+manslaughter are accepted. For alignment with the demographic aggregate, each
+qualifying source row contributes one, including repeated incident/victim keys.
+There are 30 qualifying rows beyond the first across 27 repeated keys. No
+additional deduplication or revision selection is applied to either scope.
+The prior map release selected one revision per key and had wider geography.
 
-Both releases span 1976–2024 and cover 3,078 counties. Geographic coverage grows
-from 52 to 53 states or territories because the U.S. Virgin Islands has usable
-state-level records. The updated national count is 134,556, comprising 134,281
-county-assigned victims, 211 additional state-assigned victims, and 64 victims
-with no resolved state. The old file cannot establish individual uniqueness.
-The refreshed exports are scoped to the geographic count and observed coverage.
-Legacy auxiliary measures, including the first-offender relationship measures,
-are available in the preceding release at commit `68b7736`.
+The new total is **134,509** for 1976–2024, with **134,310** records mapped
+across **3,077** counties and **199** included only at state level. Of the
+857,305 source rows, 567 are outside the geographic scope, including 85
+otherwise qualifying records (10 Guam, 11 U.S. Virgin Islands, and 64 with
+no resolved state). The validation report records these exclusions.
 
 ## Women Count USA association
 
@@ -110,11 +101,11 @@ From the repository root, with Python 3.10+:
 
 ```powershell
 python -m pip install --target .tools/geo -r scripts/requirements-geography.txt
-python scripts/prepare_shr_geography_master.py --source data/shr_geography/cache/shr_demographics_master_v1.csv --baseline-ref 68b7736
+python scripts/prepare_shr_geography_master.py --source data/shr_geography/cache/shr_demographics_master_v1.csv --baseline-ref b811982
 python -m unittest discover -s scripts -p test_*.py
 ```
 
-The baseline reference is the previous published county-year release. The raw
+The baseline reference is the previous published map count release. The raw
 CSV stays local, and preparation is not run during Cloudflare builds. The
 legacy `scripts/prepare_shr_geography.py` documents and can recreate that older
 county-year workflow when run with its source and boundary caches.

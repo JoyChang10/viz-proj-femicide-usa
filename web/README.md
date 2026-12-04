@@ -2,8 +2,8 @@
 
 The national map shows **2024 female homicide victims per 100,000 women**.
 The sidebar and geographic drill-downs retain counts of **reported female
-homicide victims with at least one recorded male offender**, using deduplicated
-victim records in the SHR master export for 1976–2024.
+homicide victim records with at least one recorded male offender**, using the
+same 50-state and D.C. scope and row-based count as Victim Demographics, 1976–2024.
 These measures do not establish gender motivation. Women Count USA provides a
 separate collection of detailed case profiles. These datasets are not matched
 record by record and their totals are not expected to agree.
@@ -147,9 +147,9 @@ exceptions, and validation report. The preparation preserves the published
 boundaries and uses the master export's victim sex and any-male-offender fields.
 
 The browser loads `public/data/shr/index.json` and one state county GeoJSON
-shard at a time. The national total of **134,556** includes **134,281** victims
-assigned across **3,078** counties, **211** assigned only to a state or territory,
-and **64** with no resolved state. The geographic
+shard at a time. The national total of **134,509** includes **134,310** records
+assigned across **3,077** counties and **199** assigned only to a state.
+Territories and records without a resolved state are excluded. The geographic
 preparation script is not run during deployment.
 
 ## Women Count USA source and profiles

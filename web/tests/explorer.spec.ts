@@ -231,7 +231,7 @@ test('missing and zero county counts remain distinct without quantitative fills'
   expect(missing).toBeDefined();expect(zero).toBeDefined()
   for(const [area,count,label] of [[missing!,'missing','No reported data'],[zero!,'0','0']] as const){
     await page.goto('/')
-    await page.getByLabel('Explore a state or territory').selectOption(area.state)
+    await page.getByLabel('Explore a state').selectOption(area.state)
     await selectCounty(page, area.fips)
     const boundary = page.locator(`[data-area-fips="${area.fips}"]`)
     await expect(boundary).toHaveAttribute('fill','var(--gold)')
@@ -253,16 +253,16 @@ test('county loading errors retry and late responses cannot replace another stat
   let fail=true
   await page.route('**/shr/counties/48.geojson',r=>fail?r.fulfill({status:503}):r.continue())
   await page.goto('/')
-  await page.getByLabel('Explore a state or territory').selectOption('48')
+  await page.getByLabel('Explore a state').selectOption('48')
   await expect(page.getByRole('alert')).toContainText('503')
   fail=false
   await page.getByRole('button',{name:'Retry counties'}).click()
   await expect(page.locator('path[data-level=county]').first()).toBeVisible()
   await page.getByRole('button',{name:'Reset Map'}).click()
   await page.route('**/shr/counties/06.geojson',async r=>{await new Promise(resolve=>setTimeout(resolve,700));await r.continue().catch(()=>{})})
-  await page.getByLabel('Explore a state or territory').selectOption('06')
+  await page.getByLabel('Explore a state').selectOption('06')
   await page.getByRole('button',{name:'All States',exact:true}).click()
-  await page.getByLabel('Explore a state or territory').selectOption('53')
+  await page.getByLabel('Explore a state').selectOption('53')
   await expect(page.locator('#area-title')).toHaveText('Washington')
   await expect(page.locator('path[data-level=county]').first()).toHaveAttribute('data-area-fips',/^53/)
 })
@@ -292,10 +292,10 @@ test('missing age and year-only dates retain their source meaning', async ({ pag
   await expect(profile.locator('dt',{hasText:/^year of death$/}).locator('..').locator('dd')).toHaveText(record.date!.slice(0,4))
 })
 
-test('Alaska, Hawaii, historical Connecticut and Guam geography remain reachable', async ({ page }) => {
-  for (const [fips,name] of [['02','Alaska'],['15','Hawaii'],['09','Connecticut'],['66','Guam']]) {
+test('Alaska, Hawaii and historical Connecticut geography remain reachable', async ({ page }) => {
+  for (const [fips,name] of [['02','Alaska'],['15','Hawaii'],['09','Connecticut']]) {
     await page.goto('/')
-    await page.getByLabel('Explore a state or territory').selectOption(fips)
+    await page.getByLabel('Explore a state').selectOption(fips)
     await expect(page.locator('#area-title')).toHaveText(name)
     await expect(page.locator('path[data-level=county]').first()).toBeVisible()
     if(fips==='09') await expect(page.locator('[data-area-fips="09001"]')).toBeVisible()
@@ -319,7 +319,7 @@ test('county city clusters sum only available profiles and the layout remains re
   await page.goto('/')
   await expect(page.locator('path[data-level=state]').first()).toBeVisible()
   await page.screenshot({path:'test-results/shr-national.png'})
-  await page.getByLabel('Explore a state or territory').selectOption('48')
+  await page.getByLabel('Explore a state').selectOption('48')
   await selectCounty(page, '48201')
   const expected=data.cities.filter(c=>geo.cityCounty[c.id]==='48201')
   await expect(page.locator('.single-city-marker,.case-cluster-marker').first()).toBeVisible()

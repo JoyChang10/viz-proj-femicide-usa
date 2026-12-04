@@ -1002,7 +1002,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 01071,01,AL,Jackson County,2010,2009,3,1
 01071,01,AL,Jackson County,2010,2024,1,0
 01073,01,AL,Jefferson County,2010,1976,133,21
-01073,01,AL,Jefferson County,2010,1977,123,22
+01073,01,AL,Jefferson County,2010,1977,125,23
 01073,01,AL,Jefferson County,2010,1978,105,17
 01073,01,AL,Jefferson County,2010,1979,122,18
 01073,01,AL,Jefferson County,2010,1980,129,20
@@ -1988,7 +1988,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 02016,02,AK,Aleutians West Census Area,2010,2012,1,0
 02016,02,AK,Aleutians West Census Area,2010,2014,1,0
 02020,02,AK,Anchorage Municipality,2010,1976,35,6
-02020,02,AK,Anchorage Municipality,2010,1977,37,6
+02020,02,AK,Anchorage Municipality,2010,1977,39,6
 02020,02,AK,Anchorage Municipality,2010,1978,36,11
 02020,02,AK,Anchorage Municipality,2010,1979,38,5
 02020,02,AK,Anchorage Municipality,2010,1980,32,4
@@ -2148,7 +2148,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 02122,02,AK,Kenai Peninsula Borough,2010,2005,1,1
 02122,02,AK,Kenai Peninsula Borough,2010,2007,1,0
 02122,02,AK,Kenai Peninsula Borough,2010,2008,1,0
-02122,02,AK,Kenai Peninsula Borough,2010,2015,3,3
+02122,02,AK,Kenai Peninsula Borough,2010,2015,9,9
 02122,02,AK,Kenai Peninsula Borough,2010,2017,1,0
 02122,02,AK,Kenai Peninsula Borough,2010,2018,1,1
 02122,02,AK,Kenai Peninsula Borough,2010,2019,3,3
@@ -5614,7 +5614,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 06029,06,CA,Kern County,2010,2018,106,8
 06029,06,CA,Kern County,2010,2019,91,11
 06029,06,CA,Kern County,2010,2020,129,10
-06029,06,CA,Kern County,2010,2022,105,13
+06029,06,CA,Kern County,2010,2022,106,14
 06029,06,CA,Kern County,2010,2023,73,13
 06029,06,CA,Kern County,2010,2024,77,16
 06031,06,CA,Kings County,2010,1976,4,0
@@ -5797,7 +5797,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 06037,06,CA,Los Angeles County,2010,2021,29,4
 06037,06,CA,Los Angeles County,2010,2022,772,54
 06037,06,CA,Los Angeles County,2010,2023,700,73
-06037,06,CA,Los Angeles County,2010,2024,579,58
+06037,06,CA,Los Angeles County,2010,2024,594,60
 06039,06,CA,Madera County,2010,1976,7,1
 06039,06,CA,Madera County,2010,1977,2,0
 06039,06,CA,Madera County,2010,1978,6,0
@@ -6498,7 +6498,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 06073,06,CA,San Diego County,2010,1976,116,13
 06073,06,CA,San Diego County,2010,1977,116,13
 06073,06,CA,San Diego County,2010,1978,120,24
-06073,06,CA,San Diego County,2010,1979,155,21
+06073,06,CA,San Diego County,2010,1979,156,21
 06073,06,CA,San Diego County,2010,1980,174,22
 06073,06,CA,San Diego County,2010,1981,143,28
 06073,06,CA,San Diego County,2010,1982,133,29
@@ -6775,7 +6775,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 06083,06,CA,Santa Barbara County,2010,2011,10,1
 06083,06,CA,Santa Barbara County,2010,2012,6,3
 06083,06,CA,Santa Barbara County,2010,2013,6,0
-06083,06,CA,Santa Barbara County,2010,2014,16,5
+06083,06,CA,Santa Barbara County,2010,2014,22,6
 06083,06,CA,Santa Barbara County,2010,2015,19,4
 06083,06,CA,Santa Barbara County,2010,2016,13,2
 06083,06,CA,Santa Barbara County,2010,2017,8,3
@@ -9256,7 +9256,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 12011,12,FL,Broward County,2010,1980,184,20
 12011,12,FL,Broward County,2010,1981,181,22
 12011,12,FL,Broward County,2010,1982,156,16
-12011,12,FL,Broward County,2010,1983,129,17
+12011,12,FL,Broward County,2010,1983,130,17
 12011,12,FL,Broward County,2010,1984,124,13
 12011,12,FL,Broward County,2010,1985,131,19
 12011,12,FL,Broward County,2010,1986,134,13
@@ -9424,7 +9424,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 12031,12,FL,Duval County,2010,2023,139,7
 12031,12,FL,Duval County,2010,2024,71,12
 12033,12,FL,Escambia County,2010,1976,15,3
-12033,12,FL,Escambia County,2010,1977,21,5
+12033,12,FL,Escambia County,2010,1977,22,5
 12033,12,FL,Escambia County,2010,1978,34,9
 12033,12,FL,Escambia County,2010,1979,28,9
 12033,12,FL,Escambia County,2010,1980,29,5
@@ -9775,7 +9775,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 12081,12,FL,Manatee County,2010,2023,3,1
 12081,12,FL,Manatee County,2010,2024,4,1
 12083,12,FL,Marion County,2010,1976,19,1
-12083,12,FL,Marion County,2010,1977,11,1
+12083,12,FL,Marion County,2010,1977,12,1
 12083,12,FL,Marion County,2010,1978,17,5
 12083,12,FL,Marion County,2010,1979,14,4
 12083,12,FL,Marion County,2010,1980,16,3
@@ -9816,7 +9816,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 12085,12,FL,Martin County,2010,2022,9,4
 12085,12,FL,Martin County,2010,2023,4,3
 12085,12,FL,Martin County,2010,2024,1,0
-12086,12,FL,Miami-Dade County,2010,1976,160,27
+12086,12,FL,Miami-Dade County,2010,1976,161,27
 12086,12,FL,Miami-Dade County,2010,1977,214,27
 12086,12,FL,Miami-Dade County,2010,1978,245,41
 12086,12,FL,Miami-Dade County,2010,1979,323,39
@@ -9948,7 +9948,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 12097,12,FL,Osceola County,2010,2023,12,0
 12097,12,FL,Osceola County,2010,2024,4,3
 12099,12,FL,Palm Beach County,2010,1976,40,6
-12099,12,FL,Palm Beach County,2010,1977,41,6
+12099,12,FL,Palm Beach County,2010,1977,42,6
 12099,12,FL,Palm Beach County,2010,1978,53,10
 12099,12,FL,Palm Beach County,2010,1979,71,13
 12099,12,FL,Palm Beach County,2010,1980,62,12
@@ -10192,7 +10192,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 12125,12,FL,Union County,2010,1987,1,0
 12125,12,FL,Union County,2010,1995,2,2
 12127,12,FL,Volusia County,2010,1976,19,6
-12127,12,FL,Volusia County,2010,1977,20,4
+12127,12,FL,Volusia County,2010,1977,21,4
 12127,12,FL,Volusia County,2010,1978,19,6
 12127,12,FL,Volusia County,2010,1979,26,7
 12127,12,FL,Volusia County,2010,1980,21,2
@@ -10476,7 +10476,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 13019,13,GA,Berrien County,2010,2021,1,0
 13019,13,GA,Berrien County,2010,2022,1,0
 13021,13,GA,Bibb County,2010,1976,26,3
-13021,13,GA,Bibb County,2010,1977,18,2
+13021,13,GA,Bibb County,2010,1977,27,3
 13021,13,GA,Bibb County,2010,1978,18,3
 13021,13,GA,Bibb County,2010,1979,26,3
 13021,13,GA,Bibb County,2010,1980,15,2
@@ -10855,7 +10855,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 13049,13,GA,Charlton County,2010,2019,1,0
 13049,13,GA,Charlton County,2010,2020,1,0
 13051,13,GA,Chatham County,2010,1976,30,6
-13051,13,GA,Chatham County,2010,1977,24,4
+13051,13,GA,Chatham County,2010,1977,26,5
 13051,13,GA,Chatham County,2010,1978,32,6
 13051,13,GA,Chatham County,2010,1979,28,7
 13051,13,GA,Chatham County,2010,1980,27,3
@@ -11240,7 +11240,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 13073,13,GA,Columbia County,2010,1984,1,0
 13073,13,GA,Columbia County,2010,1985,1,0
 13073,13,GA,Columbia County,2010,1986,3,2
-13073,13,GA,Columbia County,2010,1987,7,1
+13073,13,GA,Columbia County,2010,1987,8,1
 13073,13,GA,Columbia County,2010,1988,3,0
 13073,13,GA,Columbia County,2010,1989,3,1
 13073,13,GA,Columbia County,2010,1991,2,0
@@ -11501,7 +11501,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 13089,13,GA,DeKalb County,2010,2006,96,12
 13089,13,GA,DeKalb County,2010,2007,115,15
 13089,13,GA,DeKalb County,2010,2008,114,12
-13089,13,GA,DeKalb County,2010,2009,69,12
+13089,13,GA,DeKalb County,2010,2009,71,12
 13089,13,GA,DeKalb County,2010,2010,95,5
 13089,13,GA,DeKalb County,2010,2011,69,7
 13089,13,GA,DeKalb County,2010,2012,82,9
@@ -14356,7 +14356,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 13321,13,GA,Worth County,2010,2020,1,0
 13321,13,GA,Worth County,2010,2023,1,0
 13321,13,GA,Worth County,2010,2024,1,1
-15001,15,HI,Hawaii County,2010,1976,6,1
+15001,15,HI,Hawaii County,2010,1976,7,2
 15001,15,HI,Hawaii County,2010,1977,8,2
 15001,15,HI,Hawaii County,2010,1978,9,1
 15001,15,HI,Hawaii County,2010,1979,10,1
@@ -14451,7 +14451,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 15003,15,HI,Honolulu County,2010,2022,28,7
 15003,15,HI,Honolulu County,2010,2023,7,2
 15003,15,HI,Honolulu County,2010,2024,18,5
-15007,15,HI,Kauai County,2010,1976,1,0
+15007,15,HI,Kauai County,2010,1976,2,0
 15007,15,HI,Kauai County,2010,1977,1,0
 15007,15,HI,Kauai County,2010,1978,4,0
 15007,15,HI,Kauai County,2010,1979,2,0
@@ -14489,7 +14489,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 15007,15,HI,Kauai County,2010,2020,1,0
 15007,15,HI,Kauai County,2010,2023,4,1
 15007,15,HI,Kauai County,2010,2024,2,0
-15009,15,HI,Maui County,2010,1976,8,1
+15009,15,HI,Maui County,2010,1976,9,1
 15009,15,HI,Maui County,2010,1977,6,0
 15009,15,HI,Maui County,2010,1978,7,1
 15009,15,HI,Maui County,2010,1979,5,0
@@ -17395,7 +17395,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 18095,18,IN,Madison County,2010,2023,2,0
 18095,18,IN,Madison County,2010,2024,6,1
 18097,18,IN,Marion County,2010,1976,89,10
-18097,18,IN,Marion County,2010,1977,120,23
+18097,18,IN,Marion County,2010,1977,121,24
 18097,18,IN,Marion County,2010,1978,86,20
 18097,18,IN,Marion County,2010,1979,133,28
 18097,18,IN,Marion County,2010,1980,143,19
@@ -18058,7 +18058,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 18167,18,IN,Vigo County,2010,2010,2,0
 18167,18,IN,Vigo County,2010,2011,6,0
 18167,18,IN,Vigo County,2010,2012,5,1
-18167,18,IN,Vigo County,2010,2013,6,1
+18167,18,IN,Vigo County,2010,2013,8,1
 18167,18,IN,Vigo County,2010,2014,1,0
 18167,18,IN,Vigo County,2010,2015,1,0
 18167,18,IN,Vigo County,2010,2016,5,1
@@ -22196,7 +22196,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 21191,21,KY,Pendleton County,2010,2019,1,0
 21191,21,KY,Pendleton County,2010,2022,1,0
 21193,21,KY,Perry County,2010,1976,9,0
-21193,21,KY,Perry County,2010,1977,10,1
+21193,21,KY,Perry County,2010,1977,11,1
 21193,21,KY,Perry County,2010,1978,8,3
 21193,21,KY,Perry County,2010,1979,11,1
 21193,21,KY,Perry County,2010,1980,9,0
@@ -23151,7 +23151,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 22031,22,LA,De Soto Parish,2010,2023,2,1
 22031,22,LA,De Soto Parish,2010,2024,1,0
 22033,22,LA,East Baton Rouge Parish,2010,1976,30,8
-22033,22,LA,East Baton Rouge Parish,2010,1977,43,4
+22033,22,LA,East Baton Rouge Parish,2010,1977,45,4
 22033,22,LA,East Baton Rouge Parish,2010,1978,36,6
 22033,22,LA,East Baton Rouge Parish,2010,1979,43,7
 22033,22,LA,East Baton Rouge Parish,2010,1980,32,4
@@ -23433,7 +23433,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 22049,22,LA,Jackson Parish,2010,2017,1,0
 22049,22,LA,Jackson Parish,2010,2018,1,0
 22051,22,LA,Jefferson Parish,2010,1976,38,4
-22051,22,LA,Jefferson Parish,2010,1977,41,4
+22051,22,LA,Jefferson Parish,2010,1977,43,4
 22051,22,LA,Jefferson Parish,2010,1978,41,5
 22051,22,LA,Jefferson Parish,2010,1979,51,7
 22051,22,LA,Jefferson Parish,2010,1980,41,7
@@ -24257,7 +24257,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 22095,22,LA,St. John the Baptist Parish,2010,2007,7,0
 22095,22,LA,St. John the Baptist Parish,2010,2010,3,0
 22095,22,LA,St. John the Baptist Parish,2010,2011,6,0
-22095,22,LA,St. John the Baptist Parish,2010,2012,8,0
+22095,22,LA,St. John the Baptist Parish,2010,2012,12,0
 22095,22,LA,St. John the Baptist Parish,2010,2013,13,0
 22095,22,LA,St. John the Baptist Parish,2010,2014,8,0
 22095,22,LA,St. John the Baptist Parish,2010,2015,8,0
@@ -25929,7 +25929,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 24031,24,MD,Montgomery County,2010,2012,14,5
 24031,24,MD,Montgomery County,2010,2013,10,3
 24031,24,MD,Montgomery County,2010,2014,20,4
-24031,24,MD,Montgomery County,2010,2015,29,5
+24031,24,MD,Montgomery County,2010,2015,31,5
 24031,24,MD,Montgomery County,2010,2016,13,3
 24031,24,MD,Montgomery County,2010,2017,21,5
 24031,24,MD,Montgomery County,2010,2018,21,8
@@ -26020,7 +26020,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 24035,24,MD,Queen Anne's County,2010,2018,1,0
 24035,24,MD,Queen Anne's County,2010,2024,2,0
 24037,24,MD,St. Mary's County,2010,1976,4,0
-24037,24,MD,St. Mary's County,2010,1977,8,0
+24037,24,MD,St. Mary's County,2010,1977,9,0
 24037,24,MD,St. Mary's County,2010,1978,4,1
 24037,24,MD,St. Mary's County,2010,1979,4,1
 24037,24,MD,St. Mary's County,2010,1980,3,0
@@ -26269,7 +26269,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 24047,24,MD,Worcester County,2010,2020,1,0
 24047,24,MD,Worcester County,2010,2022,2,0
 24510,24,MD,Baltimore city,2010,1976,207,18
-24510,24,MD,Baltimore city,2010,1977,174,23
+24510,24,MD,Baltimore city,2010,1977,183,25
 24510,24,MD,Baltimore city,2010,1978,199,27
 24510,24,MD,Baltimore city,2010,1979,251,24
 24510,24,MD,Baltimore city,2010,1980,231,28
@@ -28682,7 +28682,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 26145,26,MI,Saginaw County,2010,2023,21,0
 26145,26,MI,Saginaw County,2010,2024,34,7
 26147,26,MI,St. Clair County,2010,1976,5,0
-26147,26,MI,St. Clair County,2010,1977,9,1
+26147,26,MI,St. Clair County,2010,1977,10,2
 26147,26,MI,St. Clair County,2010,1978,3,1
 26147,26,MI,St. Clair County,2010,1979,2,0
 26147,26,MI,St. Clair County,2010,1980,2,0
@@ -28950,7 +28950,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 26161,26,MI,Washtenaw County,2010,2023,20,5
 26161,26,MI,Washtenaw County,2010,2024,12,5
 26163,26,MI,Wayne County,2010,1976,782,96
-26163,26,MI,Wayne County,2010,1977,586,70
+26163,26,MI,Wayne County,2010,1977,594,70
 26163,26,MI,Wayne County,2010,1978,579,83
 26163,26,MI,Wayne County,2010,1979,537,77
 26163,26,MI,Wayne County,2010,1980,669,82
@@ -28959,7 +28959,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 26163,26,MI,Wayne County,2010,1983,665,48
 26163,26,MI,Wayne County,2010,1984,609,45
 26163,26,MI,Wayne County,2010,1985,751,86
-26163,26,MI,Wayne County,2010,1986,752,85
+26163,26,MI,Wayne County,2010,1986,753,85
 26163,26,MI,Wayne County,2010,1987,796,98
 26163,26,MI,Wayne County,2010,1988,711,82
 26163,26,MI,Wayne County,2010,1989,728,82
@@ -29656,7 +29656,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 27093,27,MN,Meeker County,2010,1987,1,1
 27093,27,MN,Meeker County,2010,1989,1,1
 27093,27,MN,Meeker County,2010,1997,1,1
-27093,27,MN,Meeker County,2010,2000,2,0
+27093,27,MN,Meeker County,2010,2000,4,0
 27093,27,MN,Meeker County,2010,2006,1,0
 27093,27,MN,Meeker County,2010,2016,1,1
 27093,27,MN,Meeker County,2010,2021,1,0
@@ -30494,7 +30494,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 28025,28,MS,Clay County,2010,2023,2,0
 28025,28,MS,Clay County,2010,2024,3,0
 28027,28,MS,Coahoma County,2010,1976,10,2
-28027,28,MS,Coahoma County,2010,1977,12,3
+28027,28,MS,Coahoma County,2010,1977,13,3
 28027,28,MS,Coahoma County,2010,1978,8,4
 28027,28,MS,Coahoma County,2010,1979,3,0
 28027,28,MS,Coahoma County,2010,1980,1,0
@@ -30652,7 +30652,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 28037,28,MS,Franklin County,2010,2011,1,0
 28037,28,MS,Franklin County,2010,2012,1,0
 28037,28,MS,Franklin County,2010,2013,1,0
-28039,28,MS,George County,2010,1977,1,0
+28039,28,MS,George County,2010,1977,2,0
 28039,28,MS,George County,2010,1981,1,1
 28039,28,MS,George County,2010,1982,1,0
 28039,28,MS,George County,2010,2004,2,2
@@ -30950,7 +30950,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 28063,28,MS,Jefferson County,2010,2023,1,0
 28063,28,MS,Jefferson County,2010,2024,1,0
 28065,28,MS,Jefferson Davis County,2010,1976,2,0
-28065,28,MS,Jefferson Davis County,2010,1977,3,0
+28065,28,MS,Jefferson Davis County,2010,1977,6,0
 28065,28,MS,Jefferson Davis County,2010,1978,1,1
 28065,28,MS,Jefferson Davis County,2010,1980,3,0
 28065,28,MS,Jefferson Davis County,2010,1981,3,0
@@ -31236,7 +31236,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 28085,28,MS,Lincoln County,2010,2022,5,0
 28085,28,MS,Lincoln County,2010,2023,2,1
 28087,28,MS,Lowndes County,2010,1976,4,1
-28087,28,MS,Lowndes County,2010,1977,8,1
+28087,28,MS,Lowndes County,2010,1977,9,1
 28087,28,MS,Lowndes County,2010,1978,5,1
 28087,28,MS,Lowndes County,2010,1979,8,3
 28087,28,MS,Lowndes County,2010,1980,5,1
@@ -32950,7 +32950,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 29093,29,MO,Iron County,2010,2017,2,0
 29093,29,MO,Iron County,2010,2023,1,0
 29095,29,MO,Jackson County,2010,1976,108,12
-29095,29,MO,Jackson County,2010,1977,110,22
+29095,29,MO,Jackson County,2010,1977,120,23
 29095,29,MO,Jackson County,2010,1978,122,18
 29095,29,MO,Jackson County,2010,1979,126,20
 29095,29,MO,Jackson County,2010,1980,150,14
@@ -33910,7 +33910,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 29189,29,MO,St. Louis County,2010,2002,37,8
 29189,29,MO,St. Louis County,2010,2003,33,11
 29189,29,MO,St. Louis County,2010,2004,33,6
-29189,29,MO,St. Louis County,2010,2005,27,8
+29189,29,MO,St. Louis County,2010,2005,31,8
 29189,29,MO,St. Louis County,2010,2006,34,9
 29189,29,MO,St. Louis County,2010,2007,35,9
 29189,29,MO,St. Louis County,2010,2008,47,16
@@ -34205,11 +34205,11 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 29229,29,MO,Wright County,2010,2022,2,1
 29229,29,MO,Wright County,2010,2023,1,1
 29510,29,MO,St. Louis city,2010,1976,209,27
-29510,29,MO,St. Louis city,2010,1977,207,21
+29510,29,MO,St. Louis city,2010,1977,208,21
 29510,29,MO,St. Louis city,2010,1978,210,13
 29510,29,MO,St. Louis city,2010,1979,275,20
 29510,29,MO,St. Louis city,2010,1980,235,20
-29510,29,MO,St. Louis city,2010,1981,275,13
+29510,29,MO,St. Louis city,2010,1981,276,13
 29510,29,MO,St. Louis city,2010,1982,234,12
 29510,29,MO,St. Louis city,2010,1983,157,11
 29510,29,MO,St. Louis city,2010,1984,132,5
@@ -36256,7 +36256,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 34005,34,NJ,Burlington County,2010,2023,2,1
 34005,34,NJ,Burlington County,2010,2024,5,2
 34007,34,NJ,Camden County,2010,1976,26,4
-34007,34,NJ,Camden County,2010,1977,30,1
+34007,34,NJ,Camden County,2010,1977,32,1
 34007,34,NJ,Camden County,2010,1978,32,6
 34007,34,NJ,Camden County,2010,1979,33,8
 34007,34,NJ,Camden County,2010,1980,41,5
@@ -36397,7 +36397,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 34011,34,NJ,Cumberland County,2010,2023,13,2
 34011,34,NJ,Cumberland County,2010,2024,15,3
 34013,34,NJ,Essex County,2010,1976,133,20
-34013,34,NJ,Essex County,2010,1977,125,13
+34013,34,NJ,Essex County,2010,1977,126,13
 34013,34,NJ,Essex County,2010,1978,135,14
 34013,34,NJ,Essex County,2010,1979,165,20
 34013,34,NJ,Essex County,2010,1980,200,23
@@ -36562,7 +36562,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 34019,34,NJ,Hunterdon County,2010,2005,6,1
 34019,34,NJ,Hunterdon County,2010,2007,1,1
 34019,34,NJ,Hunterdon County,2010,2008,1,0
-34019,34,NJ,Hunterdon County,2010,2012,3,1
+34019,34,NJ,Hunterdon County,2010,2012,5,2
 34019,34,NJ,Hunterdon County,2010,2013,2,0
 34019,34,NJ,Hunterdon County,2010,2018,1,1
 34019,34,NJ,Hunterdon County,2010,2019,1,0
@@ -36743,7 +36743,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 34027,34,NJ,Morris County,2010,1999,7,3
 34027,34,NJ,Morris County,2010,2000,4,2
 34027,34,NJ,Morris County,2010,2001,1,0
-34027,34,NJ,Morris County,2010,2002,9,4
+34027,34,NJ,Morris County,2010,2002,11,4
 34027,34,NJ,Morris County,2010,2003,4,3
 34027,34,NJ,Morris County,2010,2004,4,3
 34027,34,NJ,Morris County,2010,2005,2,2
@@ -37078,7 +37078,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 34041,34,NJ,Warren County,2010,2021,1,1
 34041,34,NJ,Warren County,2010,2024,2,2
 35001,35,NM,Bernalillo County,2010,1976,42,4
-35001,35,NM,Bernalillo County,2010,1977,31,4
+35001,35,NM,Bernalillo County,2010,1977,39,5
 35001,35,NM,Bernalillo County,2010,1978,28,4
 35001,35,NM,Bernalillo County,2010,1979,56,9
 35001,35,NM,Bernalillo County,2010,1980,44,10
@@ -37133,7 +37133,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 35003,35,NM,Catron County,2010,2002,2,0
 35003,35,NM,Catron County,2010,2007,2,0
 35005,35,NM,Chaves County,2010,1976,6,0
-35005,35,NM,Chaves County,2010,1977,12,2
+35005,35,NM,Chaves County,2010,1977,14,3
 35005,35,NM,Chaves County,2010,1978,11,4
 35005,35,NM,Chaves County,2010,1979,7,3
 35005,35,NM,Chaves County,2010,1980,8,1
@@ -37338,7 +37338,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 35015,35,NM,Eddy County,2010,2010,2,2
 35015,35,NM,Eddy County,2010,2011,2,0
 35015,35,NM,Eddy County,2010,2012,6,1
-35015,35,NM,Eddy County,2010,2014,3,1
+35015,35,NM,Eddy County,2010,2014,5,1
 35015,35,NM,Eddy County,2010,2015,1,0
 35015,35,NM,Eddy County,2010,2016,3,0
 35015,35,NM,Eddy County,2010,2017,6,1
@@ -37387,7 +37387,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 35023,35,NM,Hidalgo County,2010,2011,1,0
 35023,35,NM,Hidalgo County,2010,2022,1,0
 35025,35,NM,Lea County,2010,1976,7,2
-35025,35,NM,Lea County,2010,1977,2,0
+35025,35,NM,Lea County,2010,1977,3,0
 35025,35,NM,Lea County,2010,1978,4,1
 35025,35,NM,Lea County,2010,1979,2,0
 35025,35,NM,Lea County,2010,1980,6,2
@@ -37461,7 +37461,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 35028,35,NM,Los Alamos County,2010,2008,1,1
 35028,35,NM,Los Alamos County,2010,2023,1,1
 35029,35,NM,Luna County,2010,1976,1,0
-35029,35,NM,Luna County,2010,1977,1,0
+35029,35,NM,Luna County,2010,1977,2,0
 35029,35,NM,Luna County,2010,1979,2,1
 35029,35,NM,Luna County,2010,1980,1,0
 35029,35,NM,Luna County,2010,1983,2,0
@@ -37677,7 +37677,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 35043,35,NM,Sandoval County,2010,2023,4,3
 35043,35,NM,Sandoval County,2010,2024,10,4
 35045,35,NM,San Juan County,2010,1976,5,3
-35045,35,NM,San Juan County,2010,1977,5,1
+35045,35,NM,San Juan County,2010,1977,6,1
 35045,35,NM,San Juan County,2010,1978,10,1
 35045,35,NM,San Juan County,2010,1979,9,2
 35045,35,NM,San Juan County,2010,1980,5,3
@@ -37881,7 +37881,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 35059,35,NM,Union County,2010,1989,1,0
 35059,35,NM,Union County,2010,1994,1,0
 35061,35,NM,Valencia County,2010,1976,1,0
-35061,35,NM,Valencia County,2010,1977,3,0
+35061,35,NM,Valencia County,2010,1977,4,0
 35061,35,NM,Valencia County,2010,1978,2,0
 35061,35,NM,Valencia County,2010,1979,2,0
 35061,35,NM,Valencia County,2010,1980,1,1
@@ -38702,7 +38702,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 36055,36,NY,Monroe County,2010,2010,47,6
 36055,36,NY,Monroe County,2010,2011,40,5
 36055,36,NY,Monroe County,2010,2012,41,3
-36055,36,NY,Monroe County,2010,2013,49,6
+36055,36,NY,Monroe County,2010,2013,50,6
 36055,36,NY,Monroe County,2010,2014,36,2
 36055,36,NY,Monroe County,2010,2015,39,1
 36055,36,NY,Monroe County,2010,2016,45,7
@@ -38790,9 +38790,9 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 36059,36,NY,Nassau County,2010,2023,13,4
 36059,36,NY,Nassau County,2010,2024,15,10
 36061,36,NY,New York County,2010,1976,759,64
-36061,36,NY,New York County,2010,1977,1647,145
+36061,36,NY,New York County,2010,1977,1650,146
 36061,36,NY,New York County,2010,1978,1617,152
-36061,36,NY,New York County,2010,1979,1881,141
+36061,36,NY,New York County,2010,1979,1882,141
 36061,36,NY,New York County,2010,1980,1798,134
 36061,36,NY,New York County,2010,1981,1572,127
 36061,36,NY,New York County,2010,1982,1657,131
@@ -38827,7 +38827,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 36061,36,NY,New York County,2010,2011,515,82
 36061,36,NY,New York County,2010,2012,419,50
 36061,36,NY,New York County,2010,2013,335,43
-36061,36,NY,New York County,2010,2014,344,40
+36061,36,NY,New York County,2010,2014,345,40
 36061,36,NY,New York County,2010,2015,367,39
 36061,36,NY,New York County,2010,2016,354,50
 36061,36,NY,New York County,2010,2017,290,47
@@ -39228,7 +39228,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 36083,36,NY,Rensselaer County,2010,2023,3,1
 36083,36,NY,Rensselaer County,2010,2024,1,0
 36087,36,NY,Rockland County,2010,1976,4,1
-36087,36,NY,Rockland County,2010,1977,10,2
+36087,36,NY,Rockland County,2010,1977,11,2
 36087,36,NY,Rockland County,2010,1978,3,1
 36087,36,NY,Rockland County,2010,1979,6,1
 36087,36,NY,Rockland County,2010,1980,6,3
@@ -39518,7 +39518,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 36103,36,NY,Suffolk County,2010,2023,16,4
 36103,36,NY,Suffolk County,2010,2024,1,0
 36105,36,NY,Sullivan County,2010,1976,5,1
-36105,36,NY,Sullivan County,2010,1977,3,1
+36105,36,NY,Sullivan County,2010,1977,4,1
 36105,36,NY,Sullivan County,2010,1978,17,2
 36105,36,NY,Sullivan County,2010,1979,8,2
 36105,36,NY,Sullivan County,2010,1980,7,2
@@ -39748,7 +39748,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 36117,36,NY,Wayne County,2010,2022,1,0
 36117,36,NY,Wayne County,2010,2024,2,0
 36119,36,NY,Westchester County,2010,1976,38,5
-36119,36,NY,Westchester County,2010,1977,39,11
+36119,36,NY,Westchester County,2010,1977,47,11
 36119,36,NY,Westchester County,2010,1978,33,2
 36119,36,NY,Westchester County,2010,1979,50,15
 36119,36,NY,Westchester County,2010,1980,56,4
@@ -41119,7 +41119,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 37065,37,NC,Edgecombe County,2010,2023,5,1
 37065,37,NC,Edgecombe County,2010,2024,10,4
 37067,37,NC,Forsyth County,2010,1976,25,10
-37067,37,NC,Forsyth County,2010,1977,34,8
+37067,37,NC,Forsyth County,2010,1977,37,10
 37067,37,NC,Forsyth County,2010,1978,20,3
 37067,37,NC,Forsyth County,2010,1979,14,3
 37067,37,NC,Forsyth County,2010,1980,17,2
@@ -41358,7 +41358,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 37079,37,NC,Greene County,2010,2023,2,1
 37079,37,NC,Greene County,2010,2024,2,0
 37081,37,NC,Guilford County,2010,1976,33,5
-37081,37,NC,Guilford County,2010,1977,41,10
+37081,37,NC,Guilford County,2010,1977,47,15
 37081,37,NC,Guilford County,2010,1978,35,8
 37081,37,NC,Guilford County,2010,1979,32,4
 37081,37,NC,Guilford County,2010,1980,33,4
@@ -42091,7 +42091,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 37117,37,NC,Martin County,2010,2023,3,1
 37117,37,NC,Martin County,2010,2024,3,0
 37119,37,NC,Mecklenburg County,2010,1976,64,7
-37119,37,NC,Mecklenburg County,2010,1977,56,7
+37119,37,NC,Mecklenburg County,2010,1977,58,7
 37119,37,NC,Mecklenburg County,2010,1978,55,9
 37119,37,NC,Mecklenburg County,2010,1979,60,3
 37119,37,NC,Mecklenburg County,2010,1980,69,9
@@ -42255,7 +42255,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 37127,37,NC,Nash County,2010,1999,14,2
 37127,37,NC,Nash County,2010,2000,12,2
 37127,37,NC,Nash County,2010,2001,11,2
-37127,37,NC,Nash County,2010,2002,7,1
+37127,37,NC,Nash County,2010,2002,8,1
 37127,37,NC,Nash County,2010,2003,15,3
 37127,37,NC,Nash County,2010,2004,8,2
 37127,37,NC,Nash County,2010,2005,11,3
@@ -43370,7 +43370,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 37181,37,NC,Vance County,2010,2023,9,0
 37181,37,NC,Vance County,2010,2024,7,0
 37183,37,NC,Wake County,2010,1976,25,5
-37183,37,NC,Wake County,2010,1977,24,5
+37183,37,NC,Wake County,2010,1977,26,5
 37183,37,NC,Wake County,2010,1978,26,6
 37183,37,NC,Wake County,2010,1979,26,5
 37183,37,NC,Wake County,2010,1980,25,5
@@ -44663,7 +44663,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 39047,39,OH,Fayette County,2010,2021,1,0
 39047,39,OH,Fayette County,2010,2022,1,1
 39049,39,OH,Franklin County,2010,1976,61,15
-39049,39,OH,Franklin County,2010,1977,54,10
+39049,39,OH,Franklin County,2010,1977,55,10
 39049,39,OH,Franklin County,2010,1978,89,18
 39049,39,OH,Franklin County,2010,1979,92,23
 39049,39,OH,Franklin County,2010,1980,100,17
@@ -47762,9 +47762,9 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 40109,40,OK,Oklahoma County,2010,2019,94,13
 40109,40,OK,Oklahoma County,2010,2020,92,23
 40109,40,OK,Oklahoma County,2010,2021,102,17
-40109,40,OK,Oklahoma County,2010,2022,91,12
+40109,40,OK,Oklahoma County,2010,2022,92,12
 40109,40,OK,Oklahoma County,2010,2023,78,15
-40109,40,OK,Oklahoma County,2010,2024,97,18
+40109,40,OK,Oklahoma County,2010,2024,98,18
 40111,40,OK,Okmulgee County,2010,1976,6,1
 40111,40,OK,Okmulgee County,2010,1977,2,0
 40111,40,OK,Okmulgee County,2010,1978,7,1
@@ -48188,7 +48188,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 40133,40,OK,Seminole County,2010,2012,2,0
 40133,40,OK,Seminole County,2010,2013,1,0
 40133,40,OK,Seminole County,2010,2014,1,0
-40133,40,OK,Seminole County,2010,2015,5,2
+40133,40,OK,Seminole County,2010,2015,7,3
 40133,40,OK,Seminole County,2010,2016,2,1
 40133,40,OK,Seminole County,2010,2018,2,0
 40133,40,OK,Seminole County,2010,2019,1,0
@@ -48444,7 +48444,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 40147,40,OK,Washington County,2010,2011,1,0
 40147,40,OK,Washington County,2010,2012,2,2
 40147,40,OK,Washington County,2010,2013,2,0
-40147,40,OK,Washington County,2010,2014,2,1
+40147,40,OK,Washington County,2010,2014,4,2
 40147,40,OK,Washington County,2010,2015,1,0
 40147,40,OK,Washington County,2010,2016,4,2
 40147,40,OK,Washington County,2010,2017,1,1
@@ -49019,7 +49019,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 41037,41,OR,Lake County,2010,2007,1,0
 41037,41,OR,Lake County,2010,2020,1,0
 41039,41,OR,Lane County,2010,1976,7,2
-41039,41,OR,Lane County,2010,1977,8,2
+41039,41,OR,Lane County,2010,1977,9,2
 41039,41,OR,Lane County,2010,1978,9,2
 41039,41,OR,Lane County,2010,1979,8,4
 41039,41,OR,Lane County,2010,1980,6,1
@@ -49573,7 +49573,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 42001,42,PA,Adams County,2010,2021,4,2
 42001,42,PA,Adams County,2010,2023,1,0
 42003,42,PA,Allegheny County,2010,1976,91,15
-42003,42,PA,Allegheny County,2010,1977,83,11
+42003,42,PA,Allegheny County,2010,1977,87,11
 42003,42,PA,Allegheny County,2010,1978,99,23
 42003,42,PA,Allegheny County,2010,1979,96,19
 42003,42,PA,Allegheny County,2010,1980,85,17
@@ -51399,7 +51399,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 42101,42,PA,Philadelphia County,2010,1987,270,43
 42101,42,PA,Philadelphia County,2010,1988,311,45
 42101,42,PA,Philadelphia County,2010,1989,485,53
-42101,42,PA,Philadelphia County,2010,1990,518,54
+42101,42,PA,Philadelphia County,2010,1990,520,54
 42101,42,PA,Philadelphia County,2010,1991,461,40
 42101,42,PA,Philadelphia County,2010,1992,448,36
 42101,42,PA,Philadelphia County,2010,1993,455,39
@@ -53872,7 +53872,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 45077,45,SC,Pickens County,2010,2023,4,1
 45077,45,SC,Pickens County,2010,2024,5,1
 45079,45,SC,Richland County,2010,1976,38,11
-45079,45,SC,Richland County,2010,1977,43,6
+45079,45,SC,Richland County,2010,1977,44,6
 45079,45,SC,Richland County,2010,1978,34,6
 45079,45,SC,Richland County,2010,1979,45,12
 45079,45,SC,Richland County,2010,1980,34,7
@@ -54582,7 +54582,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 47001,47,TN,Anderson County,2010,2022,1,0
 47001,47,TN,Anderson County,2010,2023,2,1
 47001,47,TN,Anderson County,2010,2024,2,0
-47003,47,TN,Bedford County,2010,1977,2,1
+47003,47,TN,Bedford County,2010,1977,3,1
 47003,47,TN,Bedford County,2010,1978,2,0
 47003,47,TN,Bedford County,2010,1979,5,0
 47003,47,TN,Bedford County,2010,1980,5,1
@@ -54910,7 +54910,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 47027,47,TN,Clay County,2010,2008,2,1
 47027,47,TN,Clay County,2010,2010,1,0
 47027,47,TN,Clay County,2010,2015,3,3
-47029,47,TN,Cocke County,2010,1977,4,0
+47029,47,TN,Cocke County,2010,1977,5,0
 47029,47,TN,Cocke County,2010,1979,3,0
 47029,47,TN,Cocke County,2010,1980,5,1
 47029,47,TN,Cocke County,2010,1982,4,1
@@ -56157,7 +56157,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 47111,47,TN,Macon County,2010,2017,2,0
 47111,47,TN,Macon County,2010,2022,1,0
 47113,47,TN,Madison County,2010,1976,12,3
-47113,47,TN,Madison County,2010,1977,5,1
+47113,47,TN,Madison County,2010,1977,6,1
 47113,47,TN,Madison County,2010,1978,12,1
 47113,47,TN,Madison County,2010,1979,5,2
 47113,47,TN,Madison County,2010,1980,7,4
@@ -62821,7 +62821,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 48439,48,TX,Tarrant County,2010,2013,89,23
 48439,48,TX,Tarrant County,2010,2014,83,22
 48439,48,TX,Tarrant County,2010,2015,81,15
-48439,48,TX,Tarrant County,2010,2016,115,24
+48439,48,TX,Tarrant County,2010,2016,118,24
 48439,48,TX,Tarrant County,2010,2017,113,18
 48439,48,TX,Tarrant County,2010,2018,73,13
 48439,48,TX,Tarrant County,2010,2019,103,20
@@ -64147,7 +64147,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 49031,49,UT,Piute County,2010,1989,1,0
 49033,49,UT,Rich County,2010,1983,1,0
 49035,49,UT,Salt Lake County,2010,1976,21,1
-49035,49,UT,Salt Lake County,2010,1977,25,3
+49035,49,UT,Salt Lake County,2010,1977,26,4
 49035,49,UT,Salt Lake County,2010,1978,28,5
 49035,49,UT,Salt Lake County,2010,1979,34,4
 49035,49,UT,Salt Lake County,2010,1980,31,5
@@ -65538,7 +65538,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 51059,51,VA,Fairfax County,2010,1995,15,5
 51059,51,VA,Fairfax County,2010,1996,17,2
 51059,51,VA,Fairfax County,2010,1997,16,4
-51059,51,VA,Fairfax County,2010,1998,17,8
+51059,51,VA,Fairfax County,2010,1998,18,9
 51059,51,VA,Fairfax County,2010,1999,15,2
 51059,51,VA,Fairfax County,2010,2000,2,1
 51059,51,VA,Fairfax County,2010,2001,2,0
@@ -69678,7 +69678,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 53051,53,WA,Pend Oreille County,2010,2018,1,0
 53051,53,WA,Pend Oreille County,2010,2020,2,1
 53051,53,WA,Pend Oreille County,2010,2022,1,1
-53053,53,WA,Pierce County,2010,1976,26,6
+53053,53,WA,Pierce County,2010,1976,27,6
 53053,53,WA,Pierce County,2010,1977,23,4
 53053,53,WA,Pierce County,2010,1978,19,4
 53053,53,WA,Pierce County,2010,1979,17,5
@@ -69989,7 +69989,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 53069,53,WA,Wahkiakum County,2010,1997,1,1
 53069,53,WA,Wahkiakum County,2010,2002,1,0
 53071,53,WA,Walla Walla County,2010,1976,1,0
-53071,53,WA,Walla Walla County,2010,1977,3,0
+53071,53,WA,Walla Walla County,2010,1977,4,0
 53071,53,WA,Walla Walla County,2010,1978,4,0
 53071,53,WA,Walla Walla County,2010,1979,7,0
 53071,53,WA,Walla Walla County,2010,1980,2,1
@@ -70084,7 +70084,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 53075,53,WA,Whitman County,2010,2022,1,0
 53075,53,WA,Whitman County,2010,2024,2,1
 53077,53,WA,Yakima County,2010,1976,12,1
-53077,53,WA,Yakima County,2010,1977,10,3
+53077,53,WA,Yakima County,2010,1977,11,3
 53077,53,WA,Yakima County,2010,1978,8,2
 53077,53,WA,Yakima County,2010,1979,16,5
 53077,53,WA,Yakima County,2010,1980,16,2
@@ -72499,7 +72499,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 55083,55,WI,Oconto County,2010,2021,2,0
 55083,55,WI,Oconto County,2010,2022,4,2
 55083,55,WI,Oconto County,2010,2023,1,0
-55085,55,WI,Oneida County,2010,1977,2,0
+55085,55,WI,Oneida County,2010,1977,3,0
 55085,55,WI,Oneida County,2010,1978,1,0
 55085,55,WI,Oneida County,2010,1979,1,1
 55085,55,WI,Oneida County,2010,1982,2,1
@@ -72579,7 +72579,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 55089,55,WI,Ozaukee County,2010,2023,2,0
 55091,55,WI,Pepin County,2010,2001,1,0
 55093,55,WI,Pierce County,2010,1976,3,0
-55093,55,WI,Pierce County,2010,1977,2,1
+55093,55,WI,Pierce County,2010,1977,3,2
 55093,55,WI,Pierce County,2010,1979,1,0
 55093,55,WI,Pierce County,2010,1980,1,1
 55093,55,WI,Pierce County,2010,1987,2,2
@@ -72653,7 +72653,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 55099,55,WI,Price County,2010,2013,1,1
 55099,55,WI,Price County,2010,2024,3,2
 55101,55,WI,Racine County,2010,1976,9,2
-55101,55,WI,Racine County,2010,1977,8,2
+55101,55,WI,Racine County,2010,1977,9,2
 55101,55,WI,Racine County,2010,1978,18,8
 55101,55,WI,Racine County,2010,1979,10,5
 55101,55,WI,Racine County,2010,1980,8,1
@@ -72931,7 +72931,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 55123,55,WI,Vernon County,2010,1992,1,0
 55123,55,WI,Vernon County,2010,1995,2,0
 55123,55,WI,Vernon County,2010,2004,1,0
-55123,55,WI,Vernon County,2010,2005,3,1
+55123,55,WI,Vernon County,2010,2005,6,3
 55123,55,WI,Vernon County,2010,2008,1,0
 55123,55,WI,Vernon County,2010,2011,2,2
 55123,55,WI,Vernon County,2010,2019,1,0
@@ -73366,7 +73366,7 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 56021,56,WY,Laramie County,2010,2012,2,0
 56021,56,WY,Laramie County,2010,2013,1,1
 56021,56,WY,Laramie County,2010,2014,3,1
-56021,56,WY,Laramie County,2010,2015,7,1
+56021,56,WY,Laramie County,2010,2015,9,2
 56021,56,WY,Laramie County,2010,2016,8,2
 56021,56,WY,Laramie County,2010,2017,5,1
 56021,56,WY,Laramie County,2010,2018,2,0
@@ -73584,8 +73584,3 @@ county_fips,state_fips,state_abb,county_name,boundary_vintage,year,total_victims
 56045,56,WY,Weston County,2010,2004,1,1
 56045,56,WY,Weston County,2010,2011,1,0
 56045,56,WY,Weston County,2010,2021,1,0
-66010,66,GU,Guam,2024,2012,2,1
-66010,66,GU,Guam,2024,2013,9,6
-66010,66,GU,Guam,2024,2014,6,1
-66010,66,GU,Guam,2024,2015,6,1
-66010,66,GU,Guam,2024,2017,1,0
