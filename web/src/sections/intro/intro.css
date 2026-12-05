@@ -1,0 +1,9 @@
+.site-intro-block { display: flex; align-items: center; gap: 28px; margin: 16px 0 32px; }
+.intro-text { flex: 1; }
+.intro-text .site-intro { font-size: 18px; line-height: 1.6; font-weight: 500; color: var(--near-black); margin: 0 0 16px; }
+.site-credits { font-size: 12px; color: var(--muted-ink); margin: 0; }
+.intro-stat { flex: 0 0 auto; max-width: 420px; display: flex; align-items: center; gap: 18px; border-left: 6px solid var(--gold); background: white; padding: 14px 18px; }
+.intro-stat-big { font-size: 40px; font-weight: 800; color: var(--teal); line-height: 1.1; }
+.intro-stat-line { font-size: 18px; margin-top: 2px; }
+.intro-stat-note { font-size: 12px; color: var(--muted-ink); margin-top: 6px; }
+@media (max-width: 800px) { .site-intro-block { flex-direction: column; align-items: stretch; } .intro-stat { max-width: none; } }
