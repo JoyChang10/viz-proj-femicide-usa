@@ -5,6 +5,7 @@ import { SocioeconomicSection } from './sections/socioeconomic/SocioeconomicSect
 import { FBI_COUNT_SOURCE } from './shared/geography'
 import PhotoBannerSection from './sections/photo-banner/PhotoBannerSection'
 import OffenderSexCoverage from './sections/demographics/OffenderSexCoverage'
+import IntroSection from './sections/intro/IntroSection'
 
 function updateStateUrl(fips?: string) {
   const url = new URL(window.location.href)
@@ -38,17 +39,15 @@ export default function App() {
       externalStateChangeVersion={externalStateVersion}
       onStateChange={selectState}
       renderTrends={state => <SocioeconomicSection state={state} />}
-      renderLayout={content => <>
+            renderLayout={content => <>
         <header className="site-header">
           <PhotoBannerSection />
-          <p className="site-intro">Exploring femicide in the United States through national homicide records and individually documented cases spanning the 1950s to 2026.</p>
+          <IntroSection />
         </header>
         <main>
-  {content}
-  <OffenderSexCoverage />
+          {content}
+          <OffenderSexCoverage />
           <DemographicsSection state={state} onStateChange={selectDemographicsState} embedded />
-
-  
 </main>
       </>}
     />
