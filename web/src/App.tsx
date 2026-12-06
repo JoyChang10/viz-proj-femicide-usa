@@ -38,7 +38,7 @@ export default function App() {
       stateFips={state}
       externalStateChangeVersion={externalStateVersion}
       onStateChange={selectState}
-      renderTrends={state => <SocioeconomicSection state={state} />}
+      renderTrends={(state, county) => <SocioeconomicSection state={state} county={county} />}
             renderLayout={content => <>
         <header className="site-header">
           <PhotoBannerSection />

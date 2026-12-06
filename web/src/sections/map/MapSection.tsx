@@ -20,7 +20,8 @@ interface MapSectionProps {
   stateFips?: string | null
   externalStateChangeVersion?: number
   onStateChange?: (stateFips?: string) => void
-  renderTrends?: (state: { fips: string; name: string }) => ReactNode
+  /** Socioeconomic trends for the selected state (and county), or for the whole country when state is null. */
+  renderTrends?: (state: { fips: string; name: string } | null, county?: { fips: string; name: string }) => ReactNode
   renderLayout?: (content: ReactNode) => ReactNode
 }
 
@@ -121,26 +122,6 @@ export function MapSection({ stateFips, onStateChange, externalStateChangeVersio
       if (returnFocus.current?.isConnected) returnFocus.current.focus({ preventScroll: true })
     }
   }, [record, getCityScroll])
-  const selectState = useCallback((next: AreaFeature) => {
-    if (next.properties.fips === stateFips) return
-    closeCity(); setCountyFips(undefined); setCounties(undefined); setPanel('trends')
-    onStateChange?.(next.properties.fips)
-  }, [closeCity, onStateChange, stateFips])
-  const selectCounty = useCallback((next: AreaFeature) => {
-    if (next.properties.fips === countyFips) return
-    closeCity(); setCountyFips(next.properties.fips); setPanel('profiles')
-  }, [closeCity, countyFips])
-  const onSelectArea = useCallback((next: AreaFeature) => {
-    if (state) selectCounty(next)
-    else selectState(next)
-  }, [state, selectCounty, selectState])
-  const reset = useCallback(() => {
-    closeCity(); setCountyFips(undefined); setCounties(undefined); setResetVersion(v => v + 1); setPanel('trends')
-    onStateChange?.()
-  }, [closeCity, onStateChange])
-  const backToState = useCallback(() => {
-    closeCity(); setCountyFips(undefined)
-  }, [closeCity])
   const countyProfiles = useMemo(() => {
     const inventory = new Map<string, { cities: City[]; count: number }>()
     if (!geo || !data) return inventory
@@ -154,6 +135,28 @@ export function MapSection({ stateFips, onStateChange, externalStateChangeVersio
     }
     return inventory
   }, [geo, data])
+  const selectState = useCallback((next: AreaFeature) => {
+    if (next.properties.fips === stateFips) return
+    closeCity(); setCountyFips(undefined); setCounties(undefined); setPanel('trends')
+    onStateChange?.(next.properties.fips)
+  }, [closeCity, onStateChange, stateFips])
+  const selectCounty = useCallback((next: AreaFeature) => {
+    if (next.properties.fips === countyFips) return
+    // Open Individual Profiles when the county has documented cases; otherwise stay on its trends
+    const hasProfiles = (countyProfiles.get(next.properties.fips)?.count ?? 0) > 0
+    closeCity(); setCountyFips(next.properties.fips); setPanel(hasProfiles ? 'profiles' : 'trends')
+  }, [closeCity, countyFips, countyProfiles])
+  const onSelectArea = useCallback((next: AreaFeature) => {
+    if (state) selectCounty(next)
+    else selectState(next)
+  }, [state, selectCounty, selectState])
+  const reset = useCallback(() => {
+    closeCity(); setCountyFips(undefined); setCounties(undefined); setResetVersion(v => v + 1); setPanel('trends')
+    onStateChange?.()
+  }, [closeCity, onStateChange])
+  const backToState = useCallback(() => {
+    closeCity(); setCountyFips(undefined)
+  }, [closeCity])
   const countyInventory = countyFips ? countyProfiles.get(countyFips) : undefined
   const visibleCities = useMemo(() => countyFips ? countyInventory?.cities ?? EMPTY_CITIES : city ? [city] : EMPTY_CITIES,
     [countyFips, countyInventory, city])
@@ -166,7 +169,7 @@ export function MapSection({ stateFips, onStateChange, externalStateChangeVersio
   })).sort((a, b) => a.label.localeCompare(b.label)), [counties])
   const years = geo ? `${geo.metadata.yearMin}–${geo.metadata.yearMax}` : ''
   const areas = state ? counties ?? EMPTY_AREAS : geo?.states ?? EMPTY_AREAS
-  const showTrends = !!state && panel === 'trends' && !!renderTrends
+  const showTrends = (!!state || !city) && panel === 'trends' && !!renderTrends   // national view included
   const statsArea = county ?? state
   const reportedCount = statsArea ? statsArea.properties.count : geo?.metadata.count ?? null
   const selectableStates = geo?.states.features.filter(area => Number(area.properties.fips) <= 56)
@@ -223,7 +226,7 @@ export function MapSection({ stateFips, onStateChange, externalStateChangeVersio
           {(county || !city || showTrends) && <GeographicStatistics key={statsArea?.properties.fips}
             name={statsArea?.properties.name ?? 'National victim count'} reported={reportedCount} years={years}
             profiles={county ? { count: profileCount, cities: visibleCities.length } : undefined} />}
-          {state && renderTrends && <div className="panel-control" role="group" aria-label="Information view">
+          {renderTrends && <div className="panel-control" role="group" aria-label="Information view">
             <button type="button" aria-pressed={showTrends} aria-controls="trends-panel" onClick={() => setPanel('trends')}>Socioeconomic Trends</button>
             <button type="button" aria-pressed={!showTrends} aria-controls="profiles-panel" onClick={() => setPanel('profiles')}>Individual Profiles</button>
           </div>}
@@ -231,9 +234,9 @@ export function MapSection({ stateFips, onStateChange, externalStateChangeVersio
             ? <div className="county-status" role="alert"><p>{countyError}</p><button onClick={() => setCountyAttempt(v => v + 1)}>Retry counties</button></div>
             : !counties ? <p className="county-status" role="status">Loading counties…</p>
               : !counties.features.length && <p className="county-status">County boundaries are unavailable for this territory.</p>)}
-          {state && renderTrends && <div className="sidebar-scroll trends-scroll" id="trends-panel"
+          {renderTrends && <div className="sidebar-scroll trends-scroll" id="trends-panel"
             role="region" aria-label="Socioeconomic trend charts" tabIndex={0} hidden={!showTrends}>
-            {renderTrends(state.properties)}
+            {renderTrends(state ? state.properties : null, county?.properties)}
           </div>}
           <div className="profiles-pane" id="profiles-panel" hidden={showTrends}>
             <div className="sidebar-scroll" ref={cityScroll} hidden={!!record}>

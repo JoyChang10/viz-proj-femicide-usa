@@ -46,7 +46,7 @@ test('trends handle loading, retry, keyboard years, and geographic coverage', as
     } else await route.fulfill({ body: csv, contentType: 'text/csv' })
   })
   await page.goto('/')
-  await expect(page.locator('.socioeconomic')).toHaveCount(0)
+  await expect(page.locator('.socioeconomic')).toHaveAttribute('data-state-fips', 'US')   // national trends by default
   const selector = page.getByLabel('Explore a state')
   await selector.selectOption('48')
   await expect(page.getByText('Loading socioeconomic trends…')).toBeVisible()
