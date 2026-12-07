@@ -27,7 +27,7 @@ export async function revealCityCounty(page: Page, city: City) {
   await page.getByRole('button', { name: 'Reset Map', exact: true }).click()
   await page.getByLabel('Explore a state').selectOption(fips.slice(0, 2))
   await selectCounty(page, fips)
-  await expect(page.getByText('Select a gold pin on the map to explore individual stories.')).toBeVisible()
+  await expect(page.getByRole('combobox', { name: 'Choose a city', exact: true })).toBeVisible()
 }
 export async function chooseCity(page: Page, city: City) {
   await revealCityCounty(page, city)

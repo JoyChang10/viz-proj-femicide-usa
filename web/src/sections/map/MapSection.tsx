@@ -167,6 +167,10 @@ export function MapSection({ stateFips, onStateChange, externalStateChangeVersio
     detail: area.properties.count === null ? 'No data' : `${number(area.properties.count)} reported victims`,
     area,
   })).sort((a, b) => a.label.localeCompare(b.label)), [counties])
+  const countyCityOptions = useMemo(() => (countyInventory?.cities ?? EMPTY_CITIES)
+    .filter(candidate => candidate.caseCount > 0)
+    .map(candidate => ({ value: candidate.id, label: candidate.label, city: candidate }))
+    .sort((a, b) => a.label.localeCompare(b.label)), [countyInventory])
   const years = geo ? `${geo.metadata.yearMin}–${geo.metadata.yearMax}` : ''
   const areas = state ? counties ?? EMPTY_AREAS : geo?.states ?? EMPTY_AREAS
   const showTrends = (!!state || !city) && panel === 'trends' && !!renderTrends   // national view included
@@ -251,10 +255,13 @@ export function MapSection({ stateFips, onStateChange, externalStateChangeVersio
                 : <div className="state-profile-guide">
                   <p><strong>Behind every number is a person.</strong></p>
                   <p>{!county ? "Select a county to explore individual victims' stories."
-                    : visibleCities.length ? 'Select a gold pin on the map to explore individual stories.'
+                    : countyCityOptions.length ? 'Choose a city or select a gold pin on the map to explore individual stories.'
                       : 'No individual profiles available.'}</p>
                   {!county && countyOptions.length > 0 && <GeographySearch label="Choose a county" suggestionsLabel="County suggestions"
                     groups={[{ options: countyOptions }]} onSelect={option => selectCounty(option.area)} />}
+                  {county && !showTrends && countyCityOptions.length > 0 &&
+                    <GeographySearch key={county.properties.fips} label="Choose a city" suggestionsLabel="City suggestions in this county"
+                      groups={[{ options: countyCityOptions }]} onSelect={option => selectCity(option.city)} />}
                 </div>}
             </>}
             </div>

@@ -94,7 +94,7 @@ test('a county with profiles opens Individual Profiles', async ({ page }) => {
   await page.goto('/?state=48')
   await chooseCounty(page, withProfiles.properties.name)
   await expect(page.getByRole('button', { name: 'Individual Profiles', exact: true })).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.getByText('Select a gold pin on the map to explore individual stories.')).toBeVisible()
+  await expect(page.getByRole('combobox', { name: 'Choose a city', exact: true })).toBeVisible()
 })
 
 test('a county without profiles stays on its socioeconomic trends, with a county line', async ({ page }) => {
