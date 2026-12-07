@@ -1,0 +1,55 @@
+:root {
+  --popover-surface: var(--paper);
+  --popover-ink: var(--near-black);
+  --popover-border: var(--rule);
+  --popover-shadow: 0 3px 12px var(--shadow);
+  --popover-radius: 5px;
+  --popover-padding: 11px 13px;
+  --popover-font: 400 12px/1.5 system-ui, sans-serif;
+}
+
+/* Leaflet creates its tooltip nodes outside React. */
+.popover-surface, .city-map .leaflet-tooltip {
+  box-sizing: border-box;
+  padding: var(--popover-padding);
+  background: var(--popover-surface);
+  color: var(--popover-ink);
+  border: 1px solid var(--popover-border);
+  border-radius: var(--popover-radius);
+  box-shadow: var(--popover-shadow);
+  font: var(--popover-font);
+  text-align: left;
+  text-shadow: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.floating-tooltip {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: max-content;
+  max-width: min(290px, calc(100vw - 16px));
+  z-index: 1000;
+  pointer-events: none;
+}
+.floating-tooltip[role="note"] { pointer-events: auto; }
+
+.info-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--info-ink, var(--teal-ink));
+  font: italic 750 12px/1 Georgia, serif;
+  cursor: pointer;
+  list-style: none;
+}
+.info-icon::-webkit-details-marker { display: none; }
+.info-icon:is(:hover, :focus-visible, [aria-expanded="true"]), details[open] > .info-icon {
+  background: var(--info-hover, var(--teal-wash));
+}
+.info-icon:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

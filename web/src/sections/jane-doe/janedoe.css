@@ -20,10 +20,4 @@
 .jd-note { margin-top: 8px; font-size: 11px; color: var(--muted-ink); max-width: 100ch; }
 .jd-chart circle { cursor: pointer; outline: none; }
 .jd-chart circle:focus-visible { stroke: var(--near-black); stroke-width: 3; }
-.jd-tooltip {
-  position: absolute; transform: translate(-50%, calc(-100% - 14px)); pointer-events: none;
-  display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; font-size: 12px;
-  background: var(--paper); border: 1px solid var(--rule); border-radius: 4px;
-  box-shadow: 0 2px 8px var(--shadow); white-space: nowrap; z-index: 5;
-}
 .jd-frame { display: block; width: 100%; height: 720px; border: 0; }

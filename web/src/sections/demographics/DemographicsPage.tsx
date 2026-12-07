@@ -1,3 +1,4 @@
+import { FloatingTooltip } from '../../shared/components/FloatingTooltip'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import './demographics.css'
 import './demographics-navigation.css'
@@ -333,7 +334,7 @@ function CategoryBar({
         `${sourceName}, ${label}: ${row.count.toLocaleString()} victims, ` +
         `${row.percent.toFixed(2)} percent`
       }
-      title={`${sourceName}: ${row.count.toLocaleString()} victims`}
+      data-tooltip={`${sourceName}: ${row.count.toLocaleString()} victims`}
       style={{
         display: 'block',
         width: '100%',
@@ -604,7 +605,7 @@ function RateDotPlot({
                   <>
                     <span className="dc-dot-point dc-dot-point-comparison"
                       aria-hidden="true" style={{left: `${xB}%`}}
-                      title={`${comparisonName}: ${format(pair.comparison)}`} />
+                      data-tooltip={`${comparisonName}: ${format(pair.comparison)}`} />
                     <span className="dc-dot-value dc-dot-value-comparison"
                       aria-hidden="true" style={valuePosition(b)}>{format(pair.comparison)}</span>
                   </>
@@ -613,7 +614,7 @@ function RateDotPlot({
                   <>
                     <span className="dc-dot-point dc-dot-point-selected"
                       aria-hidden="true" style={{left: `${xA}%`}}
-                      title={`${selectedName}: ${format(pair.selected)}`} />
+                      data-tooltip={`${selectedName}: ${format(pair.selected)}`} />
                     <span className="dc-dot-value dc-dot-value-selected"
                       aria-hidden="true" style={valuePosition(a)}>{format(pair.selected)}</span>
                   </>
@@ -654,7 +655,7 @@ function AgeRaceHeatmap({
   visibleAges: string[]
   visibleRaces: string[]
 }) {
-  const [activeCell, setActiveCell] = useState<string | null>(null)
+  const [activeCell, setActiveCell] = useState<HTMLTableCellElement | null>(null)
 
   const data = rateRows.filter(row =>
     row.period === '1990–2024' &&
@@ -716,7 +717,7 @@ function AgeRaceHeatmap({
               fontSize: '12px', padding: '5px 3px'
             }}>Age</th>
             {visibleRaces.map(race => (
-              <th key={race} scope="col" title={race} style={{
+              <th key={race} scope="col" data-tooltip={race} style={{
                 fontSize: '12px', padding: '5px 2px',
                 overflowWrap: 'anywhere'
               }}>
@@ -732,9 +733,8 @@ function AgeRaceHeatmap({
                 textAlign: 'left', fontSize: '12px',
                 padding: '7px 3px', fontWeight: 600
               }}>{age}</th>
-              {visibleRaces.map((race, columnIndex) => {
-                const cellKey = `${race}|${age}`
-                const row = lookUp.get(cellKey)
+              {visibleRaces.map(race => {
+                const row = lookUp.get(`${race}|${age}`)
                 const valid = row?.rate !== null && row?.rate !== undefined
                 const lowCount = valid && row.victimRecords < 10
                 const ratio = valid && colorMax > 0 ? Math.min(1, row.rate! / colorMax) : 0
@@ -753,15 +753,12 @@ function AgeRaceHeatmap({
                     key={race}
                     tabIndex={0}
                     aria-label={description}
-                    onMouseEnter={() => setActiveCell(cellKey)}
-                    onMouseLeave={() => setActiveCell(current =>
-                      current === cellKey ? null : current
-                    )}
-                    onFocus={() => setActiveCell(cellKey)}
-                    onBlur={() => setActiveCell(current =>
-                      current === cellKey ? null : current
-                    )}
-                    onClick={() => setActiveCell(cellKey)}
+                    data-cell={`${race}|${age}`}
+                    onMouseEnter={event => setActiveCell(event.currentTarget)}
+                    onMouseLeave={() => setActiveCell(null)}
+                    onFocus={event => setActiveCell(event.currentTarget)}
+                    onBlur={() => setActiveCell(null)}
+                    onClick={event => setActiveCell(event.currentTarget)}
                     style={{
                       position: 'relative',
                       backgroundColor: bg,
@@ -784,22 +781,8 @@ function AgeRaceHeatmap({
                       }} />
                     )}
 
-                    {/* Positioned toward the table interior to avoid scrolling. */}
-                    {activeCell === cellKey && (
-                      <div role="tooltip" aria-hidden="true" style={{
-                        position: 'absolute', bottom: 'calc(100% + 5px)',
-                        ...(columnIndex < 2 ? { left: 0 } : { right: 0 }),
-                        zIndex: 20,
-                        width: '216px', maxWidth: '74vw',
-                        padding: '9px 11px', boxSizing: 'border-box',
-                        border: '1px solid var(--rule)', borderRadius: '6px',
-                        backgroundColor: 'var(--paper)', color: 'var(--near-black)',
-                        textShadow: 'none',
-                        boxShadow: '0 3px 10px var(--shadow)',
-                        textAlign: 'left', fontSize: '12px',
-                        lineHeight: 1.45, whiteSpace: 'normal',
-                        pointerEvents: 'none'
-                      }}>
+                    {activeCell?.dataset.cell === `${race}|${age}` && (
+                      <FloatingTooltip anchor={activeCell}>
                         <strong style={{ display: 'block', marginBottom: '4px' }}>
                           {raceShortLabels[race]} · {age}
                         </strong>
@@ -819,7 +802,7 @@ function AgeRaceHeatmap({
                             Small count — interpret cautiously
                           </div>
                         )}
-                      </div>
+                      </FloatingTooltip>
                     )}
                   </td>
                 )

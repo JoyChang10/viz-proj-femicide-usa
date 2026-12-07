@@ -43,11 +43,11 @@ export function StatisticInfo({ label, text }: { label: string; text: string }) 
     onFocus={() => setPreview(true)}
     onBlur={dismiss}
     onKeyDown={event => { if (event.key === 'Escape') dismiss() }}>
-    <button className="count-info" type="button" aria-label={`About ${label.toLowerCase()}`}
+    <button className="count-info info-icon" type="button" aria-label={`About ${label.toLowerCase()}`}
       aria-describedby={id} aria-expanded={open} onClick={() => {
         setPreview(false)
         setPinned(!pinned)
       }}>i</button>
-    <span ref={popover} className="statistic-popover" id={id} role="tooltip" data-above={above} hidden={!open}>{text}</span>
+    <span ref={popover} className="statistic-popover popover-surface" id={id} role="tooltip" data-above={above} hidden={!open}>{text}</span>
   </span>
 }

@@ -31,7 +31,7 @@ export default function OffenderSexCoverage() {
             key={group.key}
             className={`dc-coverage-segment dc-coverage-${group.key}`}
             style={{ width: `${group.count / TOTAL_FEMALE_VICTIMS * 100}%` }}
-            title={`${group.label}: ${number.format(group.count)} records`}
+            data-tooltip={`${group.label}: ${number.format(group.count)} records`}
           />
         ))}
       </div>

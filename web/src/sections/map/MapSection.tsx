@@ -220,10 +220,10 @@ export function MapSection({ stateFips, onStateChange, externalStateChangeVersio
         <aside className="explorer-sidebar" aria-label="Geographic statistics and individual profiles">
           {state && <nav className="geo-navigation" aria-label="Map navigation">
             <button type="button" onClick={reset}><span aria-hidden="true">←</span><span>All States</span></button>
-            {county && <button type="button" title={state.properties.name} onClick={backToState}>
+            {county && <button type="button" data-tooltip={state.properties.name} onClick={backToState}>
               <span aria-hidden="true">←</span><span>{state.properties.name}</span>
             </button>}
-            {city && <button type="button" title={county?.properties.name ?? state.properties.name}
+            {city && <button type="button" data-tooltip={county?.properties.name ?? state.properties.name}
               aria-label={county?.properties.name ?? state.properties.name} onClick={closeCity}>
               <span aria-hidden="true">←</span><span>{county?.properties.name.replace(/ County$/, '') ?? state.properties.name}</span>
             </button>}

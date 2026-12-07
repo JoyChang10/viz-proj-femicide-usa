@@ -12,6 +12,6 @@ export function Tooltip({ children, text, className = '' }: {
     onPointerEnter={() => setDismissed(false)} onFocus={() => setDismissed(false)}
     onKeyDown={event => { if (event.key === 'Escape') setDismissed(true) }}>
     {children(id)}
-    <span id={id} role="tooltip" className="tooltip-text">{text}</span>
+    <span id={id} role="tooltip" className="tooltip-text popover-surface">{text}</span>
   </span>
 }

@@ -105,7 +105,7 @@ function AgePairHeatmap({ rows }: { rows: ComparisonRow[] }) {
             const value = pct(n, total)
             const strength = total ? Math.max(5, Math.round(value / largest * 68)) : 0
             return <div role="cell" className="pdc-matrix-cell" key={offAge}
-              title={`${victimAge} female victims; ${offAge} male offenders: ${total ? `${value.toFixed(1)}%` : 'N/A'} (${pretty(n)} of ${pretty(total)} with known ages)`}
+              data-tooltip={`${victimAge} female victims; ${offAge} male offenders: ${total ? `${value.toFixed(1)}%` : 'N/A'} (${pretty(n)} of ${pretty(total)} with known ages)`}
               style={{ backgroundColor: `color-mix(in srgb, var(--teal, #248780) ${strength}%, var(--paper, #fffefb))` }}>
               {total ? `${value.toFixed(1)}%` : '—'}
             </div>

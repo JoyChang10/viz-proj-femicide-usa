@@ -154,15 +154,11 @@ export default function NationalTrendSection() {
               {EVENTS.filter(event => event.kind === 'shock').map(event => (
                 <rect key={event.slug} x={x(event.year)} y={T}
                   width={x(Math.min(MAX_YEAR, event.year + (event.slug === 'recession' ? 1.5 : 1.8))) - x(event.year)}
-                  height={PLOT_H} className={`nt-event-band nt-band-${event.slug}`}>
-                  <title>{event.label}, {event.year}: date marker only</title>
-                </rect>
+                  height={PLOT_H} className={`nt-event-band nt-band-${event.slug}`} data-tooltip={`${event.label}, ${event.year}: date marker only`} />
               ))}
               {EVENTS.filter(event => event.kind === 'policy').map(event => (
                 <line key={event.slug} x1={x(event.year)} x2={x(event.year)}
-                  y1={T} y2={T + PLOT_H} className={`nt-event-line nt-line-${event.slug}`}>
-                  <title>{event.label}, {event.year}: date marker only</title>
-                </line>
+                  y1={T} y2={T + PLOT_H} className={`nt-event-line nt-line-${event.slug}`} data-tooltip={`${event.label}, ${event.year}: date marker only`} />
               ))}
               <line x1={L} x2={WIDTH - R} y1={T + PLOT_H} y2={T + PLOT_H} className="nt-axis" />
               <line x1={L} x2={L} y1={T} y2={T + PLOT_H} className="nt-axis" />
@@ -180,9 +176,7 @@ export default function NationalTrendSection() {
                     aria-label={`${row.year}: ${row.rate.toFixed(2)} recorded victims per 100,000 women; ${row.victimRecords.toLocaleString()} victim records`}
                     onMouseEnter={() => setActiveYear(row.year)}
                     onFocus={() => setActiveYear(row.year)}
-                    onClick={() => setActiveYear(row.year)}>
-                    <title>{row.year}: {row.rate.toFixed(2)} per 100,000 women</title>
-                  </circle>
+                    onClick={() => setActiveYear(row.year)} data-tooltip={`${row.year}: ${row.rate.toFixed(2)} per 100,000 women`} />
                   <circle cx={x(row.year)} cy={y(row.rate)}
                     r={row.year === selected?.year ? 5.4 : 3.6}
                     className={`nt-point${row.year === selected?.year ? ' nt-point-selected' : ''}`} />

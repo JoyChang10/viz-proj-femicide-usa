@@ -3,13 +3,12 @@ import L from 'leaflet'
 import { useMap } from 'react-leaflet'
 import type { AreaFeature, Areas } from '../../../shared/geography'
 import { number } from '../../../shared/format'
+import { keepMarkerTooltipClear } from '../lib/markerTooltip'
 
 const BUBBLE_DIAMETER = 32
 const PROFILE_BADGE_EXTENT = 4
 const PROFILE_COLLISION_RADIUS = 23
 const BUBBLE_GAP = 3
-const TOOLTIP_GAP = 7
-const TOOLTIP_INSET = 4
 
 function tooltip(lines: string[], exploreProfiles: boolean) {
   const element = document.createElement('div')
@@ -34,32 +33,6 @@ function tooltip(lines: string[], exploreProfiles: boolean) {
     element.append(note)
   }
   return element
-}
-
-function placeCountyTooltip(map: L.Map, tip: L.Tooltip, location: L.LatLng, extent: number) {
-  const element = tip.getElement()
-  if (!element) return
-  const { x, y } = map.latLngToContainerPoint(location)
-  const size = map.getSize()
-  const halfWidth = element.offsetWidth / 2
-  const halfHeight = element.offsetHeight / 2
-  const left = halfWidth + TOOLTIP_INSET
-  const top = halfHeight + TOOLTIP_INSET
-  const above = y - extent - TOOLTIP_GAP - halfHeight
-  const below = y + extent + TOOLTIP_GAP + halfHeight
-  const centerX = Math.min(Math.max(x, left), size.x - left)
-  if (above >= top || below <= size.y - top) {
-    tip.setLatLng(map.containerPointToLatLng([centerX, above >= top ? above : below]))
-    return
-  }
-  const west = x - extent - TOOLTIP_GAP - halfWidth
-  const east = x + extent + TOOLTIP_GAP + halfWidth
-  const side = west >= left ? west : east <= size.x - left ? east : undefined
-  if (side !== undefined) {
-    tip.setLatLng(map.containerPointToLatLng([side, Math.min(Math.max(y, top), size.y - top)]))
-    return
-  }
-  tip.setLatLng(map.containerPointToLatLng([centerX, y >= size.y / 2 ? above : below]))
 }
 
 function markerIcon(count: number | null, hasProfiles: boolean) {
@@ -189,12 +162,8 @@ export function GeographicBoundaries({ areas, level, stateOverview, selectedCoun
           riseOnHover: true,
         }).bindTooltip(tooltip(lines, hasProfiles), {
           direction: 'center', offset: [0, 0], className: 'county-marker-tooltip',
-        }).on('click', () => onSelect(area)).on('tooltipopen', ({ tooltip: tip }: L.TooltipEvent) => {
-          const place = () => placeCountyTooltip(map, tip, center, extent)
-          place()
-          map.on('move zoom resize', place)
-          marker.once('tooltipclose', () => map.off('move zoom resize', place))
-        }).addTo(bubbles)
+        }).on('click', () => onSelect(area)).addTo(bubbles)
+        keepMarkerTooltipClear(map, marker, extent)
         const element = marker.getElement()
         if (element) {
           element.dataset.countyFips = fips

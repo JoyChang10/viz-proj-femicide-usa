@@ -21,7 +21,7 @@ export function VictimDotGrid({ city, cases, loading, error, selectedId, onSelec
   return <section className="city-dot-view" aria-labelledby="city-title" aria-busy={loading}>
     <CityCaseHeader city={city} onClose={onClose} />
     {city.caseCount > 1 && <div className="victim-dot-preview-slot">
-      {preview ? <div id={tooltipId} className="victim-dot-preview" role="tooltip">
+      {preview ? <div id={tooltipId} className="victim-dot-preview popover-surface" role="tooltip">
         <strong>{preview.name}</strong><span>{caseSummary(preview)}</span>
       </div> : <p className="city-view-note">Each dot represents one victim.<br />Dot positions do not show geographic locations.</p>}
     </div>}

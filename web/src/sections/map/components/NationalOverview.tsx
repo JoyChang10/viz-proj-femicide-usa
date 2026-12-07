@@ -13,6 +13,7 @@ export function NationalOverview({ areas, onSelect, onZoomSelect }: {
   onZoomSelect: (area: AreaFeature) => void
 }) {
   const container = useRef<HTMLDivElement>(null)
+  const tooltip = useRef<HTMLDivElement>(null)
   const currentView = useRef(ORIGINAL_VIEW)
   const [view, setView] = useState(ORIGINAL_VIEW)
   const zoomTarget = useRef<{ fips?: string; effort: number; entered: boolean }>({ effort: 0, entered: false })
@@ -93,9 +94,15 @@ export function NationalOverview({ areas, onSelect, onZoomSelect }: {
     [[12, 12], [Math.max(30, size.width - 12), Math.max(40, size.height - 26)]],
     { type: 'FeatureCollection', features: states },
   )), [states, size])
-  const preview = (area: AreaFeature, x: number, y: number) => setHover({
-    area, x: Math.max(8, Math.min(size.width - 248, x)), y: Math.max(8, Math.min(size.height - 64, y)),
-  })
+  const preview = (area: AreaFeature, x: number, y: number) => setHover({ area, x, y })
+  useLayoutEffect(() => {
+    if (!hover || !tooltip.current) return
+    const { offsetWidth, offsetHeight } = tooltip.current
+    const x = Math.max(8, Math.min(size.width - offsetWidth - 8, hover.x + 10))
+    const above = hover.y - offsetHeight - 8
+    const y = above >= 8 ? above : hover.y + 8
+    tooltip.current.style.transform = `translate(${x}px, ${y}px)`
+  }, [hover, size.width, data])
   const rateLabel = (area: AreaFeature) => {
     const rate = data?.rates[area.properties.fips] ?? null
     if (!data) return error ? 'State rates unavailable' : 'Loading state rates'
@@ -121,12 +128,12 @@ export function NationalOverview({ areas, onSelect, onZoomSelect }: {
           }}
           onMouseMove={event => {
             const rect = container.current!.getBoundingClientRect()
-            preview(area, event.clientX - rect.left + 12, event.clientY - rect.top - 38)
+            preview(area, event.clientX - rect.left, event.clientY - rect.top)
           }}
           onMouseLeave={() => setHover(undefined)}
           onFocus={event => {
             const rect = event.currentTarget.getBoundingClientRect(), parent = container.current!.getBoundingClientRect()
-            preview(area, rect.x - parent.x, rect.y - parent.y - 38)
+            preview(area, rect.x - parent.x, rect.y - parent.y)
           }} onBlur={() => setHover(undefined)} />)}
         {states.filter(f => ['02', '15'].includes(f.properties.fips)).map(area => {
           const bounds = path.bounds(area)
@@ -135,7 +142,7 @@ export function NationalOverview({ areas, onSelect, onZoomSelect }: {
         })}
         </g>
       </svg>
-      {hover && <div className="national-tooltip" role="tooltip" style={{ left: hover.x, top: hover.y }}>
+      {hover && <div ref={tooltip} className="national-tooltip popover-surface" role="tooltip">
         {hover.area.properties.name} · {rateLabel(hover.area)}
       </div>}
     </div>

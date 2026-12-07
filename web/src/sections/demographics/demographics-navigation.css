@@ -56,21 +56,6 @@
 .demographics-section .dc-chart-heading > h3,
 .demographics-section .dc-chart-heading > h4 { flex: 0 1 auto; }
 .demographics-section .dc-chart-info { position: relative; flex: 0 0 auto; align-self: baseline; }
-.demographics-section .dc-chart-info summary {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 19px; height: 19px; border: 1px solid var(--teal, #287f7f);
-  border-radius: 50%; color: var(--teal, #287f7f); background: var(--paper, #fffefb);
-  font-size: 12px; font-weight: 750; font-family: Georgia,serif; font-style: italic;
-  cursor: pointer; list-style: none;
-}
-.demographics-section .dc-chart-info summary::-webkit-details-marker { display: none; }
-.demographics-section .dc-chart-info-popover {
-  position: absolute; top: 28px; left: -8px; z-index: 80;
-  width: min(290px, 75vw); background: var(--paper, #fffefb);
-  color: var(--near-black, #24312d); border: 1px solid var(--rule, #dedfdb);
-  box-shadow: 0 3px 12px var(--shadow, rgba(0,0,0,.14)); border-radius: 5px;
-  padding: 11px 13px; font-weight: normal; font-size: 12px; line-height: 1.5;
-}
 @media (max-width: 760px) {
   .demographics-section .dc-sticky-fields { gap: 7px; }
   .demographics-section .dc-sticky-fields label { flex-basis: 130px; }

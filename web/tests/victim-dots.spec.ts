@@ -92,7 +92,7 @@ test('city headings and dots stay compact and long geographic links fit on one r
   const navigation = page.getByRole('navigation', { name: 'Map navigation' })
   const county = navigation.getByRole('button', { name: 'San Luis Obispo County', exact: true })
   await expect(county).toHaveText('←San Luis Obispo')
-  await expect(county).toHaveAttribute('title', 'San Luis Obispo County')
+  await expect(county).toHaveAttribute('data-tooltip', 'San Luis Obispo County')
   for (const width of [1440, 940, 320]) {
     await page.setViewportSize({ width, height: 850 })
     const links = await navigation.getByRole('button').evaluateAll(buttons =>

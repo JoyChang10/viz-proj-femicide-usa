@@ -7,7 +7,6 @@ const LEFT = 39          // room for the y-axis labels
 const RIGHT_PAD = 13
 const TOP = 10
 const BOTTOM_PAD = 26    // room for the year labels
-const CALLOUT_GAP = 15   // minimum vertical distance between two callouts, in pixels
 
 /** A line drawn on top of the US average: the state, or the selected county (most local last). */
 export type ChartLine = { kind: 'state' | 'county'; label: string; values: Series }
@@ -111,11 +110,7 @@ export function TrendChart({ metric, years, us, lines, focus, highlight, onHighl
     const diff = usAtYear === null ? '' : ` (${formatDiff(value - usAtYear)} vs US)`
     return [{ kind: line.kind, text: `${line.label}: ${format(value)}${diff}`, y: y(value) }]
   }).sort((a, b) => a.y - b.y)
-  for (let index = 1; index < callouts.length; index++) {   // keep callouts from overlapping
-    callouts[index].y = Math.max(callouts[index].y, callouts[index - 1].y + CALLOUT_GAP)
-  }
-  for (const callout of callouts) callout.y = Math.min(callout.y, HEIGHT - 8)   // stay inside the plot
-  const flip = selectedYear !== undefined && x(selectedYear) > WIDTH * 0.55
+  const flip = selectedYear !== undefined && x(selectedYear) > WIDTH * 0.5
 
   // Screen-reader summary of the hovered year (only the focused chart announces it)
   const readout = selectedYear === undefined ? '' : [
@@ -169,11 +164,11 @@ export function TrendChart({ metric, years, us, lines, focus, highlight, onHighl
         {ticks.map(year => <text className="trend-tick" key={year} x={x(year)} y={BOTTOM + 17} textAnchor="middle">{year}</text>)}
         {selectedYear !== undefined && <line className="trend-guide" x1={x(selectedYear)} x2={x(selectedYear)} y1={TOP} y2={BOTTOM} />}
       </svg>
-      {selectedYear !== undefined && callouts.map(callout =>
-        <span key={callout.kind} className={`trend-callout trend-callout--${callout.kind}${flip ? ' trend-callout--left' : ''}`}
-          style={{ left: x(selectedYear), top: callout.y }} aria-hidden="true">
-          {callout.text}
-        </span>)}
+      {selectedYear !== undefined && callouts.length > 0 &&
+        <div className={`popover-surface trend-callouts${flip ? ' trend-callouts--left' : ''}`}
+          style={{ left: x(selectedYear) }} aria-hidden="true">
+          {callouts.map(callout => <span key={callout.kind} className={`trend-callout trend-callout--${callout.kind}`}>{callout.text}</span>)}
+        </div>}
     </div>
     <p className="sr-only" role="status" aria-live={focused ? 'polite' : 'off'}>{readout}</p>
   </figure>

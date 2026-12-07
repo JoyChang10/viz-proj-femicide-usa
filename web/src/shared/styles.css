@@ -35,8 +35,6 @@ footer { margin-top: 18px; padding: 13px 0 18px; border-top: 1px solid var(--rul
 .interface-tooltip { position: relative; }
 .interface-tooltip .tooltip-text {
   visibility: hidden; position: absolute; z-index: 5; left: 0; bottom: 100%; width: 100%;
-  padding: 8px 10px; border-radius: 3px; background: var(--near-black); color: var(--paper);
-  text-align: left; font-size: 12px; font-weight: 400; line-height: 1.5;
 }
 .interface-tooltip[data-dismissed="false"]:is(:hover, :focus-within) .tooltip-text { visibility: visible; }
 

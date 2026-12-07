@@ -1,3 +1,4 @@
+import { keepMarkerTooltipClear } from '../lib/markerTooltip'
 import { useEffect, useRef } from 'react'
 import L from 'leaflet'
 import { useMap } from 'react-leaflet'
@@ -43,7 +44,6 @@ function markerIcon(feature: MapFeature, cityDiameter: (count: number) => number
     className: clustered ? 'case-cluster-marker' : 'single-city-marker',
     html: content, iconSize: [size, size],
     iconAnchor: [size / 2, (size + diameter) / 2 + 5],
-    tooltipAnchor: [0, -diameter / 2 - 5],
   })
 }
 
@@ -102,10 +102,10 @@ export function ClusteredCityMarkers({ index, cities, onSelect, selectedId, scal
         const tip = document.createElement('span')
         tip.textContent = label
         const marker = L.marker([lat, lng], {
-          icon: markerIcon(feature, cityDiameter), title: label, alt: label,
+          icon: markerIcon(feature, cityDiameter), alt: label,
           keyboard: true, riseOnHover: true, autoPanOnFocus: false,
           zIndexOffset: key === `city:${selectedRef.current}` ? 1000 : 0,
-        }).bindTooltip(tip).on('click', () => {
+        }).bindTooltip(tip, { direction: 'center' }).on('click', () => {
           if (isCluster(feature)) zoomToCluster(map, index, feature)
           else {
             const city = cityById.get(feature.properties.cityId)
@@ -113,6 +113,7 @@ export function ClusteredCityMarkers({ index, cities, onSelect, selectedId, scal
           }
         }).addTo(layer)
         const element = marker.getElement()
+        keepMarkerTooltipClear(map, marker, (element?.offsetHeight ?? 0) + 5)
         element?.setAttribute('aria-label', label)
         if (element) {
           // Leaflet 1.9 gives div markers a button role and tab stop, but does
