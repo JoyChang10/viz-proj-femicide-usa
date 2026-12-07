@@ -16,7 +16,10 @@
   font: 700 11px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap;
   color: var(--near-black); border: 1.5px solid var(--symbol-stroke); background: var(--symbol-fill);
 }
-.county-symbol { --symbol-fill: var(--teal); --symbol-stroke: var(--county-stroke); }
+.county-symbol {
+  --symbol-fill: var(--teal); --symbol-stroke: var(--teal-border);
+  border-width: 1px; font-size: 10px;
+}
 .county-symbol--with-profiles { box-shadow: 0 0 0 2px var(--gold); }
 .county-profile-badge {
   display: inline-grid; flex: none; justify-items: center; align-content: center; gap: 1px;
@@ -26,7 +29,7 @@
 .county-profile-badge::before { width: 3px; height: 3px; border-radius: 50%; }
 .county-profile-badge::after { width: 6px; height: 3px; border-radius: 3px 3px 1px 1px; }
 .county-symbol > .county-profile-badge, .county-marker-count > .county-profile-badge { position: absolute; top: -3px; right: -3px; }
-.marker-key .county-symbol--with-profiles { width: 13px; height: 13px; box-shadow: 0 0 0 1.5px var(--gold); }
+.marker-key .county-symbol--with-profiles { box-shadow: 0 0 0 1.5px var(--gold); }
 .marker-key .county-symbol--with-profiles .county-profile-badge { transform: scale(.75); transform-origin: top right; }
 .county-symbol.missing-symbol { --symbol-fill: var(--no-data); border-style: dashed; }
 .profile-symbol { --symbol-fill: var(--gold); --symbol-stroke: var(--gold-ink); box-shadow: 0 0 0 1px var(--white); }
@@ -37,7 +40,6 @@
 .profile-symbol::after { border-width: 4px 2px 0; border-top-color: var(--symbol-fill); }
 .county-count-marker, .case-cluster-marker, .single-city-marker { cursor: pointer; }
 .county-count-marker { position: absolute; }
-.county-count-marker--long { font-size: 9px; }
 .county-count-marker:is(:hover, :focus-visible, :active) { border-color: var(--near-black); }
 .county-tooltip-note { margin-top: 4px; color: var(--teal-ink); font-weight: 650; }
 .city-map .county-marker-tooltip { width: max-content; max-width: 188px; padding: 4px 6px; white-space: normal; line-height: 1.3; }

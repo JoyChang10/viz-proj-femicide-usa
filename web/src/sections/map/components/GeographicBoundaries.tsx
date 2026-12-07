@@ -74,7 +74,7 @@ function markerIcon(count: number | null, hasProfiles: boolean) {
     content.append(badge)
   }
   return L.divIcon({
-    className: `county-count-marker geo-symbol county-symbol${hasProfiles ? ' county-symbol--with-profiles' : ''}${count === null ? ' missing-symbol' : ''}${reported.length > 4 ? ' county-count-marker--long' : ''}`,
+    className: `county-count-marker geo-symbol county-symbol${hasProfiles ? ' county-symbol--with-profiles' : ''}${count === null ? ' missing-symbol' : ''}`,
     html: content,
     iconSize: [BUBBLE_DIAMETER, BUBBLE_DIAMETER],
   })

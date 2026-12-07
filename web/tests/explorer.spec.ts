@@ -142,7 +142,23 @@ test('county profile badges signal availability while keeping a single geographi
   await expect(marker).toHaveClass(/county-symbol--with-profiles/)
   await expect(badge).toBeVisible()
   await expect(marker.getByRole('button')).toHaveCount(0)
-  expect((await marker.boundingBox())!.width).toBe(32)
+  const plain = page.locator('.county-count-marker:not(.county-symbol--with-profiles, .missing-symbol)').first()
+  const legend = page.getByRole('group', { name: 'Map legend' })
+  const legendSymbols = legend.locator('.county-symbol:not(.missing-symbol)')
+  await expect(legendSymbols).toHaveCount(2)
+  for (const bubble of [marker, plain, ...await legendSymbols.all()]) {
+    await expect(bubble).toHaveCSS('background-color', 'rgb(82, 171, 180)')
+    await expect(bubble).toHaveCSS('border-top-color', 'color(srgb 0.248627 0.489451 0.513804)')
+    await expect(bubble).toHaveCSS('border-top-width', '1px')
+    await expect(bubble).toHaveCSS('font-size', '10px')
+    await expect(bubble).toHaveCSS('font-weight', '700')
+  }
+  for (const bubble of [marker, plain]) {
+    await expect(bubble).toHaveCSS('width', '32px')
+  }
+  for (const symbol of await legendSymbols.all()) {
+    await expect(symbol).toHaveCSS('width', '14px')
+  }
   const tooltip = page.locator('.leaflet-tooltip')
   for (const target of [marker, badge]) {
     await target.hover()
@@ -154,17 +170,13 @@ test('county profile badges signal availability while keeping a single geographi
     const indicator = (await badge.boundingBox())!
     expect(tip.y + tip.height).toBeLessThan(indicator.y)
   }
-  const legend = page.getByRole('group', { name: 'Map legend' })
   await expect(legend).toContainText('County with Women Count USA profiles')
   await expect(legend).toContainText('collect their data independently. Their records may overlap.')
   const bounds = (await page.locator('.city-map').boundingBox())!
   expect((await legend.boundingBox())!.y).toBeGreaterThanOrEqual(bounds.y + bounds.height - 1)
-  const plain = page.locator('.county-count-marker:not(.county-symbol--with-profiles, .missing-symbol)').first()
-  await expect(plain).toBeVisible()
   const plainFips = await plain.getAttribute('data-county-fips')
   expect(Object.values(geo.cityCounty)).not.toContain(plainFips)
   await expect(plain.locator('.county-profile-badge')).toHaveCount(0)
-  expect((await plain.boundingBox())!.width).toBe(32)
   await badge.click()
   await expect(page.locator('#area-title')).toHaveText('King County')
   await expect(marker).toHaveCount(0)
