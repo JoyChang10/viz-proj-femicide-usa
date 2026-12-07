@@ -59,7 +59,7 @@ test('theme changes reach map, UI, trends and demographics while preserving char
     sample('.trend-us-line', 'stroke'),
     sample('.trend-worse-area', 'background-color'),
     sample('.trend-better-area', 'background-color'),
-    sample('.county-count-marker[data-county-fips="48201"] .county-half--reported', 'background-color'),
+    sample('.county-count-marker[data-county-fips="48201"]', 'background-color'),
   ])
   const trendColors = await chartPaint()
   expect(new Set(trendColors.slice(0, 4)).size).toBe(4)

@@ -47,8 +47,8 @@ test('county bubbles and the national count retain SHR totals', async ({ page })
   await expect(page.locator('.marker-key')).toContainText('FBI reported victims')
   await expect(page.locator('.choropleth-legend')).toHaveCount(0)
   const marker = page.locator('.county-count-marker[data-county-fips="48201"]')
-  await expect(marker.locator('.county-half--reported')).toHaveText(harris.properties.count!.toLocaleString('en-US'))
-  await expect(marker.locator('.county-half--profiles')).toHaveText('278')
+  await expect(marker).toHaveText(harris.properties.count!.toLocaleString('en-US'))
+  await expect(marker.locator('.county-profile-badge')).toBeVisible()
   const bubbles = await page.locator('.county-count-marker').evaluateAll(nodes =>
     nodes.map(node => {
       const { x, y, width, height } = node.getBoundingClientRect()
@@ -118,7 +118,7 @@ test('county tooltips and the selected summary distinguish FBI counts from profi
   await definition.focus()
   await expect(definition).toHaveAccessibleDescription(/Explore individual stories from a separate collection of documented cases.*Women Count USA.*1950s–2026.*have not been individually matched/)
   await page.keyboard.press('Escape')
-  await expect(page.locator('.marker-key')).toContainText('Reported victims')
+  await expect(page.locator('.marker-key')).toContainText('FBI reported victims')
   await expect(page.locator('.marker-key')).toContainText('Available victim profiles')
   await page.getByRole('button', { name: /Wenatchee, WA · 1 available victim profile/ }).click()
   await expect(page.getByTestId('victim-profile')).toBeVisible()
@@ -130,44 +130,44 @@ test('county tooltips and the selected summary distinguish FBI counts from profi
   await expect(page.getByTestId('victim-profile')).toBeVisible()
 })
 
-test('split county markers show both counts while keeping a single geographic action', async ({ page }) => {
+test('county profile badges signal availability while keeping a single geographic action', async ({ page }) => {
   await page.goto('/?state=53')
   const marker = page.locator('.county-count-marker[data-county-fips="53033"]')
-  const reported = marker.locator('.county-half--reported')
-  const profiles = marker.locator('.county-half--profiles')
+  const badge = marker.locator('.county-profile-badge')
   const king = (JSON.parse(readFileSync('public/data/shr/counties/53.geojson', 'utf8')) as Areas)
     .features.find(area => area.id === '53033')!
   const profileTotal = data.cities.filter(city => geo.cityCounty[city.id] === '53033')
     .reduce((sum, city) => sum + city.caseCount, 0)
-  await expect(reported).toHaveText(king.properties.count!.toLocaleString('en-US'))
-  await expect(profiles).toHaveText(profileTotal.toLocaleString('en-US'))
-  const [left, right] = await Promise.all([reported.boundingBox(), profiles.boundingBox()])
-  expect([left!.width, left!.height]).toEqual([right!.width, right!.height])
-  expect(right!.x - (left!.x + left!.width)).toBe(0)
+  await expect(marker).toHaveText(king.properties.count!.toLocaleString('en-US'))
+  await expect(marker).toHaveClass(/county-symbol--with-profiles/)
+  await expect(badge).toBeVisible()
+  await expect(marker.getByRole('button')).toHaveCount(0)
   expect((await marker.boundingBox())!.width).toBe(32)
   const tooltip = page.locator('.leaflet-tooltip')
-  for (const half of [reported, profiles]) {
-    await half.hover()
+  for (const target of [marker, badge]) {
+    await target.hover()
     await expect(tooltip).toContainText('King County')
     await expect(tooltip).toContainText('Click to explore this county.')
-    await expect(tooltip.locator('.profile-count-symbol')).toHaveCount(1)
+    await expect(tooltip).toContainText(`${profileTotal.toLocaleString('en-US')} available victim profiles`)
+    await expect(tooltip.locator('.county-profile-badge')).toBeVisible()
     const tip = (await tooltip.boundingBox())!
-    const bubble = (await marker.boundingBox())!
-    expect(tip.y + tip.height).toBeLessThan(bubble.y)
+    const indicator = (await badge.boundingBox())!
+    expect(tip.y + tip.height).toBeLessThan(indicator.y)
   }
   const legend = page.getByRole('group', { name: 'Map legend' })
-  await expect(legend).toContainText('Available Women Count USA victim profiles')
-  await expect(legend).toContainText('Neither is a verified subset of the other.')
+  await expect(legend).toContainText('County with Women Count USA profiles')
+  await expect(legend).toContainText('collect their data independently. Their records may overlap.')
   const bounds = (await page.locator('.city-map').boundingBox())!
   expect((await legend.boundingBox())!.y).toBeGreaterThanOrEqual(bounds.y + bounds.height - 1)
-  const plain = page.locator('.county-count-marker.county-symbol:not(.missing-symbol)').first()
+  const plain = page.locator('.county-count-marker:not(.county-symbol--with-profiles, .missing-symbol)').first()
   await expect(plain).toBeVisible()
   const plainFips = await plain.getAttribute('data-county-fips')
   expect(Object.values(geo.cityCounty)).not.toContain(plainFips)
-  await expect(plain.locator('.county-half')).toHaveCount(0)
-  await profiles.click()
+  await expect(plain.locator('.county-profile-badge')).toHaveCount(0)
+  expect((await plain.boundingBox())!.width).toBe(32)
+  await badge.click()
   await expect(page.locator('#area-title')).toHaveText('King County')
-  await expect(page.locator('.county-count-marker--split')).toHaveCount(0)
+  await expect(marker).toHaveCount(0)
   await expect(page.locator('.single-city-marker,.case-cluster-marker').first()).toBeVisible()
 })
 
@@ -365,14 +365,14 @@ test('county city clusters sum only available profiles and the layout remains re
       const tip = getComputedStyle(node, '::before')
       return [style.backgroundColor, style.borderColor, style.borderRadius, tip.borderTopColor]
     }
-    await expect(key).toHaveText(/Reported victims.*Available victim profiles/)
+    await expect(key).toHaveText(/FBI reported victims.*Available victim profiles/)
     expect(await cluster.locator('.profile-symbol').evaluate(appearance)).toEqual(await symbol.evaluate(appearance))
     expect(await page.locator('.county-count-marker:not(.missing-symbol)').first().evaluate(appearance))
-      .toEqual(await key.locator('.county-symbol:not(.missing-symbol)').evaluate(appearance))
+      .toEqual(await key.locator('.county-symbol:not(.county-symbol--with-profiles, .missing-symbol)').evaluate(appearance))
     const before=await page.locator('.leaflet-tile').first().getAttribute('src')
     await cluster.click()
     await expect.poll(()=>page.locator('.leaflet-tile').first().getAttribute('src')).not.toBe(before)
-    await expect(key).toHaveText(/Reported victims.*Available victim profiles/)
+    await expect(key).toHaveText(/FBI reported victims.*Available victim profiles/)
   }
   await page.screenshot({path:'test-results/shr-county.png'})
   await selectCountyCity(page, houston.id)

@@ -17,7 +17,17 @@
   color: var(--near-black); border: 1.5px solid var(--symbol-stroke); background: var(--symbol-fill);
 }
 .county-symbol { --symbol-fill: var(--teal); --symbol-stroke: var(--county-stroke); }
-.profile-count-symbol { --symbol-fill: var(--gold); --symbol-stroke: var(--gold-ink); }
+.county-symbol--with-profiles { box-shadow: 0 0 0 2px var(--gold); }
+.county-profile-badge {
+  display: inline-grid; flex: none; justify-items: center; align-content: center; gap: 1px;
+  width: 12px; height: 12px; border: 1px solid var(--gold-ink); border-radius: 50%; background: var(--gold);
+}
+.county-profile-badge::before, .county-profile-badge::after { content: ''; background: var(--near-black); }
+.county-profile-badge::before { width: 3px; height: 3px; border-radius: 50%; }
+.county-profile-badge::after { width: 6px; height: 3px; border-radius: 3px 3px 1px 1px; }
+.county-symbol > .county-profile-badge, .county-marker-count > .county-profile-badge { position: absolute; top: -3px; right: -3px; }
+.marker-key .county-symbol--with-profiles { width: 13px; height: 13px; box-shadow: 0 0 0 1.5px var(--gold); }
+.marker-key .county-symbol--with-profiles .county-profile-badge { transform: scale(.75); transform-origin: top right; }
 .county-symbol.missing-symbol { --symbol-fill: var(--no-data); border-style: dashed; }
 .profile-symbol { --symbol-fill: var(--gold); --symbol-stroke: var(--gold-ink); box-shadow: 0 0 0 1px var(--white); }
 .profile-symbol::before, .profile-symbol::after {
@@ -27,19 +37,8 @@
 .profile-symbol::after { border-width: 4px 2px 0; border-top-color: var(--symbol-fill); }
 .county-count-marker, .case-cluster-marker, .single-city-marker { cursor: pointer; }
 .county-count-marker { position: absolute; }
-.county-count-marker--split { border-radius: 50%; border: 1px solid var(--county-stroke); overflow: hidden; }
-.county-pair { display: grid; grid-template-columns: 1fr 1fr; width: 100%; height: 100%; }
-.county-half {
-  display: grid; place-items: center; min-width: 0; color: var(--near-black);
-  font: 700 8.5px/1 Arial, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.25px;
-  background: var(--half-fill); white-space: nowrap;
-}
-.county-half--reported { --half-fill: var(--teal); }
-.county-half--reported.missing-symbol { --half-fill: var(--no-data); }
-.county-half--profiles { --half-fill: var(--gold); box-shadow: inset 1px 0 var(--county-stroke); }
-.county-count-marker--split:is(:hover, :focus-visible, :active) { border-color: var(--near-black); }
-.county-count-marker--split:is(:hover, :focus-visible, :active) .county-half--reported:not(.missing-symbol) { --half-fill: var(--teal-marker); }
-.county-count-marker--split:is(:hover, :focus-visible, :active) .county-half--profiles { --half-fill: var(--gold-marker-hover); }
+.county-count-marker--long { font-size: 9px; }
+.county-count-marker:is(:hover, :focus-visible, :active) { border-color: var(--near-black); }
 .county-tooltip-note { margin-top: 4px; color: var(--teal-ink); font-weight: 650; }
 .city-map .county-marker-tooltip { width: max-content; max-width: 188px; padding: 4px 6px; white-space: normal; line-height: 1.3; }
 .county-legend {
@@ -48,7 +47,7 @@
 }
 .county-legend .marker-key { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0; margin: 0; list-style: none; }
 .county-legend p { margin-top: 4px; }
-.county-count-marker:not(.missing-symbol):hover { --symbol-fill: var(--teal-marker); }
+.county-count-marker:not(.missing-symbol):is(:hover, :focus-visible, :active) { --symbol-fill: var(--teal-marker); }
 .case-cluster-marker, .single-city-marker { display: grid; place-items: center; background: transparent; border: 0; }
 .city-map :is(.county-count-marker,.case-cluster-marker,.single-city-marker):focus-visible { outline: 2px solid var(--teal-ink); outline-offset: 3px; }
 :is(.case-cluster-marker, .single-city-marker):hover .profile-symbol { --symbol-fill: var(--gold-marker-hover); }
