@@ -131,7 +131,7 @@ export default function NationalTrendSection() {
         {rows.length > 0 && (
           <div className="nt-series">
             <p className="nt-scroll-cue">Scroll the chart to see all years.</p>
-            <div className="nt-plot-wrap" tabIndex={0} role="region" aria-label="Annual rate chart">
+            <div className="nt-plot-wrap" tabIndex={0} role="region" aria-label="Annual rate chart" data-tooltip-boundary="">
               <svg className="nt-plot" viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
                 role="group" aria-label="U.S. female homicide records with a documented male offender, annual rates from 1976 through 2024">
                 <rect x={L} y={T} width={PLOT_W} height={PLOT_H} fill="transparent" />

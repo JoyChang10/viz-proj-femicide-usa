@@ -33,11 +33,7 @@
 .trend-worse { color: var(--trend-worse-ink); }
 .trend-better { color: var(--trend-better-ink); }
 /* Hover callouts: one label per line at the hovered year, the same year on every chart */
-.trend-callouts {
-  position: absolute; top: 4px; transform: translateX(8px);
-  max-width: min(240px, calc(50% - 8px)); pointer-events: none;
-}
-.trend-callouts--left { transform: translateX(calc(-100% - 8px)); }
+.trend-callouts { --tooltip-width-limit: 240px; }
 .trend-callout { display: block; border-left: 2px solid var(--trend-state); padding-left: 5px; }
 .trend-callout + .trend-callout { margin-top: 3px; }
 .trend-callout--county { border-color: var(--trend-county, var(--teal-active)); }

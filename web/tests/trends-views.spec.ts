@@ -61,7 +61,7 @@ test('the country map opens on national trends, with the information toggle', as
   await expect(area.locator('.trend-us-line, .trend-worse-area, .trend-better-area')).toHaveCount(0)
   const box = (await area.locator('.trend-chart svg').nth(1).boundingBox())!
   await page.mouse.move(box.x + box.width * 0.9, box.y + box.height * 0.4)
-  await expect(area.locator('.trend-callout').first()).toHaveText(/^United States: [\d.]+(%)?$/)
+  await expect(page.locator('.trend-callout').first()).toHaveText(/^United States: [\d.]+(%)?$/)
   await page.getByRole('button', { name: 'Individual Profiles', exact: true }).click()
   await expect(page.getByText(/Select a state or zoom in over it/)).toBeVisible()
 })
@@ -75,9 +75,37 @@ test('hovering one chart moves the guide and callouts to the same year on all fo
   const guides = area.locator('.trend-guide')
   await expect(guides).toHaveCount(4)
   expect(new Set(await guides.evaluateAll(lines => lines.map(line => line.getAttribute('x1')))).size).toBe(1)
-  await expect(area.locator('.trend-callout')).toHaveCount(4)
-  await expect(area.locator('.trend-callout').first()).toContainText(/^Texas: .+ vs US\)$/)
-  await expect(area.locator('.trend-callout', { hasText: /^US/ })).toHaveCount(0)    // no US callout
+  await expect(page.locator('.trend-callout')).toHaveCount(4)
+  await expect(page.locator('.trend-callout').first()).toContainText(/^Texas: .+ vs US\)$/)
+  await expect(page.locator('.trend-callout', { hasText: /^US/ })).toHaveCount(0)    // no US callout
+})
+
+test('a trend callout keeps its content width at either edge of a scrolled panel', async ({ page }) => {
+  await page.goto('/?state=37')
+  const area = trendsArea(page)
+  const plot = area.locator('.trend-plot').nth(1)
+  const tip = page.locator('.trend-callouts').nth(1)
+
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 760 })
+    await plot.scrollIntoViewIfNeeded()
+    const plotWidth = (await plot.boundingBox())!.width
+    const widths = []
+    for (const x of [7, plotWidth / 2, plotWidth - 7]) {
+      await plot.hover({ position: { x, y: 24 } })
+      await expect(tip).toBeVisible()
+      await expect(tip).toHaveCSS('overflow-wrap', 'break-word')
+      await expect(tip).toContainText('North Carolina:')
+      const [callout, panel] = await Promise.all([tip.boundingBox(), area.boundingBox()])
+      expect(callout!.x).toBeGreaterThanOrEqual(panel!.x)
+      expect(callout!.x + callout!.width).toBeLessThanOrEqual(panel!.x + panel!.width)
+      expect(callout!.y).toBeGreaterThanOrEqual(Math.max(0, panel!.y))
+      expect(callout!.y + callout!.height).toBeLessThanOrEqual(Math.min(760, panel!.y + panel!.height))
+      widths.push(callout!.width)
+    }
+    expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(20)
+    expect(Math.min(...widths)).toBeGreaterThan(150)
+  }
 })
 
 test('every chart takes its height from --trend-chart-height without stretching', async ({ page }) => {
@@ -109,7 +137,7 @@ test('a county without profiles stays on its socioeconomic trends, with a county
   await expect(area.locator('.trend-county-line')).toHaveCount(4)
   const box = (await area.locator('.trend-chart svg').nth(1).boundingBox())!
   await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.4)
-  await expect(area.locator('.trend-callout--county').first()).toContainText(`${name} (3-yr avg):`)
+  await expect(page.locator('.trend-callout--county').first()).toContainText(`${name} (3-yr avg):`)
 })
 
 test('without a county file the county view keeps the state line and says so', async ({ page }) => {

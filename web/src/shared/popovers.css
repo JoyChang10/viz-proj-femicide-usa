@@ -33,6 +33,10 @@
   pointer-events: none;
 }
 .floating-tooltip[role="note"] { pointer-events: auto; }
+.floating-tooltip--bounded {
+  max-width: min(var(--tooltip-width-limit, 290px), var(--tooltip-available-width, calc(100vw - 16px)));
+  overflow-wrap: break-word;
+}
 
 .info-icon {
   display: inline-grid;

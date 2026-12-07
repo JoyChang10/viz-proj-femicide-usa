@@ -1,13 +1,66 @@
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 
-export function FloatingTooltip({ anchor, children, id, role = 'tooltip' }: {
+const INSET = 8
+const clamp = (value: number, start: number, end: number) => Math.min(Math.max(value, start), end)
+
+function placeBoundedTooltip(tip: HTMLDivElement, anchor: Element, boundary: Element, pointX?: number) {
+  const frame = boundary.getBoundingClientRect()
+  const rect = anchor.getBoundingClientRect()
+  let left = Math.max(0, frame.left + boundary.clientLeft)
+  let right = Math.min(document.documentElement.clientWidth, frame.left + boundary.clientLeft + boundary.clientWidth)
+  let top = 0
+  let bottom = document.documentElement.clientHeight
+  // The panel can scroll independently of the page. Use its client area, excluding scrollbars.
+  for (let parent: Element | null = boundary; parent && parent !== document.body; parent = parent.parentElement) {
+    const { overflowX, overflowY } = getComputedStyle(parent)
+    const bounds = parent.getBoundingClientRect()
+    if (overflowX !== 'visible') {
+      left = Math.max(left, bounds.left + parent.clientLeft)
+      right = Math.min(right, bounds.left + parent.clientLeft + parent.clientWidth)
+    }
+    if (overflowY !== 'visible') {
+      top = Math.max(top, bounds.top + parent.clientTop)
+      bottom = Math.min(bottom, bounds.top + parent.clientTop + parent.clientHeight)
+    }
+  }
+
+  // Measure against the full visible width before choosing which side to use.
+  const availableWidth = right - left - 2 * INSET
+  tip.style.setProperty('--tooltip-available-width', `${Math.max(0, availableWidth)}px`)
+  const { width, height } = tip.getBoundingClientRect()
+  const point = pointX === undefined ? undefined : rect.left + pointX
+  const visible = anchor.isConnected && (rect.width > 0 || rect.height > 0)
+    && rect.right > left && rect.left < right && rect.bottom > top && rect.top < bottom
+    && (point === undefined || (point >= left && point <= right))
+    && width <= availableWidth && height <= bottom - top - 2 * INSET
+  tip.style.visibility = visible ? 'visible' : 'hidden'
+  if (!visible) return
+
+  left += INSET
+  right -= INSET
+  top += INSET
+  bottom -= INSET
+  const after = point === undefined ? (rect.left + rect.right - width) / 2 : point + INSET
+  const before = point === undefined ? after : point - INSET - width
+  const preferredX = after + width <= right || before < left ? after : before
+  const above = rect.top - height - 6
+  const preferredY = point === undefined ? (above >= top ? above : rect.bottom + 6) : rect.top + 4
+  tip.style.transform = `translate(${clamp(preferredX, left, right - width)}px, ${clamp(preferredY, top, bottom - height)}px)`
+}
+
+export function FloatingTooltip({ anchor, children, id, role = 'tooltip', boundary, pointX, className, ariaHidden }: {
   anchor: Element; children: ReactNode; id?: string; role?: 'tooltip' | 'note'
+  boundary?: Element; pointX?: number; className?: string; ariaHidden?: boolean
 }) {
   const ref = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     const tip = ref.current!
     const place = () => {
+      if (boundary) {
+        placeBoundedTooltip(tip, anchor, boundary, pointX)
+        return
+      }
       const rect = anchor.getBoundingClientRect()
       const { width, height } = tip.getBoundingClientRect()
       const { clientWidth, clientHeight } = document.documentElement
@@ -23,6 +76,10 @@ export function FloatingTooltip({ anchor, children, id, role = 'tooltip' }: {
     place()
     const resize = new ResizeObserver(place)
     resize.observe(tip)
+    if (boundary) {
+      resize.observe(boundary)
+      if (anchor !== boundary) resize.observe(anchor)
+    }
     window.addEventListener('resize', place)
     window.addEventListener('scroll', place, true)
     return () => {
@@ -30,8 +87,9 @@ export function FloatingTooltip({ anchor, children, id, role = 'tooltip' }: {
       window.removeEventListener('resize', place)
       window.removeEventListener('scroll', place, true)
     }
-  }, [anchor, children])
-  return createPortal(<div ref={ref} id={id} className="popover-surface floating-tooltip" role={role}>{children}</div>, document.body)
+  }, [anchor, boundary, children, pointX])
+  const classes = ['popover-surface floating-tooltip', boundary && 'floating-tooltip--bounded', className].filter(Boolean).join(' ')
+  return createPortal(<div ref={ref} id={id} className={classes} role={role} aria-hidden={ariaHidden}>{children}</div>, document.body)
 }
 
 /** Opt-in for chart marks that already provide their own accessible descriptions. */
@@ -62,5 +120,7 @@ export function DataTooltips() {
     }
   }, [])
   const anchor = hovered?.isConnected ? hovered : focused
-  return anchor && <FloatingTooltip anchor={anchor} id={id}>{anchor.getAttribute('data-tooltip')}</FloatingTooltip>
+  return anchor && <FloatingTooltip anchor={anchor} id={id} boundary={anchor.closest('[data-tooltip-boundary]') ?? undefined}>
+    {anchor.getAttribute('data-tooltip')}
+  </FloatingTooltip>
 }

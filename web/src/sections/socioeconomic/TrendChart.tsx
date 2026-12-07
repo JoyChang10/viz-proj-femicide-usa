@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import { FloatingTooltip } from '../../shared/components/FloatingTooltip'
 import { REPORTING_GAP, type Metric, type Series, type TrendPoint } from './trendsData'
 
 // Chart size: the width follows the panel; the height comes from --trend-chart-height in trends.css.
@@ -110,7 +111,6 @@ export function TrendChart({ metric, years, us, lines, focus, highlight, onHighl
     const diff = usAtYear === null ? '' : ` (${formatDiff(value - usAtYear)} vs US)`
     return [{ kind: line.kind, text: `${line.label}: ${format(value)}${diff}`, y: y(value) }]
   }).sort((a, b) => a.y - b.y)
-  const flip = selectedYear !== undefined && x(selectedYear) > WIDTH * 0.5
 
   // Screen-reader summary of the hovered year (only the focused chart announces it)
   const readout = selectedYear === undefined ? '' : [
@@ -164,11 +164,11 @@ export function TrendChart({ metric, years, us, lines, focus, highlight, onHighl
         {ticks.map(year => <text className="trend-tick" key={year} x={x(year)} y={BOTTOM + 17} textAnchor="middle">{year}</text>)}
         {selectedYear !== undefined && <line className="trend-guide" x1={x(selectedYear)} x2={x(selectedYear)} y1={TOP} y2={BOTTOM} />}
       </svg>
-      {selectedYear !== undefined && callouts.length > 0 &&
-        <div className={`popover-surface trend-callouts${flip ? ' trend-callouts--left' : ''}`}
-          style={{ left: x(selectedYear) }} aria-hidden="true">
+      {selectedYear !== undefined && callouts.length > 0 && plotRef.current &&
+        <FloatingTooltip anchor={plotRef.current} boundary={plotRef.current} pointX={x(selectedYear)}
+          className="trend-callouts" ariaHidden>
           {callouts.map(callout => <span key={callout.kind} className={`trend-callout trend-callout--${callout.kind}`}>{callout.text}</span>)}
-        </div>}
+        </FloatingTooltip>}
     </div>
     <p className="sr-only" role="status" aria-live={focused ? 'polite' : 'off'}>{readout}</p>
   </figure>
