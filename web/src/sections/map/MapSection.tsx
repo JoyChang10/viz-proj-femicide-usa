@@ -187,7 +187,7 @@ export function MapSection({ stateFips, onStateChange, externalStateChangeVersio
             <svg className="toolbar-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.25" />
             </svg>
-            <select id="state-select" value={state && selectableStates?.includes(state) ? state.properties.fips : ''} aria-describedby={descriptionId} onChange={event => {
+            <select className="site-control site-select" id="state-select" value={state && selectableStates?.includes(state) ? state.properties.fips : ''} aria-describedby={descriptionId} onChange={event => {
               const next = selectableStates?.find(f => f.properties.fips === event.target.value)
               if (next) selectState(next)
             }}>
@@ -210,7 +210,7 @@ export function MapSection({ stateFips, onStateChange, externalStateChangeVersio
           setCountyFips(targetCountyFips)
           selectCity(next)
         }} />
-        <button type="button" className="reset-button" onClick={reset}>
+        <button type="button" className="site-control site-reset reset-button" onClick={reset}>
           <svg className="toolbar-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 9a7.5 7.5 0 1 1-.15 5.5M5 4v5h5" />
           </svg>
@@ -236,8 +236,8 @@ export function MapSection({ stateFips, onStateChange, externalStateChangeVersio
             name={statsArea?.properties.name ?? 'National victim count'} reported={reportedCount} years={years}
             profiles={county ? { count: profileCount, cities: visibleCities.length } : undefined} />}
           {renderTrends && <div className="panel-control" role="group" aria-label="Information view">
-            <button type="button" aria-pressed={showTrends} aria-controls="trends-panel" onClick={() => setPanel('trends')}>Socioeconomic Trends</button>
-            <button type="button" aria-pressed={!showTrends} aria-controls="profiles-panel" onClick={() => setPanel('profiles')}>Individual Profiles</button>
+            <button type="button" className="view-tab" aria-pressed={showTrends} aria-controls="trends-panel" onClick={() => setPanel('trends')}>Socioeconomic Trends</button>
+            <button type="button" className="view-tab" aria-pressed={!showTrends} aria-controls="profiles-panel" onClick={() => setPanel('profiles')}>Individual Profiles</button>
           </div>}
           {state && (!city || countyFips) && (countyError
             ? <div className="county-status" role="alert"><p>{countyError}</p><button onClick={() => setCountyAttempt(v => v + 1)}>Retry counties</button></div>

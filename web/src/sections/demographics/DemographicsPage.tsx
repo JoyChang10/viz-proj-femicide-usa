@@ -866,7 +866,7 @@ function FacetFilter({
 
   return (
     <details className="dc-filter" data-filtered={selected.length !== groups.length}>
-      <summary><span className="dc-filter-title">{title}</span><span className="dc-filter-summary">{summary}</span></summary>
+      <summary className="site-control"><span className="dc-filter-title">{title}</span><span className="dc-filter-summary">{summary}</span></summary>
       <div className="dc-filter-options">
         <button type="button" className="dc-filter-all" onClick={() => onChange([...groups])}>Select all</button>
         {groups.map(group => (
@@ -1245,7 +1245,7 @@ export default function DemographicsPage({
       <div className="dc-sticky-bar">
         <div className="dc-sticky-fields" role="group" aria-label="Demographics geographic controls">
           <label htmlFor="dc-area-select">Selected area
-            <select id="dc-area-select" value={selectedState.toUpperCase()}
+            <select className="site-control site-select" id="dc-area-select" value={selectedState.toUpperCase()}
               onChange={event => onSelectedStateChange?.(event.target.value)}
               disabled={!onSelectedStateChange}>
               <option value="US">United States (50 states + D.C.)</option>
@@ -1256,7 +1256,7 @@ export default function DemographicsPage({
             </select>
           </label>
           <label htmlFor="demographic-comparison">Compare with
-            <select id="demographic-comparison" value={compareTo}
+            <select className="site-control site-select" id="demographic-comparison" value={compareTo}
               onChange={event => setCompareTo(event.target.value)}>
               <option value="none">No comparison</option>
               {!isNational && <option value="us">United States (50 states + D.C.)</option>}
@@ -1265,7 +1265,7 @@ export default function DemographicsPage({
           </label>
         </div>
         <nav ref={topicNavigationRef} className="dc-topic-tabs" aria-label="Demographics topics">
-          {TABS.map(tab => <button type="button" key={tab.id} className="dc-topic-tab"
+          {TABS.map(tab => <button type="button" key={tab.id} className="view-tab dc-topic-tab"
             aria-current={activeTab === tab.id ? 'true' : undefined}
             onClick={() => navigateToTopic(tab.id)}>{tab.label}</button>)}
         </nav>
@@ -1289,7 +1289,7 @@ export default function DemographicsPage({
           </div>
           <div className="dc-filter-actions">
             <span className="dc-filter-status" role="status">{activeFilters && `${filterCount} filter${filterCount === 1 ? '' : 's'} active`}</span>
-            <button type="button" onClick={resetFilters} disabled={!activeFilters}>Reset demographic filters</button>
+            <button className="site-control site-reset" type="button" onClick={resetFilters} disabled={!activeFilters}>Reset demographic filters</button>
           </div>
         </div>
         <details className="dc-info-disclosure dc-filter-help">

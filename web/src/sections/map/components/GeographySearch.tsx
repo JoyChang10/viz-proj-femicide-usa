@@ -55,7 +55,7 @@ export function GeographySearch<T extends GeographyOption>({ label, suggestionsL
   }
   return <div className="geography-search" data-open={open}>
     <label className="sr-only" htmlFor={id}>{label}</label>
-    <input id={id} type="search" role="combobox" placeholder={label} autoComplete="off"
+    <input className="site-control" id={id} type="search" role="combobox" placeholder={label} autoComplete="off"
       aria-describedby={descriptionId} aria-autocomplete="list" aria-expanded={open}
       aria-controls={open ? `${id}-results` : undefined}
       aria-activedescendant={activeIndex >= 0 ? optionId(options[activeIndex]) : undefined}

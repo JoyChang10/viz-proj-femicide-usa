@@ -18,7 +18,6 @@
   z-index: 55;
   padding: 6px 0 0;
   margin-top: 8px;
-  border-bottom: 1px solid var(--rule);
   background: var(--paper);
 }
 
@@ -27,7 +26,7 @@
   grid-template-columns: repeat(2, minmax(0, 280px));
   align-items: end;
   gap: 12px;
-  margin-bottom: 6px;
+  margin-bottom: 16px;
 }
 
 .demographics-section .dc-sticky-fields label {
@@ -38,15 +37,16 @@
 
 .demographics-section .dc-sticky-fields select {
   display: block;
-  min-height: 35px;
   margin-top: 3px;
-  padding: 4px 8px;
-  font-weight: 400;
 }
 
 .demographics-section .dc-topic-tabs {
   display: flex;
-  gap: 4px;
+  flex-wrap: nowrap;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 6px;
+  background: var(--surface);
   overflow-x: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--control-border) transparent;
@@ -54,25 +54,12 @@
 
 .demographics-section .dc-topic-tab {
   flex: 0 0 auto;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  border-radius: 3px 3px 0 0;
-  padding: 7px 10px 5px;
+  padding-inline: 10px;
   white-space: nowrap;
   text-align: left;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted-ink);
 }
 
-.demographics-section .dc-topic-tab:hover { background: var(--surface); }
 .demographics-section .dc-topic-tab:focus-visible { outline-offset: -2px; }
-
-.demographics-section .dc-topic-tab[aria-current="true"] {
-  border-bottom-color: var(--teal-border);
-  background: var(--teal-wash);
-  color: var(--teal-ink);
-}
 
 .demographics-section .dc-story-intro {
   margin: 18px 0 14px;
