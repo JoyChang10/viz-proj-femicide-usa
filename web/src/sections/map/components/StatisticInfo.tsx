@@ -1,14 +1,11 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { useInfoPopover } from '../../../shared/components/useInfoPopover'
 
 export function StatisticInfo({ label, text }: { label: string; text: string }) {
-  const id = useId()
+  const { id, open, trigger, toggle } = useInfoPopover()
   const root = useRef<HTMLSpanElement>(null)
   const popover = useRef<HTMLSpanElement>(null)
-  const [preview, setPreview] = useState(false)
-  const [pinned, setPinned] = useState(false)
   const [above, setAbove] = useState(false)
-  const open = preview || pinned
-  const dismiss = () => { setPreview(false); setPinned(false) }
 
   useLayoutEffect(() => {
     if (!open) return
@@ -28,26 +25,9 @@ export function StatisticInfo({ label, text }: { label: string; text: string }) 
     }
   }, [open, text])
 
-  useEffect(() => {
-    if (!open) return
-    const outside = (event: PointerEvent) => {
-      if (event.target instanceof Node && !root.current?.contains(event.target)) dismiss()
-    }
-    document.addEventListener('pointerdown', outside)
-    return () => document.removeEventListener('pointerdown', outside)
-  }, [open])
-
-  return <span ref={root} className="statistic-info"
-    onPointerEnter={event => { if (event.pointerType !== 'touch') setPreview(true) }}
-    onPointerLeave={() => setPreview(false)}
-    onFocus={() => setPreview(true)}
-    onBlur={dismiss}
-    onKeyDown={event => { if (event.key === 'Escape') dismiss() }}>
-    <button className="count-info info-icon" type="button" aria-label={`About ${label.toLowerCase()}`}
-      aria-describedby={id} aria-expanded={open} onClick={() => {
-        setPreview(false)
-        setPinned(!pinned)
-      }}>i</button>
+  return <span ref={root} className="statistic-info">
+    <button ref={trigger} className="count-info info-icon" type="button" aria-label={`About ${label.toLowerCase()}`}
+      aria-describedby={open ? id : undefined} aria-expanded={open} onClick={toggle}>i</button>
     <span ref={popover} className="statistic-popover popover-surface" id={id} role="tooltip" data-above={above} hidden={!open}>{text}</span>
   </span>
 }

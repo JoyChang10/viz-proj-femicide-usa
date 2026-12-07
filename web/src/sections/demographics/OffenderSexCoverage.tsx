@@ -15,7 +15,7 @@ const number = new Intl.NumberFormat('en-US')
 export default function OffenderSexCoverage() {
   return (
     <aside className="dc-offender-coverage" aria-labelledby="dc-coverage-heading">
-      <h3 id="dc-coverage-heading">What the homicide data includes—and leaves out</h3>
+      <h2 id="dc-coverage-heading">What the homicide data includes and leaves out</h2>
       <p className="dc-coverage-subtitle">
         <strong>{number.format(TOTAL_FEMALE_VICTIMS)}</strong> female murder and nonnegligent
         manslaughter victim records, 1976–2024, across the 50 states and D.C.
@@ -38,24 +38,27 @@ export default function OffenderSexCoverage() {
       <div className="dc-coverage-legend">
         {COVERAGE.map(group => (
           <div key={group.key} className="dc-coverage-item">
-            <span className={`dc-coverage-swatch dc-coverage-${group.key}`} aria-hidden="true" />
-            <div>
-              <p className="dc-coverage-label">{group.label}</p>
-              <p className="dc-coverage-count">
-                <strong>{number.format(group.count)}</strong>
-                <span> ({(100 * group.count / TOTAL_FEMALE_VICTIMS).toFixed(1)}%)</span>
-              </p>
-              <p className="dc-coverage-status">{group.note}</p>
-            </div>
+            <p className="dc-coverage-count">
+              <span className={`dc-coverage-swatch dc-coverage-${group.key}`} aria-hidden="true" />
+              <strong>{number.format(group.count)}</strong>
+              <span className="dc-coverage-percent"> ({(100 * group.count / TOTAL_FEMALE_VICTIMS).toFixed(1)}%)</span>
+            </p>
+            <p className="dc-coverage-label">{group.label}</p>
+            <p className="dc-coverage-status">{group.note}</p>
           </div>
         ))}
       </div>
-      <p className="dc-coverage-caveat">
-        The main demographic charts include only female victims with at least one recorded male
-        offender. Unknown or unrecorded offender sex does not mean the offender was female;
-        some excluded cases may involve male offenders. These categories describe recorded
-        offender information, not whether a killing was motivated by gender.
+      <p className="dc-coverage-interpretation">
+        These categories describe recorded offender information, not whether a killing was motivated by gender.
       </p>
+      <details className="dc-coverage-details">
+        <summary>How to interpret the coverage categories</summary>
+        <p>
+          The main demographic charts include only female victims with at least one recorded male
+          offender. Unknown or unrecorded offender sex does not mean the offender was female;
+          some excluded cases may involve male offenders.
+        </p>
+      </details>
     </aside>
   )
 }

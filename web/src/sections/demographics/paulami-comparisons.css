@@ -1,94 +1,102 @@
-.pdc-root { margin: 20px 0 14px; border-top: 1px solid var(--rule); padding-top: 14px; max-width: 1120px; }
-.pdc-heading { margin-bottom: 10px; }
-.pdc-heading h3 { font-size: 19px; margin: 0 0 3px; }
-.pdc-subheading { font-size: 13px; color: var(--muted-ink); margin: 2px 0 5px; }
-.pdc-description { font-size: 12px; color: var(--muted-ink); line-height: 1.4; margin: 0 0 9px; }
-.pdc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; align-items: start; }
-.pdc-panel { min-width: 0; border: 1px solid var(--rule); background: var(--paper); border-radius: 4px; padding: 10px 12px; }
-.pdc-panel h4 { font-size: 14px; margin: 0 0 4px; font-weight: 680; }
-.pdc-caption, .pdc-source-note { font-size: 11px; line-height: 1.4; color: var(--muted-ink); margin: 7px 0 0; }
-.pdc-source-note { margin-top: 9px; }
+.pdc-root { min-width: 0; }
+.pdc-relationships { padding: 5px 0 12px; }
+.pdc-heading { margin-bottom: 4px; }
+
+.pdc-subheading {
+  color: var(--teal-ink);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.pdc-scope,
+.pdc-caption,
+.pdc-chart-scope {
+  max-width: 100ch;
+  color: var(--muted-ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.pdc-scope { margin-bottom: 16px; }
+.pdc-caption { margin-top: 8px; }
+.pdc-chart-scope { margin: -3px 0 12px; }
+
+.pdc-grid { display: grid; gap: 20px; }
+.pdc-relationships .pdc-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.pdc-relationships .pdc-grid > :first-child {
+  grid-column: 1 / -1;
+  max-width: 900px;
+}
+
+.pdc-weapons .pdc-panel { max-width: 820px; }
+.pdc-panel { min-width: 0; }
+.pdc-panel h4 { margin: 0 0 10px; font-size: 17px; font-weight: 680; line-height: 1.3; }
+.pdc-source-disclosure { margin-top: 12px; }
+
 .pdc-bar-list, .pdc-weapon-list { display: grid; gap: 7px; }
-.pdc-share-row, .pdc-weapon-row { display: grid; grid-template-columns: minmax(80px, 1.3fr) minmax(45px, 2fr) 47px; align-items: center; gap: 4px 8px; font-size: 12px; }
-.pdc-label, .pdc-weapon-label { line-height: 1.2; }
-.pdc-number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 12px; }
-.pdc-detail { grid-column: 2 / 4; justify-self: end; margin-top: -3px; font-size: 10px; color: var(--muted-ink); font-variant-numeric: tabular-nums; }
+.pdc-bar-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; }
+
+.pdc-share-row, .pdc-weapon-row {
+  display: grid;
+  grid-template-columns: minmax(0, 35%) minmax(0, 1fr) 50px;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 13px;
+}
+
+.pdc-label, .pdc-weapon-label { line-height: 1.25; }
+.pdc-number, .pdc-detail { text-align: right; font-variant-numeric: tabular-nums; }
+.pdc-number { white-space: nowrap; }
+.pdc-detail { grid-column: 2 / 4; font-size: 12px; color: var(--muted-ink); }
 .pdc-bar-track { height: 14px; background: var(--surface); overflow: hidden; border-radius: 2px; }
 .pdc-bar { height: 100%; min-width: 0; }
-.pdc-bar-female, .pdc-key-female { background: var(--category-female); }
+.pdc-bar-female, .pdc-key-female, .pdc-bar-weapon { background: var(--category-female); }
 .pdc-bar-male, .pdc-key-male { background: var(--category-male); }
-.pdc-bar-weapon { background: var(--category-female); }
-.pdc-sex-key { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted-ink); margin-bottom: 9px; }
-.pdc-key-female, .pdc-key-male { display: inline-block; width: 10px; height: 10px; margin-left: 7px; }
+.pdc-sex-key { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted-ink); margin-bottom: 9px; }
+.pdc-key-female, .pdc-key-male { display: inline-block; width: 10px; height: 10px; }
+.pdc-key-male { margin-left: 7px; }
+
 .pdc-age-list { display: grid; gap: 6px; }
-.pdc-age-row { display: grid; grid-template-columns: 60px 1fr; gap: 9px; align-items: center; }
-.pdc-age-label { font-size: 12px; }
+.pdc-age-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 9px; align-items: center; }
+.pdc-age-label { font-size: 13px; }
 .pdc-age-pair { display: grid; gap: 3px; }
-.pdc-age-measure { display: grid; grid-template-columns: 1fr 55px; gap: 8px; align-items: center; }
-.pdc-age-measure span { font-size: 11px; text-align: right; font-variant-numeric: tabular-nums; }
+.pdc-age-measure { display: grid; grid-template-columns: minmax(0, 1fr) 55px; gap: 8px; align-items: center; }
+.pdc-age-measure span { font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }
 .pdc-age-track { height: 10px; background: var(--surface); border-radius: 2px; overflow: hidden; }
 .pdc-age-fill { height: 100%; }
+
 .pdc-matrix-scroll { overflow-x: auto; }
-.pdc-matrix { min-width: 420px; display: grid; grid-template-columns: 89px repeat(6, minmax(0,1fr)); gap: 2px; }
+.pdc-matrix { min-width: 380px; display: grid; grid-template-columns: 68px repeat(6, minmax(0, 1fr)); gap: 2px; }
 .pdc-matrix-row { display: contents; }
-.pdc-matrix-header { font-size: 10px; color: var(--muted-ink); display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.15; padding: 5px 2px; }
-.pdc-matrix-top-left { font-size: 9px; }
-.pdc-matrix-row-header { justify-content: flex-start; }
-.pdc-matrix-cell { min-height: 34px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; font-variant-numeric: tabular-nums; color: var(--near-black); cursor: help; }
-@media (max-width: 900px) { .pdc-grid { grid-template-columns: 1fr; } }
-@media (max-width: 470px) { .pdc-panel { padding: 11px 10px; } .pdc-share-row,.pdc-weapon-row { grid-template-columns: minmax(78px, 1fr) minmax(50px, 1fr) 46px; gap: 5px; } }
+.pdc-matrix-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 2px;
+  color: var(--muted-ink);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.2;
+}
+.pdc-matrix-row-header { justify-content: flex-start; text-align: left; }
+.pdc-matrix-cell {
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  cursor: help;
+}
 
-/* Compact/readable layout v2: independent stacks remove blank grid-row gaps. */
-.pdc-grid { align-items: start; }
-.pdc-stack { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
-.pdc-info-disclosure { color: var(--muted-ink); font-size: 12px; line-height: 1.45; }
-.pdc-info-disclosure summary { cursor: pointer; color: var(--teal-ink); font-weight: 650; padding: 5px 0; }
-.pdc-info-disclosure p { margin: 4px 0 8px; max-width: 90ch; }
-.pdc-source-disclosure { margin-top: 10px; }
+@media (max-width: 900px) {
+  .pdc-relationships .pdc-grid { grid-template-columns: minmax(0, 1fr); }
+}
 
-/* Expand explanations to the full width of each chart container. */
-.pdc-info-disclosure { width: 100%; }
-.pdc-info-disclosure p { max-width: none; width: auto; overflow-wrap: break-word; line-height: 1.5; }
-
-
-/* V6: align to the main demographics charts' width. A short full-width
-   comparison sits above three independently sized analysis panels. */
-.pdc-root { max-width: 1600px; }
-.pdc-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
-  gap: 10px;
-}
-.pdc-grid > .pdc-share-wide { grid-column: 1 / -1; min-width: 0; }
-/* Keep the top panel short: place female and male shares side by side. */
-.pdc-share-wide .pdc-bar-list {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 26px;
-  row-gap: 4px;
-}
-.pdc-share-wide .pdc-share-row {
-  grid-template-columns: minmax(0, 104px) minmax(0, 1fr) 48px;
-  gap: 3px 8px;
-}
-.pdc-share-wide .pdc-detail { grid-column: 2 / 4; }
-.pdc-share-wide .pdc-caption { margin-top: 5px; }
-/* The 6x6 matrix fits its third of the desktop grid but still scrolls
-   horizontally on narrow screens if the content needs more width. */
-.pdc-matrix {
-  min-width: 380px;
-  grid-template-columns: 68px repeat(6, minmax(0, 1fr));
-}
-.pdc-matrix-header { font-size: 10px; padding: 4px 1px; }
-.pdc-matrix-cell { min-height: 30px; font-size: 10px; }
-.pdc-weapon-row {
-  grid-template-columns: minmax(0, 36%) minmax(0, 1fr) 48px;
-  gap: 3px 6px;
-}
-@media (max-width: 1230px) {
-  .pdc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 760px) {
-  .pdc-grid { grid-template-columns: minmax(0, 1fr); }
-  .pdc-share-wide .pdc-bar-list { grid-template-columns: minmax(0, 1fr); }
-  .pdc-matrix { min-width: 380px; }
+@media (max-width: 650px) {
+  .pdc-bar-list { grid-template-columns: minmax(0, 1fr); }
 }

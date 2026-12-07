@@ -46,10 +46,8 @@
   color: var(--info-ink, var(--teal-ink));
   font: italic 750 12px/1 Georgia, serif;
   cursor: pointer;
-  list-style: none;
 }
-.info-icon::-webkit-details-marker { display: none; }
-.info-icon:is(:hover, :focus-visible, [aria-expanded="true"]), details[open] > .info-icon {
+.info-icon:is(:hover, :focus-visible, [aria-expanded="true"]) {
   background: var(--info-hover, var(--teal-wash));
 }
 .info-icon:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

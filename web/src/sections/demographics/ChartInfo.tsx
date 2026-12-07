@@ -1,15 +1,14 @@
-import { useId, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import { FloatingTooltip } from '../../shared/components/FloatingTooltip'
+import { useInfoPopover } from '../../shared/components/useInfoPopover'
 
-type ChartInfoProps = { title: string; text: string }
+type ChartInfoProps = { title: string; text: ReactNode }
 
 export default function ChartInfo({ title, text }: ChartInfoProps) {
-  const id = useId()
-  const trigger = useRef<HTMLElement>(null)
-  const [open, setOpen] = useState(false)
-  return <details className="dc-chart-info" onToggle={event => setOpen(event.currentTarget.open)}
-    onKeyDown={event => { if (event.key === 'Escape') event.currentTarget.open = false }}>
-    <summary ref={trigger} className="info-icon" aria-label={`About ${title}`} aria-describedby={open ? id : undefined}>i</summary>
+  const { id, open, trigger, toggle } = useInfoPopover()
+  return <span className="dc-chart-info">
+    <button ref={trigger} className="info-icon" type="button" aria-label={`About ${title}`}
+      aria-expanded={open} aria-describedby={open ? id : undefined} onClick={toggle}>i</button>
     {open && trigger.current && <FloatingTooltip anchor={trigger.current} role="note" id={id}>{text}</FloatingTooltip>}
-  </details>
+  </span>
 }

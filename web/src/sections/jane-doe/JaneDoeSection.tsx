@@ -3,6 +3,8 @@ import palette from '../../shared/palette.css?inline'
 import popovers from '../../shared/popovers.css?inline'
 import './janedoe.css'
 
+export const JANE_DOE_PERIOD = '1950–2023'
+
 export default function JaneDoeSection() {
   const cleanup = useRef<() => void>(undefined)
   useEffect(() => () => cleanup.current?.(), [])
@@ -56,14 +58,21 @@ export default function JaneDoeSection() {
 
   return (
     <section className="jane-doe-section" aria-label="Unidentified women in NamUs compared with Jane Does in Women Count USA">
+      <h4>Femicide counts can't include women no one can name</h4>
+      <p className="jd-subtitle">Women Count USA counted 91 Jane Does killed by men, while NamUs lists 2,670 unidentified women.</p>
       <iframe
         className="jd-frame"
-        src="/charts/wc_vs_namus.html"
+        src="/charts/wc_vs_namus.html?embedded"
         title="Dot chart comparing unidentified women in NamUs with Jane Does counted by Women Count USA, 1950 to 2023"
         loading="lazy"
         onLoad={event => connectTooltip(event.currentTarget)}
       />
+      <p className="jd-note">Sources: NamUs; Women Count USA.</p>
       <p className="jd-text">Anyone can <a href="https://namus.nij.ojp.gov/" target="_blank" rel="noreferrer">search NamUs</a> to help bring her name home.</p>
+      <details className="dc-info-disclosure jd-coverage-details">
+        <summary>Source coverage and limitations</summary>
+        <p>We don't know how many women in NamUs were killed by men: NamUs includes all causes of death, and without a name, a woman's death often can't be traced to a killer. The two lists are not matched case by case.</p>
+      </details>
     </section>
   )
 }

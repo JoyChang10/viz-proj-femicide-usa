@@ -3,7 +3,7 @@ import L from 'leaflet'
 import { useMap } from 'react-leaflet'
 import type { AreaFeature, Areas } from '../../../shared/geography'
 import { number } from '../../../shared/format'
-import { keepMarkerTooltipClear } from '../lib/markerTooltip'
+import { keepBoundaryTooltipClear, keepMarkerTooltipClear } from '../lib/markerTooltip'
 
 const BUBBLE_DIAMETER = 32
 const PROFILE_BADGE_EXTENT = 4
@@ -87,11 +87,12 @@ export function GeographicBoundaries({ areas, level, stateOverview, selectedCoun
         const activate = () => onSelect(area)
         const boundary = areaLayer as L.Polygon
         anchors.push({ area, boundary, lines, label })
-        boundary.bindTooltip(tooltip(lines, stateOverview && profiles > 0), { sticky: true }).on({
+        boundary.bindTooltip(tooltip(lines, stateOverview && profiles > 0), { sticky: true, direction: 'center' }).on({
           click: activate,
           mouseover: () => { if (fips !== selectedCounty) boundary.setStyle({ color: 'var(--selected-gold)', weight: 2 }) },
           mouseout: () => layer.resetStyle(boundary),
         })
+        keepBoundaryTooltipClear(map, boundary)
         boundary.on('add', () => {
           const element = boundary.getElement()
           if (!element) return

@@ -12,8 +12,14 @@ type ComparisonRow = {
   denominator: number
 }
 
-type Props = { selectedState: string; view: 'relationships' | 'weapons' }
+type Props = {
+  selectedState: string
+  selectedLabel: string
+  view: 'relationships' | 'weapons'
+  showPeriod: boolean
+}
 
+export const SUPPLEMENTARY_PERIOD = '1976–2024'
 const AGE_GROUPS = ['Under 18', '18–29', '30–39', '40–49', '50–59', '60+']
 const WEAPON_ORDER = ['Firearm', 'Blunt object or personal force', 'Sharp object', 'Unknown', 'Fire, poison, drugs, other']
 const FMT = new Intl.NumberFormat('en-US')
@@ -28,8 +34,10 @@ function Panel({ title, description, children }: { title: string; description: s
     'Weapons recorded in killings of female victims': 'These weapon percentages use the unified SHR master records, restricted to female victims with a male first-listed offender. Main demographics instead include a female victim when any recorded offender was male.'
   }
   return <section className="pdc-panel" aria-label={title}>
-    <div className="dc-chart-heading"><h4>{title}</h4><ChartInfo title={title} text={interpretations[title] ?? description} /></div>
-    <p className="pdc-description">{description}</p>
+    <div className="dc-chart-heading">
+      <h4>{title}</h4>
+      <ChartInfo title={title} text={<>{description} {interpretations[title]}</>} />
+    </div>
     {children}
   </section>
 }
@@ -50,12 +58,12 @@ function ShareBySex({ rows }: { rows: ComparisonRow[] }) {
           <div className="pdc-bar-track" role="img" aria-label={`${sex}: ${value.toFixed(1)} percent, ${pretty(count)} of ${pretty(total)} known-relationship records`}>
             <div className={`pdc-bar pdc-bar-${sex.toLowerCase()}`} style={{ width: `${value}%` }} />
           </div>
-          <strong className="pdc-number">{total ? `${value.toFixed(1)}%` : 'N/A'}</strong>
+          <strong className="pdc-number" aria-label={total ? undefined : 'Percentage unavailable'}>{total ? `${value.toFixed(1)}%` : '—'}</strong>
           <span className="pdc-detail">{pretty(count)} of {pretty(total)}</span>
         </div>
       })}
     </div>
-    <p className="pdc-caption">Percent of victims with a known first-offender relationship, within each victim-sex group.</p>
+    <p className="pdc-caption">Each share uses victims with a known relationship to the first listed offender. All offender sexes are included.</p>
   </Panel>
 }
 
@@ -63,7 +71,7 @@ function IntimateByAge({ rows }: { rows: ComparisonRow[] }) {
   const max = Math.max(1, ...rows.map(d => d.count))
   return <Panel
     title="Intimate-partner homicide victims by age and sex"
-    description="Recorded victim counts (not population-adjusted rates). Bars compare women and men within each age group."
+    description="Recorded victim counts (not population-adjusted rates). Bars compare women and men within each age group on one shared count scale."
   >
     <div className="pdc-sex-key"><span className="pdc-key-female" /> Female victims <span className="pdc-key-male" /> Male victims</div>
     <div className="pdc-age-list">
@@ -82,7 +90,7 @@ function IntimateByAge({ rows }: { rows: ComparisonRow[] }) {
         </div>
       </div>)}
     </div>
-    <p className="pdc-caption">Bar lengths use one shared count scale. Unknown ages are excluded.</p>
+    <p className="pdc-caption">Recorded victim counts. Unknown ages are excluded.</p>
   </Panel>
 }
 
@@ -90,9 +98,9 @@ function AgePairHeatmap({ rows }: { rows: ComparisonRow[] }) {
   const largest = Math.max(1, ...rows.map(d => pct(d.count, d.denominator)))
   return <Panel
     title="Female victim age × male intimate-partner age"
-    description="Among female victims linked to a male first-listed intimate partner, each row shows the offender-age distribution."
+    description="Among female victims linked to a male first-listed intimate partner, each row shows the offender-age distribution. Percentages are unadjusted for population size."
   >
-    <div className="pdc-matrix-scroll">
+    <div className="pdc-matrix-scroll" tabIndex={0} role="region" aria-label="Victim and offender age chart">
       <div className="pdc-matrix" role="table" aria-label="Percent of recorded male intimate-partner offender ages within each female victim age group">
         <div className="pdc-matrix-header pdc-matrix-top-left" role="columnheader">Victim ↓ / Offender →</div>
         {AGE_GROUPS.map(age => <div role="columnheader" className="pdc-matrix-header" key={age}>{age}</div>)}
@@ -105,7 +113,7 @@ function AgePairHeatmap({ rows }: { rows: ComparisonRow[] }) {
             const value = pct(n, total)
             const strength = total ? Math.max(5, Math.round(value / largest * 68)) : 0
             return <div role="cell" className="pdc-matrix-cell" key={offAge}
-              data-tooltip={`${victimAge} female victims; ${offAge} male offenders: ${total ? `${value.toFixed(1)}%` : 'N/A'} (${pretty(n)} of ${pretty(total)} with known ages)`}
+              data-tooltip={`${victimAge} female victims; ${offAge} male offenders: ${total ? `${value.toFixed(1)}%` : 'percentage unavailable'} (${pretty(n)} of ${pretty(total)} with known ages)`}
               style={{ backgroundColor: `color-mix(in srgb, var(--teal, #248780) ${strength}%, var(--paper, #fffefb))` }}>
               {total ? `${value.toFixed(1)}%` : '—'}
             </div>
@@ -113,7 +121,7 @@ function AgePairHeatmap({ rows }: { rows: ComparisonRow[] }) {
         </div>)}
       </div>
     </div>
-    <p className="pdc-caption">Row percentages; hover a cell for counts. Not population-adjusted. Excludes records with unknown ages.</p>
+    <p className="pdc-caption">Each row shows the share by age of the first listed male intimate partner. Records with unknown ages are excluded. Hover a cell for counts.</p>
   </Panel>
 }
 
@@ -121,8 +129,9 @@ function WeaponChart({ rows }: { rows: ComparisonRow[] }) {
   const max = Math.max(1, ...rows.map(d => pct(d.count, d.denominator)))
   return <Panel
     title="Weapons recorded in killings of female victims"
-    description="Victims with a male first-listed offender. Weapon categories reproduce the notebook's grouping."
+    description="Victims with a male first-listed offender. Weapon categories reproduce the notebook's grouping. Percentages sum to 100% across weapon categories. Bar lengths are scaled to the largest category."
   >
+    <p className="pdc-chart-scope">Victims with a man listed as the first offender.</p>
     <div className="pdc-weapon-list">
       {WEAPON_ORDER.map(category => {
         const row = rows.find(d => d.category === category)
@@ -134,16 +143,15 @@ function WeaponChart({ rows }: { rows: ComparisonRow[] }) {
           <div className="pdc-bar-track" role="img" aria-label={`${category}: ${value.toFixed(1)} percent, ${pretty(n)} victim records`}>
             <div className="pdc-bar pdc-bar-weapon" style={{ width: `${value / max * 100}%` }} />
           </div>
-          <strong className="pdc-number">{denominator ? `${value.toFixed(1)}%` : 'N/A'}</strong>
-          <span className="pdc-detail">n={pretty(n)}</span>
+          <strong className="pdc-number" aria-label={denominator ? undefined : 'Percentage unavailable'}>{denominator ? `${value.toFixed(1)}%` : '—'}</strong>
+          <span className="pdc-detail">{pretty(n)} victims</span>
         </div>
       })}
     </div>
-    <p className="pdc-caption">Percentages sum to 100% across weapon categories. Bar lengths are scaled to the largest category.</p>
   </Panel>
 }
 
-export default function PaulamiComparisons({ selectedState, view }: Props) {
+export default function PaulamiComparisons({ selectedState, selectedLabel, view, showPeriod }: Props) {
   const [data, setData] = useState<ComparisonRow[] | null>(null)
   const [error, setError] = useState<string | null>(null)
   const geography = selectedState === 'US' ? 'US' : selectedState.toUpperCase()
@@ -160,9 +168,12 @@ export default function PaulamiComparisons({ selectedState, view }: Props) {
   const rows = useMemo(() => (data ?? []).filter(d => d.geography === geography), [data, geography])
   const byAnalysis = (name: Analysis) => rows.filter(d => d.analysis === name)
 
-  return <section className="pdc-root" aria-label={view === 'weapons' ? 'Methods of killing comparisons' : 'Intimate-partner homicide comparisons'}>
-    <p className="pdc-subheading">1976–2024 · {geography === 'US' ? 'U.S. pooled (50 states + D.C.)' : `${geography} records`}</p>
-    <p className="pdc-description">These supplementary charts follow the selected state, but the age, race, and relationship filters and the Compare with dropdown do not apply here. They use the same unified SHR master source as the main demographics, but the selection criteria differ by chart. The first-offender relationship and weapons comparisons are not interchangeable with the main any-male-offender totals.</p>
+  return <section className={`pdc-root pdc-${view}`} aria-label={view === 'weapons' ? 'Methods of killing comparisons' : 'Intimate-partner homicide comparisons'}>
+    <div className="dc-chart-heading pdc-heading">
+      <p className="pdc-subheading">Supplementary records · {selectedLabel}</p>
+      {showPeriod && <span className="dc-period">{SUPPLEMENTARY_PERIOD}</span>}
+    </div>
+    <p className="pdc-scope">These charts follow the selected area. Age, race, relationship, and comparison filters do not apply. These charts use the first listed offender, while the main demographics include a female victim when at least one recorded offender was male.</p>
     {!data && !error && <p role="status">Loading supplementary comparisons…</p>}
     {error && <p role="alert">Comparison data could not be loaded: {error}</p>}
     {data && !rows.length && <p>No comparison data available for this reporting area.</p>}
@@ -173,6 +184,10 @@ export default function PaulamiComparisons({ selectedState, view }: Props) {
         <AgePairHeatmap rows={byAnalysis('ip_ages_heatmap')} />
       </> : <WeaponChart rows={byAnalysis('weapons')} />}
     </div>}
-    <p className="pdc-source-note">Source: SHR-derived homicide records in our unified victim-level master (1976–2024, 50 states and D.C.). The intimate-partner charts use the first-listed offender relationship, available for victim 1; unknown relationships are excluded from intimate-partner percentages. The weapons chart includes female victims with a male first-listed offender. These chart-specific groups differ from the main demographics definition (at least one recorded male offender). Unknown numeric ages are excluded from age-group charts; SHR reporting completeness varies across states and years.</p>
+    <details className="dc-info-disclosure pdc-source-disclosure">
+      <summary>Source and selection criteria</summary>
+      <p>They use the same unified SHR master source as the main demographics, but the selection criteria differ by chart.</p>
+      <p>Source: SHR-derived homicide records in our unified victim-level master (1976–2024, 50 states and D.C.). The intimate-partner charts use the first-listed offender relationship, available for victim 1; unknown relationships are excluded from intimate-partner percentages. The weapons chart includes female victims with a male first-listed offender. These chart-specific groups differ from the main demographics definition (at least one recorded male offender). Unknown numeric ages are excluded from age-group charts; SHR reporting completeness varies across states and years.</p>
+    </details>
   </section>
 }

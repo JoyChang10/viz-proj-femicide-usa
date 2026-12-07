@@ -3,9 +3,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import './demographics.css'
 import './demographics-navigation.css'
 import ChartInfo from './ChartInfo'
-import PaulamiComparisons from './PaulamiComparisons'
-import NationalTrendSection from '../national-trend/NationalTrendSection'
-import JaneDoeSection from '../jane-doe/JaneDoeSection'
+import PaulamiComparisons, { SUPPLEMENTARY_PERIOD } from './PaulamiComparisons'
+import NationalTrendSection, { NATIONAL_TREND_PERIOD } from '../national-trend/NationalTrendSection'
+import JaneDoeSection, { JANE_DOE_PERIOD } from '../jane-doe/JaneDoeSection'
 
 type DemographicRow = {
   state: string
@@ -107,7 +107,7 @@ const TOPIC_STORIES: Record<DemographicsTab, TopicStory> = {
   },
   nationalTrend: {
     headline: 'How have recorded female homicide rates changed over time?',
-    intro: 'Looking at annual homicide rates gives us a longer historical view. This chart tracks recorded female victims with at least one male offender per 100,000 women, across the United States from 1976 through 2024. It shows a national series, not the currently selected state.',
+    intro: 'Looking at annual homicide rates gives us a longer historical view. This chart tracks female victims with at least one recorded male offender across the 50 states and D.C. The selected area, comparison, and demographic filters do not affect this national series.',
     notice: 'Look for changes in the rate over several years, rather than focusing on individual peaks. The event markers provide historical context, but do not establish what caused those changes.',
     explore: 'Hover over a year to compare its count and rate, then expand the event descriptions. How do patterns differ before and after the marked years?',
     transition: 'Even a long national series depends on what was recorded. What happens when a woman cannot be identified?',
@@ -115,7 +115,7 @@ const TOPIC_STORIES: Record<DemographicsTab, TopicStory> = {
   },
   janeDoe: {
     headline: 'Who might be missing from the counts?',
-    intro: 'When a woman cannot be identified, connecting her death to other records is difficult. These two sources provide different views of unidentified women, rather than an estimate of unrecorded femicides.',
+    intro: 'When a woman cannot be identified, connecting her death to other records is difficult. These national figures cover different groups of unidentified women. Subtracting one total from the other cannot estimate missing femicides. The selected area, comparison, and demographic filters do not apply.',
     notice: 'The NamUs figures include unidentified women regardless of cause of death, while the Women Count USA figures refer to documented Jane Does killed by men. These are not matched case-by-case records.',
     explore: 'Hover over each decade and compare the figures. What additional information would be needed to determine which deaths involved homicide, or to link individual cases across sources?',
     transition: 'Numbers can reveal patterns, but they cannot represent every life or resolve gaps in reporting and identification. You can return to any earlier exploration.',
@@ -374,7 +374,7 @@ function DistributionChart({
   labelKind
 }: {
   title: string
-  periodLabel: string
+  periodLabel?: string
   selectedState: string
   selectedRows: ChartRow[]
   visibleLabels: string[]
@@ -407,14 +407,17 @@ function DistributionChart({
 
   return (
     <section className="dc-panel dc-distribution-panel">
-      <div className="dc-chart-heading"><h3>{title}</h3>
-        <ChartInfo title={title} text={labelKind === 'race'
+      <div className="dc-chart-heading"><h4>{title}</h4>
+        <ChartInfo title={title} text={<>
+          <p>{labelKind === 'race'
           ? 'This chart shows each racial group’s share of recorded female homicide victims. Compare it with the rate chart: percentages alone do not account for differences in population size.'
           : labelKind === 'age'
             ? 'This chart shows the age distribution of recorded victims, not the likelihood of homicide within each age group.'
-            : 'These categories describe the recorded relationship to an offender. Unknown and unavailable relationships should not be interpreted as stranger homicides.'} />
+            : 'These categories describe the recorded relationship to an offender. Unknown and unavailable relationships should not be interpreted as stranger homicides.'}</p>
+          <p style={{ marginTop: '6px' }}>Percentages use all recorded female victims matching the other demographic filters in each area, including categories hidden by this chart’s own filter.</p>
+        </>} />
+        {periodLabel && <span className="dc-period">{periodLabel}</span>}
       </div>
-      <p className="dc-subtitle">SHR {periodLabel} · Percent of victims matching the other filters</p>
       <div className="dc-bar-list">
         {displayedRows.map(row => {
           const other = comparisonByLabel.get(row.label)
@@ -505,6 +508,7 @@ function RateDotPlot({
   title,
   note,
   periodLabel,
+  showPeriod = false,
   dimension,
   selectedName,
   selectedCode,
@@ -516,6 +520,7 @@ function RateDotPlot({
   title: string
   note: string
   periodLabel: string
+  showPeriod?: boolean
   dimension: RateDimension
   selectedName: string
   selectedCode: string
@@ -546,7 +551,7 @@ function RateDotPlot({
   const axisMax = Math.ceil(maxRate * 1.12 * 2) / 2
   const percentX = (value: number) => Math.max(0, Math.min(100, value / axisMax * 100))
   const format = (row: RateRecord | undefined) => {
-    if (!row || row.rate === null) return 'N/A'
+    if (!row || row.rate === null) return 'unavailable'
     return `${row.rate.toFixed(2)}${row.victimRecords < 10 ? '*' : ''}`
   }
   // Placing labels to the left of points near the right edge avoids clipping.
@@ -559,15 +564,12 @@ function RateDotPlot({
 
   return (
     <section className={`dc-panel dc-rate-panel dc-rate-panel-${dimension}`}>
-      <div className="dc-chart-heading"><h3>{title}</h3>
+      <div className="dc-chart-heading"><h4>{title}</h4>
         <ChartInfo title={title} text={dimension === 'race'
           ? 'These rates account for each racial group’s female population, rather than its percentage of all victims. They are crude recorded rates for 1990–2024, not age-standardized; differences in reporting and age structure may affect comparisons.'
           : 'These rates divide recorded victims by the matching female population exposure for each age group. They are crude recorded rates, and reporting may be incomplete.'} />
+        {showPeriod && <span className="dc-period">{periodLabel}</span>}
       </div>
-      <p className="dc-subtitle">
-        {periodLabel} · Recorded female homicide victims per 100,000 women per year
-      </p>
-      <p className="dc-rate-note">{note}</p>
       <div className="dc-dot-legend">
         <span><span className="dc-dot-legend-marker dc-dot-marker-selected" aria-hidden="true" />{selectedName}</span>
         {hasComparison && <span><span className="dc-dot-legend-marker dc-dot-marker-comparison" aria-hidden="true" />{comparisonName}</span>}
@@ -619,16 +621,17 @@ function RateDotPlot({
                       aria-hidden="true" style={valuePosition(a)}>{format(pair.selected)}</span>
                   </>
                 )}
-                {!validA && !validB && <span className="dc-dot-no-rate">N/A</span>}
+                {!validA && !validB && <span className="dc-dot-no-rate">Rate unavailable</span>}
               </div>
             </div>
           )
         })}
       </div>
 
-      <p className="dc-rate-key">Rates per 100,000 women per year · * fewer than 10 victim records</p>
+      <p className="dc-rate-key">Victims per 100,000 women per year · * fewer than 10 victim records</p>
       <details className="dc-panel-details">
         <summary>How these rates are calculated</summary>
+        <p>{note}</p>
         <p>Rates = recorded victims ÷ summed annual female population person-years × 100,000.
           Categories with no matching population denominator cannot be assigned a rate.
           These are crude, not age-standardized, rates; incomplete SHR reporting may cause underestimation.</p>
@@ -695,13 +698,10 @@ function AgeRaceHeatmap({
 
   return (
     <section className="dc-panel dc-heatmap-panel">
-      <div className="dc-chart-heading"><h3>Age × Race Heatmap — {selectedName}</h3>
+      <div className="dc-chart-heading"><h4>Age × Race Heatmap — {selectedName}</h4>
         <ChartInfo title="Age by race heatmap" text="Each cell is a recorded homicide rate for a specific victim-age and race group (1990–2024). Color represents the rate within this view, not an absolute comparison across states; small-count cells warrant caution." />
       </div>
-      <p style={{ color: 'var(--muted-ink)', fontSize: '13px' }}>
-        SHR 1990–2024 · Recorded victims per 100,000 women per year
-      </p>
-      <p className="dc-chart-cue">Yellow means a lower rate; teal means a higher rate · Select a cell for details.</p>
+      <p className="dc-chart-cue">The color scale applies to this view. Select a cell for details.</p>
 
       {(visibleAges.length === 0 || visibleRaces.length === 0) && (
         <p className="dc-no-results">No age and race categories with population estimates are selected.</p>
@@ -717,7 +717,8 @@ function AgeRaceHeatmap({
               fontSize: '12px', padding: '5px 3px'
             }}>Age</th>
             {visibleRaces.map(race => (
-              <th key={race} scope="col" data-tooltip={race} style={{
+              <th key={race} scope="col" aria-label={race} data-tooltip={race}
+                tabIndex={raceShortLabels[race] !== race ? 0 : undefined} style={{
                 fontSize: '12px', padding: '5px 2px',
                 overflowWrap: 'anywhere'
               }}>
@@ -784,17 +785,17 @@ function AgeRaceHeatmap({
                     {activeCell?.dataset.cell === `${race}|${age}` && (
                       <FloatingTooltip anchor={activeCell}>
                         <strong style={{ display: 'block', marginBottom: '4px' }}>
-                          {raceShortLabels[race]} · {age}
+                          {race} · {age}
                         </strong>
                         <div>
                           Rate: <strong>
-                            {valid ? row.rate!.toFixed(2) : 'N/A'}
+                            {valid ? row.rate!.toFixed(2) : 'Unavailable'}
                           </strong>
-                          {valid && ' / 100k/year'}
+                          {valid && ' per 100,000 women per year'}
                         </div>
                         <div>Victims: <strong>{count.toLocaleString()}</strong></div>
                         <div>
-                          Population person-years:{' '}
+                          Summed annual female population:{' '}
                           <strong>{(row?.femalePersonYears ?? 0).toLocaleString()}</strong>
                         </div>
                         {lowCount && (
@@ -817,12 +818,12 @@ function AgeRaceHeatmap({
         flexWrap: 'wrap', marginTop: '12px',
         fontSize: '12px', color: 'var(--muted-ink)'
       }}>
-        <span>Lower</span>
+        <span>Lower rate</span>
         <div aria-hidden="true" style={{
           height: '12px', width: '140px',
           background: `linear-gradient(to right, ${rateColorAt(0)} 0%, ${rateColorAt(0.5)} 50%, ${rateColorAt(1)} 100%)`
         }} />
-        <span>Highest displayed rate: {colorMax.toFixed(2)} per 100,000/year</span>
+        <span>Highest displayed rate: {colorMax.toFixed(2)} per 100,000 women per year</span>
       </div>
       <p className="dc-rate-key">Small corner dot = fewer than 10 records · — = rate unavailable.</p>
       <details className="dc-panel-details">
@@ -890,6 +891,7 @@ export default function DemographicsPage({
   const [data, setData] = useState<DemographicRow[]>([])
   const [compareTo, setCompareTo] = useState('none')
   const [activeTab, setActiveTab] = useState<DemographicsTab>('race')
+  const contentRef = useRef<HTMLDivElement>(null)
   const topicNavigationRef = useRef<HTMLElement>(null)
   const topicHeadingRef = useRef<HTMLHeadingElement>(null)
   const [showIntimatePartner, setShowIntimatePartner] = useState(false)
@@ -1082,7 +1084,7 @@ export default function DemographicsPage({
   const comparisonName = compareTo === 'none'
     ? undefined
     : compareTo === 'us'
-      ? 'U.S. pooled'
+      ? 'United States'
       : comparisonOptions.find(option => option.value === compareTo)?.label ?? compareTo
 
   // All three filters are combined with AND; choices within each filter use OR.
@@ -1148,7 +1150,7 @@ export default function DemographicsPage({
   const rateComparisonName = isNational && compareTo === 'none'
     ? undefined
     : compareTo === 'none' || compareTo === 'us'
-      ? 'U.S. pooled' : comparisonName ?? compareTo
+      ? 'United States' : comparisonName ?? compareTo
 
   // Rate denominators are taken from the existing SEER aggregate; filtered
   // victim counts come from the joint age × race × relationship CSV.
@@ -1200,15 +1202,31 @@ export default function DemographicsPage({
   const isDemographicTopic = activeTab !== 'nationalTrend' && activeTab !== 'janeDoe'
   const story = TOPIC_STORIES[activeTab]
   const nextTopic = story.next ? TABS.find(tab => tab.id === story.next) : null
-  const sectionNumber = TABS.findIndex(tab => tab.id === activeTab) + 1
+  const raceRatePeriod = '1990–2024'
+  const racePeriodsDiffer = activeTab === 'race' && periodLabel !== raceRatePeriod
+  const supplementaryPeriodDiffers = periodLabel !== SUPPLEMENTARY_PERIOD
+  const showSupplementary = activeTab === 'methods' || (activeTab === 'relationships' && showIntimatePartner)
+  const mixedPeriods = racePeriodsDiffer || (showSupplementary && supplementaryPeriodDiffers)
+  const topicPeriod = activeTab === 'nationalTrend' ? NATIONAL_TREND_PERIOD
+    : activeTab === 'janeDoe' ? JANE_DOE_PERIOD
+      : mixedPeriods ? undefined : periodLabel
 
-  // Move the reader back to the topic tabs after using a Next button.
-  // Keep the map selection and demographic filters unchanged.
-  const navigateToTopic = (next: DemographicsTab) => {
+  // Scroll to the section's natural start so the sticky controls don't cover the new topic.
+  const navigateToTopic = (next: DemographicsTab, fromNext = false) => {
     setActiveTab(next)
     window.requestAnimationFrame(() => {
-      topicNavigationRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      topicHeadingRef.current?.focus({ preventScroll: true })
+      const content = contentRef.current
+      const navigation = topicNavigationRef.current
+      const activeButton = navigation?.querySelector('[aria-current="true"]')
+      if (navigation && activeButton) {
+        const rail = navigation.getBoundingClientRect()
+        const button = activeButton.getBoundingClientRect()
+        navigation.scrollBy({ left: button.left < rail.left ? button.left - rail.left : Math.max(0, button.right - rail.right) })
+      }
+      if (content && (fromNext || content.getBoundingClientRect().top < 0)) {
+        content.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }
+      if (fromNext) topicHeadingRef.current?.focus({ preventScroll: true })
     })
   }
 
@@ -1222,10 +1240,10 @@ export default function DemographicsPage({
       : { label, source }
 
   return (
-    <div className="demographics-content" style={{ backgroundColor: 'var(--paper)', color: 'var(--near-black)', padding: 0, fontFamily: 'inherit' }}>
+    <div className="demographics-content" ref={contentRef}>
       {/* Bounded by this demographics section: the sticky bar leaves when the user scrolls past it. */}
-      <div className="dc-sticky-bar" aria-label="Demographics geographic controls">
-        <div className="dc-sticky-fields">
+      <div className="dc-sticky-bar">
+        <div className="dc-sticky-fields" role="group" aria-label="Demographics geographic controls">
           <label htmlFor="dc-area-select">Selected area
             <select id="dc-area-select" value={selectedState.toUpperCase()}
               onChange={event => onSelectedStateChange?.(event.target.value)}
@@ -1241,39 +1259,38 @@ export default function DemographicsPage({
             <select id="demographic-comparison" value={compareTo}
               onChange={event => setCompareTo(event.target.value)}>
               <option value="none">No comparison</option>
-              {!isNational && <option value="us">U.S. pooled (50 states + D.C.)</option>}
+              {!isNational && <option value="us">United States (50 states + D.C.)</option>}
               {comparisonOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
             </select>
           </label>
-          <span className="dc-filter-status" aria-live="polite">{filterCount ? `${filterCount} filter${filterCount === 1 ? '' : 's'} active` : 'All demographics'}</span>
         </div>
+        <nav ref={topicNavigationRef} className="dc-topic-tabs" aria-label="Demographics topics">
+          {TABS.map(tab => <button type="button" key={tab.id} className="dc-topic-tab"
+            aria-current={activeTab === tab.id ? 'true' : undefined}
+            onClick={() => navigateToTopic(tab.id)}>{tab.label}</button>)}
+        </nav>
       </div>
-
-      <div className="dc-section-guide">
-        <strong>Follow the story, or explore on your own.</strong> Start with victim race to see why percentages and population-adjusted rates can tell different stories. Follow the explorations through each topic, or choose any tab that interests you.
-      </div>
-      <nav ref={topicNavigationRef} className="dc-topic-tabs" aria-label="Demographics topics">
-        {TABS.map(tab => <button type="button" key={tab.id} className="dc-topic-tab"
-          aria-current={activeTab === tab.id ? 'true' : undefined}
-          onClick={() => setActiveTab(tab.id)}>{tab.label}</button>)}
-      </nav>
 
       <header className="dc-story-intro">
-        <span className="dc-story-step">EXPLORATION {String(sectionNumber).padStart(2, '0')} OF 07</span>
-        <h3 ref={topicHeadingRef} tabIndex={-1}>{story.headline}</h3>
+        <div className="dc-story-heading">
+          <h3 ref={topicHeadingRef} tabIndex={-1}>{story.headline}</h3>
+          {topicPeriod && <span className="dc-period">{topicPeriod}</span>}
+        </div>
         <p>{story.intro}</p>
       </header>
 
       {isDemographicTopic && (
       <div className="dc-toolbar dc-toolbar-filters">
         <div className="dc-toolbar-top">
-          <p>Showing: <strong>{selectedLabel}</strong></p>
-          <button type="button" onClick={resetFilters} disabled={!activeFilters}>Reset demographic filters{filterCount ? ` (${filterCount})` : ''}</button>
-        </div>
-        <div className="dc-filter-grid" aria-label="Persistent demographic filters">
-          <FacetFilter title="Age" groups={ageGroups} selected={ageFilter} onChange={setAgeFilter} />
-          <FacetFilter title="Race" groups={raceGroups} selected={raceFilter} onChange={setRaceFilter} />
-          <FacetFilter title="Relationship" groups={relationshipGroups} selected={relationshipFilter} onChange={setRelationshipFilter} />
+          <div className="dc-filter-grid" aria-label="Persistent demographic filters">
+            <FacetFilter title="Age" groups={ageGroups} selected={ageFilter} onChange={setAgeFilter} />
+            <FacetFilter title="Race" groups={raceGroups} selected={raceFilter} onChange={setRaceFilter} />
+            <FacetFilter title="Relationship" groups={relationshipGroups} selected={relationshipFilter} onChange={setRelationshipFilter} />
+          </div>
+          <div className="dc-filter-actions">
+            <span className="dc-filter-status" role="status">{activeFilters && `${filterCount} filter${filterCount === 1 ? '' : 's'} active`}</span>
+            <button type="button" onClick={resetFilters} disabled={!activeFilters}>Reset demographic filters</button>
+          </div>
         </div>
         <details className="dc-info-disclosure dc-filter-help">
           <summary>How filters and comparisons work</summary>
@@ -1286,20 +1303,26 @@ export default function DemographicsPage({
       {loading && <p role="status">Loading demographic data…</p>}
       {error && <p role="alert">{error}</p>}
       {!loading && !error && <>
-        {isDemographicTopic && <>
+        {isDemographicTopic && <div className="dc-records">
         <p className="dc-total-count">
-          <strong>{totalVictims.toLocaleString()}</strong> matching female victim records in {selectedLabel} ({periodLabel})
+          <strong>{totalVictims.toLocaleString()}</strong> matching female victim records in {selectedLabel}
           {activeFilters && <> · {stateData.reduce((sum, row) => sum + row.count, 0).toLocaleString()} before filtering</>}
         </p>
         {compareTo !== 'none' && <p className="dc-total-count">
-          <strong>{comparisonVictims.toLocaleString()}</strong> matching female victim records in {comparisonName} ({periodLabel})
+          <strong>{comparisonVictims.toLocaleString()}</strong> matching female victim records in {comparisonName}
         </p>}
+        {activeTab === 'methods' && mixedPeriods && <span className="dc-period">{periodLabel}</span>}
         {totalVictims === 0 && <p className="dc-no-results">No matching records for this geography and filter combination. Try resetting the filters.</p>}
-        </>}
+        </div>}
         <section className="dc-active-topic" aria-label={TABS.find(tab => tab.id === activeTab)?.label}>
+          {racePeriodsDiffer && (
+            <p className="dc-story-period-note" role="note">
+              <strong>Compare the time periods carefully:</strong> the victim-race distribution currently covers {periodLabel}, while the race-specific recorded rates cover 1990–2024. They are not based on identical periods.
+            </p>
+          )}
           {activeTab === 'race' && <>
             <div className="dc-topic-row">
-              <DistributionChart title="Victim race" labelKind="race" periodLabel={periodLabel}
+              <DistributionChart title="Share of recorded victims by race" labelKind="race" periodLabel={racePeriodsDiffer ? periodLabel : undefined}
                 selectedState={selectedLabel} selectedRows={raceData} visibleLabels={raceFilter}
                 comparisonName={comparisonName} comparisonRows={compareTo === 'none' ? undefined : comparisonRaceData}
                 selection={selectedRace} onToggle={(label, source) => setSelectedRace(current => toggleSelection(current, label, source))} />
@@ -1307,14 +1330,14 @@ export default function DemographicsPage({
                 : ratesError ? <section className="dc-panel dc-rate-panel" role="alert"><h3>Recorded rates unavailable</h3><p>{ratesError}</p></section>
                 : <RateDotPlot title="Race-specific recorded rates"
                     note="Rates for the selected demographic subset; detailed race denominators begin in 1990."
-                    periodLabel="1990–2024" dimension="race" selectedName={selectedLabel}
+                    periodLabel={raceRatePeriod} showPeriod={racePeriodsDiffer} dimension="race" selectedName={selectedLabel}
                     selectedCode={rateSelectedCode} comparisonName={rateComparisonName}
                     comparisonCode={rateComparisonCode} rateRows={filteredRateData} visibleCategories={raceRateCategories} />}
             </div>
           </>}
           {activeTab === 'age' && <>
             <div className="dc-topic-row">
-              <DistributionChart title="Victim age" labelKind="age" periodLabel={periodLabel}
+              <DistributionChart title="Share of recorded victims by age" labelKind="age"
                 selectedState={selectedLabel} selectedRows={ageData} visibleLabels={ageFilter}
                 comparisonName={comparisonName} comparisonRows={compareTo === 'none' ? undefined : comparisonAgeData}
                 selection={selectedAge} onToggle={(label, source) => setSelectedAge(current => toggleSelection(current, label, source))} />
@@ -1335,7 +1358,7 @@ export default function DemographicsPage({
           </>}
           {activeTab === 'relationships' && <>
             <div className="dc-relationship-main">
-              <DistributionChart title="Victim–offender relationship" labelKind="relationship" periodLabel={periodLabel}
+              <DistributionChart title="Share of recorded victims by relationship to the offender" labelKind="relationship" periodLabel={mixedPeriods ? periodLabel : undefined}
                 selectedState={selectedLabel} selectedRows={relationshipData} visibleLabels={relationshipFilter}
                 comparisonName={comparisonName} comparisonRows={compareTo === 'none' ? undefined : comparisonRelationshipData}
                 selection={selectedRelationship} onToggle={(label, source) => setSelectedRelationship(current => toggleSelection(current, label, source))}
@@ -1347,51 +1370,45 @@ export default function DemographicsPage({
                 <span>Explore intimate-partner homicides</span><span aria-hidden="true">{showIntimatePartner ? '−' : '+'}</span>
               </button>
               {showIntimatePartner && <div id="dc-intimate-partner-charts">
-                <PaulamiComparisons selectedState={selectedState} view="relationships" />
+                <PaulamiComparisons selectedState={selectedState} selectedLabel={selectedLabel} view="relationships" showPeriod={mixedPeriods} />
               </div>}
             </div>
           </>}
           {activeTab === 'methods' && <>
-            <PaulamiComparisons selectedState={selectedState} view="weapons" />
+            <PaulamiComparisons selectedState={selectedState} selectedLabel={selectedLabel} view="weapons" showPeriod={mixedPeriods} />
           </>}
-          {activeTab === 'nationalTrend' && (
-            <div className="dc-national-trend-panel">
-              <p className="dc-national-trend-scope" role="note">
-                <strong>National view:</strong> U.S. pooled (50 states + D.C.). This timeline does not change when you select a state, comparison area, or demographic filters.
-              </p>
-              <NationalTrendSection />
-            </div>
-          )}
-          {activeTab === 'janeDoe' && (
-            <div className="dc-national-trend-panel">
-              <p className="dc-national-trend-scope" role="note">
-                <strong>National comparison:</strong> These NamUs and Women Count USA figures are not filtered by selected state, comparison area, age, race, or relationship. The sources cover different groups and must not be subtracted to estimate missing femicides.
-              </p>
-              <JaneDoeSection />
-            </div>
-          )}
-
-          {activeTab === 'race' && periodLabel !== '1990–2024' && (
-            <p className="dc-story-period-note" role="note">
-              <strong>Compare the time periods carefully:</strong> the victim-race distribution currently covers {periodLabel}, while the race-specific recorded rates cover 1990–2024. They are not based on identical periods.
-            </p>
-          )}
+          {activeTab === 'nationalTrend' && <NationalTrendSection />}
+          {activeTab === 'janeDoe' && <JaneDoeSection />}
 
           <aside className="dc-story-observation" aria-label="Reading guide for this topic">
-            <div>
-              <h4>What to notice</h4>
+            <div className="dc-guidance dc-guidance-notice">
+              <h4>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z" />
+                  <circle cx="12" cy="12" r="2.5" />
+                </svg>
+                What to notice
+              </h4>
               <p>{story.notice}</p>
-              <p className="dc-story-explore"><strong>Try exploring:</strong> {story.explore}</p>
+            </div>
+            <div className="dc-guidance dc-guidance-explore">
+              <h4>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="m6 3 12 9-5 .8-2.3 4.5L6 3ZM15 16l2.5 4M13 4l2-2M19 7l3-1" />
+                </svg>
+                Try exploring
+              </h4>
+              <p>{story.explore}</p>
             </div>
           </aside>
           <div className="dc-story-transition">
             <p>{story.transition}</p>
             {story.next && nextTopic ? (
-              <button type="button" className="dc-story-next" onClick={() => navigateToTopic(story.next!)}>
+              <button type="button" className="dc-story-next" onClick={() => navigateToTopic(story.next!, true)}>
                 Next: {nextTopic.label} <span aria-hidden="true">→</span>
               </button>
             ) : (
-              <button type="button" className="dc-story-next" onClick={() => navigateToTopic('race')}>
+              <button type="button" className="dc-story-next" onClick={() => navigateToTopic('race', true)}>
                 Return to Victim Race <span aria-hidden="true">↺</span>
               </button>
             )}
@@ -1399,7 +1416,7 @@ export default function DemographicsPage({
         </section>
         <details className="dc-info-disclosure dc-final-methods">
           <summary>Additional data definitions and limitations</summary>
-          <p>Bar charts show the share of recorded victims in the selected groups and reflect the active demographic filters. Race distributions and race rates use 1990–2024 for a matching comparison; age rates use 1976–2024 unless race filtering requires 1990–2024. The U.S. pool includes 50 states and D.C. Rates divide recorded victims by female population person-years and are crude, not age-standardized. SHR reporting completeness varies; included cases are a proxy for femicide, not verified gender-motivated killings.</p>
+          <p>The demographic charts use homicide records from the FBI Supplementary Homicide Reports (SHR). Bar charts show the share of recorded victims in the selected groups and reflect the active demographic filters. Race distributions and race rates use 1990–2024 for a matching comparison; age rates use 1976–2024 unless race filtering requires 1990–2024. The U.S. pool includes 50 states and D.C. Rates divide recorded victims by female population person-years and are crude, not age-standardized. SHR reporting completeness varies; included cases are a proxy for femicide, not verified gender-motivated killings.</p>
         </details>
       </>}
     </div>
