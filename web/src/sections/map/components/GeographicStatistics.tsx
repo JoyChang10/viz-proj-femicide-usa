@@ -27,15 +27,14 @@ export function GeographicStatistics({ name, reported, years, profiles }: {
           {reportedValue}
         </div>
         <div className="metric-label"><span>{reportedLabel}</span><StatisticInfo label={reportedLabel} text={reportedDefinition} /></div>
-        <p className="count-years">{years}</p>
       </div>
       <div className="county-metric profile-metric">
         <div className="metric-value">
           <span className="geo-symbol profile-symbol" aria-hidden="true" />
           <span className="area-count" data-testid="profile-count">{number(profiles.count)}</span>
         </div>
-        <div className="metric-label"><span>{availableLabel}</span><StatisticInfo label={availableLabel} text={profileDefinition} /></div>
-        <p className="count-years">Across {number(profiles.cities)} {profiles.cities === 1 ? 'city' : 'cities'}</p>
+        <div className="metric-label"><span>{availableLabel}</span><StatisticInfo label={availableLabel}
+          text={`${profileDefinition} County coverage: ${number(profiles.cities)} ${profiles.cities === 1 ? 'city' : 'cities'}.`} /></div>
       </div>
     </div> : <div className="area-statistic">
       <div className="count-line">{reportedValue}<span className="count-years">{years}</span></div>

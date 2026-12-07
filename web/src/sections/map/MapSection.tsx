@@ -219,9 +219,14 @@ export function MapSection({ stateFips, onStateChange, externalStateChangeVersio
           onNational={reset} onBackToState={backToState} onCloseCity={closeCity} />
         <aside className="explorer-sidebar" aria-label="Geographic statistics and individual profiles">
           {state && <nav className="geo-navigation" aria-label="Map navigation">
-            <button type="button" onClick={reset}><span aria-hidden="true">←</span> All States</button>
-            {county && <button type="button" onClick={backToState}><span aria-hidden="true">←</span> {state.properties.name} Counties</button>}
-            {city && <button type="button" onClick={closeCity}><span aria-hidden="true">←</span> {county?.properties.name ?? `${state.properties.name} counties`}</button>}
+            <button type="button" onClick={reset}><span aria-hidden="true">←</span><span>All States</span></button>
+            {county && <button type="button" title={state.properties.name} onClick={backToState}>
+              <span aria-hidden="true">←</span><span>{state.properties.name}</span>
+            </button>}
+            {city && <button type="button" title={county?.properties.name ?? state.properties.name}
+              aria-label={county?.properties.name ?? state.properties.name} onClick={closeCity}>
+              <span aria-hidden="true">←</span><span>{county?.properties.name.replace(/ County$/, '') ?? state.properties.name}</span>
+            </button>}
           </nav>}
           {(county || !city || showTrends) && <GeographicStatistics key={statsArea?.properties.fips}
             name={statsArea?.properties.name ?? 'National victim count'} reported={reportedCount} years={years}

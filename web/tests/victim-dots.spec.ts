@@ -83,6 +83,34 @@ test('one-case city opens its profile directly, closes reliably, and reopens fro
   await expect(profile).toHaveCount(0)
 })
 
+test('city headings and dots stay compact and long geographic links fit on one row', async ({ page }) => {
+  await choose(page, city('Arroyo Grande, CA'))
+  const count = page.locator('.city-case-count')
+  await expect(count).toHaveText('2 available victim profiles')
+  await expect(count.locator('strong')).toHaveCSS('font-size', await count.evaluate(el => getComputedStyle(el).fontSize))
+  await expect(page.getByRole('heading', { name: 'Individual Victim Profiles' })).toHaveCount(0)
+  const navigation = page.getByRole('navigation', { name: 'Map navigation' })
+  const county = navigation.getByRole('button', { name: 'San Luis Obispo County', exact: true })
+  await expect(county).toHaveText('←San Luis Obispo')
+  await expect(county).toHaveAttribute('title', 'San Luis Obispo County')
+  for (const width of [1440, 940, 320]) {
+    await page.setViewportSize({ width, height: 850 })
+    const links = await navigation.getByRole('button').evaluateAll(buttons =>
+      buttons.map(button => button.getBoundingClientRect().top))
+    expect(new Set(links).size).toBe(1)
+    const note = (await page.locator('.city-view-note').boundingBox())!
+    const dot = (await page.locator(dots).first().boundingBox())!
+    expect(dot.y - (note.y + note.height)).toBeLessThanOrEqual(10)
+  }
+  await choose(page, city('Washington, DC'))
+  const longLinks = navigation.getByRole('button', { name: 'District of Columbia', exact: true })
+  await expect(longLinks).toHaveCount(2)
+  expect(await longLinks.evaluateAll(buttons => buttons.some(button => {
+    const label = button.lastElementChild!
+    return label.scrollWidth > label.clientWidth && getComputedStyle(label).textOverflow === 'ellipsis'
+  }))).toBe(true)
+})
+
 for (const selected of [small, fifteen, large]) {
   test(`${selected.caseCount}-case city uses the panel grid and every dot opens its correct victim`, async ({ page }) => {
     test.setTimeout(120_000)
@@ -114,7 +142,8 @@ test('large grid keeps previews and city heading clear while scrolling; close re
   const record = recordsFor(large).at(-2)!
   const dot = page.locator(`${dots}[data-case-id="${record.id}"]`)
   const grid = page.locator('.victim-dot-grid')
-  await dot.scrollIntoViewIfNeeded()
+  await page.locator('.explorer-sidebar').evaluate(sidebar => sidebar.scrollIntoView({ block: 'start' }))
+  await grid.evaluate(el => { el.scrollTop = el.scrollHeight })
   await dot.hover()
   await expect(page.getByRole('tooltip')).toContainText(record.name)
   await previewAboveGrid(page)

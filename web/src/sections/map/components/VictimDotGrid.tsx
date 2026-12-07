@@ -23,7 +23,7 @@ export function VictimDotGrid({ city, cases, loading, error, selectedId, onSelec
     {city.caseCount > 1 && <div className="victim-dot-preview-slot">
       {preview ? <div id={tooltipId} className="victim-dot-preview" role="tooltip">
         <strong>{preview.name}</strong><span>{caseSummary(preview)}</span>
-      </div> : <p className="city-view-note">One dot per victim. Arranged for selection, not by location.</p>}
+      </div> : <p className="city-view-note">Each dot represents one victim.<br />Dot positions do not show geographic locations.</p>}
     </div>}
     {loading && <p role="status">Loading cases…</p>}
     {error && <div role="alert"><p>{error}</p><button onClick={onRetry}>Retry cases</button></div>}

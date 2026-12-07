@@ -106,7 +106,7 @@ test('state fits after resizing and restores detailed tiles for county and city 
   await selectCounty(page, '15003')
   await expect(page.locator('.leaflet-tile').first()).toBeAttached()
   await expect(page.locator('.single-city-marker,.case-cluster-marker').first()).toBeVisible()
-  await page.getByRole('button', { name: 'Hawaii Counties', exact: true }).click()
+  await page.getByRole('navigation', { name: 'Map navigation' }).getByRole('button', { name: 'Hawaii', exact: true }).click()
   await expect(page.locator('.leaflet-tile')).toHaveCount(0)
   await expectStateFits(page)
 })
