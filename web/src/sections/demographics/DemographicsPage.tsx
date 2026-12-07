@@ -1274,7 +1274,7 @@ export default function DemographicsPage({
       <header className="dc-story-intro">
         <div className="dc-story-heading">
           <h3 ref={topicHeadingRef} tabIndex={-1}>{story.headline}</h3>
-          {topicPeriod && <span className="dc-period">{topicPeriod}</span>}
+          {!isDemographicTopic && topicPeriod && <span className="dc-period">{topicPeriod}</span>}
         </div>
         <p>{story.intro}</p>
       </header>
@@ -1305,13 +1305,12 @@ export default function DemographicsPage({
       {!loading && !error && <>
         {isDemographicTopic && <div className="dc-records">
         <p className="dc-total-count">
-          <strong>{totalVictims.toLocaleString()}</strong> matching female victim records in {selectedLabel}
+          <strong>{totalVictims.toLocaleString()}</strong> matching female victim records in {selectedLabel}, {periodLabel}
           {activeFilters && <> · {stateData.reduce((sum, row) => sum + row.count, 0).toLocaleString()} before filtering</>}
         </p>
         {compareTo !== 'none' && <p className="dc-total-count">
-          <strong>{comparisonVictims.toLocaleString()}</strong> matching female victim records in {comparisonName}
+          <strong>{comparisonVictims.toLocaleString()}</strong> matching female victim records in {comparisonName}, {periodLabel}
         </p>}
-        {activeTab === 'methods' && mixedPeriods && <span className="dc-period">{periodLabel}</span>}
         {totalVictims === 0 && <p className="dc-no-results">No matching records for this geography and filter combination. Try resetting the filters.</p>}
         </div>}
         <section className="dc-active-topic" aria-label={TABS.find(tab => tab.id === activeTab)?.label}>
