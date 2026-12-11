@@ -60,7 +60,6 @@ type TopicStory = {
   intro: string
   notice: string
   explore: string
-  transition: string
   next: DemographicsTab | null
 }
 
@@ -69,56 +68,49 @@ const TOPIC_STORIES: Record<DemographicsTab, TopicStory> = {
     headline: 'Does the largest share mean the highest recorded rate?',
     intro: 'The group with the largest share of recorded victims is not necessarily the group with the highest population-adjusted rate. These two views help explain why the size of the population matters.',
     notice: 'Look at which racial group has the largest share of victims, then check which has the highest recorded rate. Do they tell the same story?',
-    explore: 'Select another state, or choose a comparison area. Is the pattern the same?',
-    transition: 'Race is only one part of the picture. How do the recorded patterns change across different ages?',
+    explore: 'Select another state or comparison area. Is the pattern the same? How does it change across ages?',
     next: 'age'
   },
   age: {
     headline: 'At what ages are women most affected?',
     intro: 'Counts and percentages show how recorded victims are distributed across age groups. Age-specific rates add context by accounting for how many women are in each group.',
     notice: 'Compare the age group with the largest share of victims against the group with the highest recorded rate. Are they the same?',
-    explore: 'Switch states and compare the age profiles. Which differences stand out?',
-    transition: 'We have looked at age and race separately. What becomes visible when we examine them together?',
+    explore: 'Switch states and compare age profiles. Which differences stand out? What becomes visible when we examine age and race together?',
     next: 'ageRace'
   },
   ageRace: {
     headline: 'What changes when we consider age and race together?',
     intro: 'A single demographic category can hide differences within it. The heatmap brings age and race together to show how recorded rates vary across their combinations.',
     notice: 'Look for high-rate cells, but check the small-count markers before interpreting unusually large values. Some rates may be unavailable because matching population denominators are missing.',
-    explore: 'Compare your state with the national view. Which age–race combinations look different?',
-    transition: 'The demographic patterns tell us who is represented in the records. What is known about the relationships between victims and offenders?',
+    explore: 'Compare your state with the national view. Which age–race combinations look different? What do we know about victim–offender relationships?',
     next: 'relationships'
   },
   relationships: {
     headline: 'What do we know about the people involved?',
     intro: 'Victim–offender relationships can help describe the circumstances of a killing. However, many records contain unknown or unavailable relationship information.',
     notice: 'Which known relationship categories stand out? Notice how much information is recorded as unknown or unavailable before drawing conclusions.',
-    explore: 'Change states, then expand the intimate-partner subsection to investigate those records more closely. Its supplementary charts have their own data definitions.',
-    transition: 'Relationships are one part of the circumstances. What do the records tell us about the methods used?',
+    explore: 'Change states and explore intimate-partner homicides. What do the records tell us about the methods used?',
     next: 'methods'
   },
   methods: {
     headline: 'How were these killings recorded as having occurred?',
     intro: 'The recorded method or weapon offers another perspective on the circumstances of female homicides. It describes what was documented, not why a killing occurred.',
     notice: 'Which weapon categories are most common in the selected area? Pay attention to any unknown or missing categories.',
-    explore: 'Select another state and see whether the distribution changes. These supplementary records have their own selection criteria.',
-    transition: 'These charts show circumstances recorded in individual cases. What changes when we look at recorded homicide rates across nearly five decades?',
+    explore: 'Select another state. Does the distribution change? These supplementary records have separate selection criteria. How have recorded homicide rates changed over nearly five decades?',
     next: 'nationalTrend'
   },
   nationalTrend: {
     headline: 'How have recorded female homicide rates changed over time?',
     intro: 'Looking at annual homicide rates gives us a longer historical view. This chart tracks female victims with at least one recorded male offender across the 50 states and D.C. The selected area, comparison, and demographic filters do not affect this national series.',
     notice: 'Look for changes in the rate over several years, rather than focusing on individual peaks. The event markers provide historical context, but do not establish what caused those changes.',
-    explore: 'Hover over a year to compare its count and rate, then expand the event descriptions. How do patterns differ before and after the marked years?',
-    transition: 'Even a long national series depends on what was recorded. What happens when a woman cannot be identified?',
+    explore: 'Hover over a year and expand the event descriptions. How do counts and rates change before and after marked years? What happens when a woman cannot be identified?',
     next: 'janeDoe'
   },
   janeDoe: {
     headline: 'Who might be missing from the counts?',
     intro: 'When a woman cannot be identified, connecting her death to other records is difficult. These national figures cover different groups of unidentified women. Subtracting one total from the other cannot estimate missing femicides. The selected area, comparison, and demographic filters do not apply.',
     notice: 'The NamUs figures include unidentified women regardless of cause of death, while the Women Count USA figures refer to documented Jane Does killed by men. These are not matched case-by-case records.',
-    explore: 'Hover over each decade and compare the figures. What additional information would be needed to determine which deaths involved homicide, or to link individual cases across sources?',
-    transition: 'Numbers can reveal patterns, but they cannot represent every life or resolve gaps in reporting and identification. You can return to any earlier exploration.',
+    explore: 'Hover over each decade and compare the figures. What information would help identify homicide cases or link records across sources? What might still be missing from the counts?',
     next: null
   }
 }
@@ -1400,8 +1392,7 @@ export default function DemographicsPage({
               <p>{story.explore}</p>
             </div>
           </aside>
-          <div className="dc-story-transition">
-            <p>{story.transition}</p>
+          <div className="dc-story-transition" style={{ justifyContent: 'flex-end' }}>
             {story.next && nextTopic ? (
               <button type="button" className="dc-story-next" onClick={() => navigateToTopic(story.next!, true)}>
                 Next: {nextTopic.label} <span aria-hidden="true">→</span>
