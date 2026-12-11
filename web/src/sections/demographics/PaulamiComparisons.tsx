@@ -173,7 +173,7 @@ export default function PaulamiComparisons({ selectedState, selectedLabel, view,
       <p className="pdc-subheading">Supplementary records · {selectedLabel}</p>
       {showPeriod && <span className="dc-period">{SUPPLEMENTARY_PERIOD}</span>}
     </div>
-    <p className="pdc-scope">These charts follow the selected area. Age, race, relationship, and comparison filters do not apply. These charts use the first listed offender, while the main demographics include a female victim when at least one recorded offender was male.</p>
+    <p className="pdc-scope">Selected area only; other filters do not apply. Uses the first listed offender, unlike the main demographics, which include female victims with any recorded male offender.</p>
     {!data && !error && <p role="status">Loading supplementary comparisons…</p>}
     {error && <p role="alert">Comparison data could not be loaded: {error}</p>}
     {data && !rows.length && <p>No comparison data available for this reporting area.</p>}
